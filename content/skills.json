@@ -6,7 +6,7 @@
       "name": "文案力 × 內容策略",
       "desc": "以故事塑造品牌溫度，從官網銷售頁到 FB 社群貼文，讓文字直接轉換業績。",
       "tags": "FB/IG 貼文,官網文案,型錄企劃",
-      "featured": true
+      "featured": false
     },
     {
       "icon": "📊",
@@ -40,7 +40,7 @@
       "icon": "🤖",
       "name": "AI 工具應用",
       "desc": "熟用 ChatGPT、Claude、Notion AI，應用於內容創作、A/B 測試標題、專案流程優化。",
-      "tags": "ChatGPT,Claude,NotebookLM",
+      "tags": "ChatGPT,Claude,Antigravity,Codex ",
       "featured": false
     }
   ]
