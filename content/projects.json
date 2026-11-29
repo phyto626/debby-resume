@@ -2,74 +2,142 @@
   "sub": "以策略驅動、數據佐證的品牌行銷成果",
   "tabs": [
     {
+      "key": "ecoco",
+      "label": "ECOCO",
+      "items": [
+        {
+          "badge": "社群經營",
+          "title": "經營兩個品牌社群，互相導流",
+          "desc": "經營 ECOCO（追蹤數3.3 萬）與台塑便利家（追蹤數1.6 萬）的 FB 粉專，發布內容主要圍繞會員使用故事與機台操作宣導，讓粉絲多留言互動。",
+          "result": "兩個粉專都曾做到單篇貼文自然流量10萬以上，同時利用貼文吸引B端客戶，申請加盟機台",
+          "image": "images/ecoco_social.webp",
+          "images": [
+            "images/ecoco_social.webp",
+            "images/ecoco_social_2.webp"
+          ]
+        },
+        {
+          "badge": "品牌活動",
+          "title": "線上活動｜45萬會員感謝祭",
+          "desc": "配合歡慶 45 萬會員里程碑，以抽獎擴散流量，帶動商城新品曝光，吸引忠實會員購買。",
+          "result": "新會員註冊成長 12.6%，商城銷售破萬，比平均高出兩倍",
+          "image": ""
+        },
+        {
+          "badge": "品牌活動",
+          "title": "線下活動｜新書分享會",
+          "desc": "與擁有20萬追蹤者的整理師廖心筠合作，舉辦 FB 留言抽書活動回饋舊粉絲，同時把現場人潮轉化成新會員。",
+          "result": "現場發出90幾份會員禮，並在20萬粉專獲得曝光",
+          "image": ""
+        },
+        {
+          "badge": "數位行銷",
+          "title": "官網SEO優化",
+          "desc": "與 SEO 顧問合作，針對 15 個核心關鍵字優化官網技術結構與內容；建立新文章增進內容品質，並持續優化搜尋引擎友好度與站內權重。",
+          "result": "單月點擊 863↗49,348・曝光 6,108↗382,966・12個關鍵字進入 Google 第 1 頁",
+          "image": "images/ecoco_seo.webp",
+          "images": [
+            "images/ecoco_seo.webp",
+            "images/ecoco_seo_2.webp"
+          ],
+          "demo_url": "https://www.ecocogroup.com/category/%e7%92%b0%e4%bf%9d%e7%99%be%e7%a7%91/"
+        },
+        {
+          "badge": "AI 應用",
+          "title": "自建AI工具｜社群報告儀表板",
+          "desc": "串接 Meta Graph API，自動整理社群數據並產出 HTML、Excel、PPTX 報告；並串接AI 協助歸納內容表現與留言洞察。",
+          "result": "3分鐘即可產生每周/月/季 FB社群成長報告",
+          "image": "images/project-ai-social-analytics.jpg",
+          "images": [
+            "images/project-ai-social-analytics.jpg"
+          ],
+          "demo_url": "https://social-report-fpg.vercel.app/",
+          "details": {
+            "background": "每月手動匯出整理與排版社群報告，很花時間且無實質反饋。",
+            "strategy": "串接 Meta Graph API，將資料取得、KPI 計算、內容分析與 HTML／Excel／PPTX 輸出串成報表流程。程式負責數字，AI 協助整理內容特徵與留言洞察。"
+          }
+        },
+        {
+          "badge": "AI 應用",
+          "title": "自建AI工具｜社群客服回覆知識庫",
+          "desc": "建立回覆範本庫，可直接複製、關鍵字搜尋和AI生成回覆內容，並串接Google Sheets 後台，支援持續擴充更新內容。",
+          "result": "累積超過100個標準回覆範本，單則回覆耗時從5分鐘降至30秒內",
+          "image": "images/ecoco_reply_helper.png",
+          "images": [
+            "images/ecoco_reply_helper.png",
+            "images/ecoco_reply_helper_2.png",
+            "images/ecoco_reply_helper_3.png"
+          ],
+          "demo_url": "https://phyto626.github.io/ecoco-reply-helper/",
+          "details": {
+            "background": "社群每天都會收到會員留言客訴，詢問內容高度重複，查找舊回覆複製貼上相當耗時。",
+            "strategy": "先建立標準回覆庫，再加關鍵字搜尋；針對特殊問題，則串接AI自動生成內容，作為回覆參考，減少社群負面聲量。"
+          }
+        },
+        {
+          "badge": "AI 應用",
+          "title": "自建AI工具｜App推播工作台",
+          "desc": "為推播文案自建的 AI 輔助工具，可以即時預覽畫面並檢查字數；內建AI生成功能可產出 3 種文案範本，並儲存在雲端資料庫可重複使用。",
+          "result": "↑ 成果數據待補",
+          "image": "",
+          "demo_url": "https://push-notification-preview.vercel.app/",
+          "details": {
+            "background": "撰寫推播文案時，無法看到呈現在手機畫面的效果，有時要推播的內容相似會重複撰寫。",
+            "strategy": "原始功能是預覽推播通知內容，後續因應使用需求進行優化，加上AI 文案潤飾與可重複利用的範本庫。"
+          }
+        }
+      ]
+    },
+    {
       "key": "kawasteel",
       "label": "川鋼",
       "items": [
         {
           "badge": "活動企劃",
           "title": "府城純浪盃 ── 大力士賽事",
-          "desc": "南部首場全國性大力士比賽，從企劃提案到現場執行，籌備近半年，整合贊助、行銷、報名系統。",
-          "result": "↑ 社群曝光 32萬+ · 贊助金 100萬+ · 500人到場",
-          "image": "images/project-strongman.png"
+          "desc": "籌備近半年的南部首場全國性大力士比賽，完整規劃報名方式、贊助企劃、社群宣傳；協力溝通場勘場佈、進撤場流程。",
+          "result": "社群曝光 32萬+ · 贊助金 100萬+ · 500人到場",
+          "image": "/images/1j5a1038.webp",
+          "images": [
+            "/images/1j5a7947.webp",
+            "/images/ppy-04111.webp"
+          ],
+          "demo_url": "https://youtu.be/IOuckz0E6B0?si=USzkAGPnppsqWKbV&t=96",
+          "details": {
+            "background": "南台灣首場全國性大力士賽事，沒有前例可循。報名機制、贊助洽談到場地動線都得從零設計，並在對內對外溝通中快速修正。",
+            "strategy": "以賽事日倒推，拆出報名、贊助、宣傳、場務四條時程線，逐一設定節點並追蹤，確保關鍵事項準時到位。"
+          }
+        },
+        {
+          "badge": "電商重建",
+          "title": "品牌電商平台遷移 ── WACA",
+          "desc": "主導從 Shopline 遷移至 WACA，建立後台 SOP，優化顧客購買旅程，並協調業務、美編，提升購物使用體驗。",
+          "result": "每年節省數十萬抽成 · 訂單轉化率提升",
+          "image": "images/kawa_web.webp",
+          "demo_url": "https://www.kawasteel.co/",
+          "details": {
+            "background": "原本使用的電商平台開始要收取成交手續費，因商品客單價高，若維持使用將會多支出數十萬花費。",
+            "strategy": "比較其他電商平台方案，進行轉移與內部教育訓練；同時優化網站SEO與數位行銷串接（LINE@/FB/GA4/Google Ads/GSC）。"
+          }
         },
         {
           "badge": "數位行銷",
           "title": "Google Ads + SEO 雙軌優化",
           "desc": "以 GSC 找高轉換關鍵字、優化廣告圖文與出價策略，同步推進官網 SEO，讓免費流量取代付費廣告。",
-          "result": "↑ ROAS 200+ · TRX 單槓排名 TOP 1 · 加購率 +80%",
-          "image": "images/project-seo.png"
+          "result": "ROAS 200+ · TRX 單槓排名 TOP 1 · 加購率 +80%",
+          "image": "images/kawa_ads.webp"
         },
         {
           "badge": "KOL 合作",
-          "title": "啾c 物理治療師 ── 線上線下整合",
-          "desc": "與 57 萬訂閱 YouTuber 合作，以 KOL 門市為品牌體驗點，拍攝 YT 影片並設立高雄體驗店。",
-          "result": "↑ 預約體驗 +30% · 訂單成交率上升",
-          "image": "images/project-kol.png"
-        },
-        {
-          "badge": "電商重建",
-          "title": "品牌電商平台遷移 ── WACA",
-          "desc": "主導從 Shopline 遷移至 WACA，建立後台 SOP，優化購買歷程，作為跨部門溝通窗口。",
-          "result": "↑ 每年節省數十萬抽成 · 訂單轉化率提升",
-          "image": "images/project-ecommerce.png"
-        }
-      ]
-    },
-    {
-      "key": "ecoco",
-      "label": "ECOCO",
-      "items": [
-        {
-          "badge": "AI 工具開發",
-          "title": "AI工具開發專案｜社群營運分析",
-          "desc": "串接 Meta Graph API，自動整理社群數據並產出 HTML、Excel、PPTX 報告；程式計算指標，AI 協助歸納內容表現與留言洞察。",
-          "result": "18 篇貼文 · 觸及 179,068 · 平均互動 373 · 三種報告輸出",
-          "image": "images/project-ai-social-analytics.jpg",
-          "demo_url": "AI 社群數據整理｜作品 DEMO.html",
+          "title": "75萬 YouTuber 合作｜啾c 物理治療師",
+          "desc": "除邀約拍攝健身器材介紹影片，更延伸到線下合作，把 KOL 物理治療所設計為品牌器材實體體驗點，吸引更多潛在客戶。",
+          "result": "預約體驗數 +30% · 訂單成交率上升",
+          "image": "images/kawa_kol.webp",
+          "demo_url": "https://youtu.be/u-J3OhtP1Uk?si=9d94oNHXGl9M7ulo&t=200",
           "details": {
-            "background": "每月手動匯出、整理與排版社群報表，耗時且指標口徑不一致。",
-            "role": "定義觸及與互動等指標口徑，規劃七個報告區塊與章節順序，並抽查 AI 洞察是否符合貼文實際表現。",
-            "approach": "串接 Meta Graph API，將資料取得、KPI 計算、內容分析與 HTML／Excel／PPTX 輸出串成報表流程。程式負責數字，AI 協助整理內容特徵與留言洞察；我負責驗證前提、排除干擾並校對建議，避免把相關性寫成因果。",
-            "outcomes": [
-              "同一份分析資料可輸出 HTML、Excel、PPTX，分別支援即時閱讀、細節查核與會議簡報。",
-              "示例報告含 18 篇貼文、總觸及 179,068、平均互動 373。",
-              "期間比較示例：總觸及由 189K 增至 340.1K（+80.0%），互動率由 2.6% 變為 2.3%（−11.5%）；需再檢視貼文與投放結構後判讀原因。"
-            ]
+            "background": "起初只是邀請 KOL 拍攝器材介紹影片；溝通中發現雙方能彼此互補，合作從線上內容延伸到線下體驗。",
+            "strategy": "主動提案並協調互惠內容，取得宣傳素材，讓診所成為器材體驗點，民眾線上預約即可體驗。"
           }
-        },
-        {
-          "badge": "待補",
-          "title": "ECOCO 專案一（待補）",
-          "desc": "專案描述待補充。",
-          "result": "↑ 成果數據待補",
-          "image": ""
-        },
-        {
-          "badge": "待補",
-          "title": "ECOCO 專案二（待補）",
-          "desc": "專案描述待補充。",
-          "result": "↑ 成果數據待補",
-          "image": ""
         }
       ]
     }
