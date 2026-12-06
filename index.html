@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Debby Huang｜行銷企劃</title>
-  <meta name="description" content="黃鈺雯 Debby｜數位行銷・文案力・品牌策略・AI 應用，9 年實戰資歷。" />
+  <meta name="description" content="黃鈺雯 Debby｜文案力・品牌活動・AI 應用・數位行銷，10 年編輯與行銷實戰經歷。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236B7C45%22/><text x=%2250%25%22 y=%2250%25%22 font-family=%22serif%22 font-size=%2265%22 font-style=%22italic%22 font-weight=%22bold%22 fill=%22%23C8A96E%22 dy=%22.35em%22 text-anchor=%22middle%22>H</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -110,7 +110,7 @@
       color: var(--olive-dark); border-left: 2px solid var(--accent);
       padding-left: 1.5rem; line-height: 1.6; margin-bottom: 3rem; white-space: pre-line;
     }
-    .hero-btns { display: flex; gap: 1rem; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
     .btn-primary {
       background: var(--ink); color: #fff; padding: 0.8rem 2rem; border-radius: 2rem;
       font-weight: 500; font-size: 0.9rem; text-decoration: none; transition: all 0.3s ease;
@@ -142,20 +142,33 @@
     }
     .hero-photo-wrapper img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Float Stats */
+    /* Hero stats */
     .hero-stats {
-      width: 100%; padding: 2rem; display: flex; justify-content: center; gap: 5rem;
-      border-top: 1px solid rgba(0,0,0,0.04); background: transparent; z-index: 3;
+      --stat-rule: rgba(15, 23, 42, 0.12);
+      width: calc(100% - 4rem); max-width: 1136px; margin-inline: auto;
+      padding-block: clamp(1.5rem, 3vw, 2.25rem);
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+      border-top: 1px solid var(--stat-rule); z-index: 3;
     }
-    .stat-cell { text-align: center; position: relative; padding: 0 2rem; }
-    .stat-cell:not(:last-child)::after {
-      content: ''; position: absolute; right: -2.5rem; top: 15%; bottom: 15%;
-      width: 1px; background: rgba(0,0,0,0.08);
-    }
+    .hero-stats:empty { display: none; }
+    .stat-cell { min-width: 0; text-align: center; padding-inline: clamp(0.5rem, 2vw, 1.25rem); }
+    .stat-cell + .stat-cell { border-inline-start: 1px solid var(--stat-rule); }
     .stat-num {
-      font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem;
+      font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums; line-height: 1.1;
+      margin-bottom: 0.5rem; overflow-wrap: anywhere;
     }
-    .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-digits { display: inline-block; position: relative; }
+    .stat-digits:has(.stat-current) .stat-final { opacity: 0; }
+    .stat-current {
+      position: absolute; inset-block-start: 0; inset-inline-end: 0;
+      white-space: nowrap; user-select: none;
+    }
+    .stat-unit { font-size: 0.52em; color: var(--olive-dark); }
+    .stat-label {
+      font-size: 0.875rem; color: var(--muted); font-weight: 500;
+      line-height: 1.45; overflow-wrap: anywhere;
+    }
 
     /* Sections */
     .section { padding: 8rem 0; position: relative; }
@@ -172,9 +185,10 @@
                   radial-gradient(circle at 20% 80%, rgba(107, 124, 69, 0.08), transparent 40%);
     }
     .skills-bento {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem;
     }
     .skill-tile {
+      display: flex; flex-direction: column;
       background: rgba(255, 255, 255, 0.5);
       backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(255, 255, 255, 0.9);
@@ -205,11 +219,11 @@
     .skill-title-wrap { display: flex; flex-direction: column; justify-content: center; }
     .skill-name { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
     .skill-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; position: relative; z-index: 1; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; position: relative; z-index: 1; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; position: relative; z-index: 1; }
     .skill-tag {
-      font-size: 0.75rem; padding: 0.3rem 0.9rem; border-radius: 2rem;
-      background: rgba(255,255,255,0.8); color: var(--olive-dark); font-weight: 600;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      font-size: 0.8125rem; line-height: 1.4; font-weight: 500;
+      padding: 3px 8px; border-radius: 18px;
+      background: #eaf0e3; color: var(--olive-dark);
     }
 
     /* Timeline */
@@ -239,29 +253,55 @@
     .timeline-highlights li::before {
       content: '✦'; position: absolute; left: 0; top: 0; font-size: 0.8rem; color: var(--accent);
     }
+    .timeline-more[open] { display: flex; flex-direction: column-reverse; }
+    .timeline-more > summary {
+      display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px;
+      color: var(--olive-dark); font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; list-style: none; border-radius: 0.25rem;
+      align-self: flex-start; overflow-anchor: none; scroll-margin-block-start: 4.5rem;
+    }
+    .timeline-more > summary::-webkit-details-marker { display: none; }
+    .timeline-more > summary::after {
+      content: ''; width: 0.45em; height: 0.45em;
+      border-right: 1.5px solid; border-bottom: 1.5px solid;
+      transform: translateY(-0.12em) rotate(45deg);
+    }
+    .timeline-more[open] > summary::after { transform: translateY(0.12em) rotate(225deg); }
+    .timeline-more > summary:hover span { text-decoration: underline; text-underline-offset: 0.22em; }
+    .timeline-more > summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+    .timeline-more:not([open]) .timeline-less, .timeline-more[open] .timeline-more-label { display: none; }
 
     /* Projects — Tab switcher */
+    .project-filter-label {
+      margin-bottom: 0.5rem; color: var(--ink);
+      font-size: 0.875rem; font-weight: 600; line-height: 1.5;
+    }
     .project-tabs {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       gap: 4px;
       padding: 4px;
-      border-radius: 2rem;
-      background: rgba(255, 255, 255, 0.5);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      margin-bottom: 2.5rem;
+      margin: 0 -4px 0.5rem;
+    }
+    .project-filter-status {
+      margin-bottom: 1.5rem; color: var(--muted);
+      font-size: 0.875rem; line-height: 1.5;
     }
     .project-tab {
       appearance: none;
-      padding: 0.55rem 1.5rem;
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
       border-radius: 2rem;
-      border: none;
-      background: transparent;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #fff;
       color: var(--muted);
       font-family: var(--font-sans);
       font-size: 0.9rem;
       font-weight: 500;
+      white-space: nowrap;
       cursor: pointer;
-      transition: all 0.35s cubic-bezier(.16, 1, .3, 1);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .project-tab:hover {
       color: var(--ink);
@@ -270,13 +310,17 @@
     .project-tab[aria-selected="true"] {
       background: var(--ink);
       color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .project-tab:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+    @media (max-width: 600px) {
+      .project-tabs { gap: 0.5rem; }
+      .project-tab { max-width: 100%; padding-inline: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
     }
 
     /* Projects — Tab panel animation */
     .project-panel {
       display: none;
-      animation: panelIn 0.4s cubic-bezier(.16, 1, .3, 1) both;
+      animation: panelIn 180ms cubic-bezier(.16, 1, .3, 1) both;
     }
     .project-panel.is-active {
       display: grid;
@@ -284,14 +328,11 @@
       gap: 2.5rem;
     }
     @keyframes panelIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0.5; }
+      to { opacity: 1; }
     }
 
-    /* Projects — Card (unchanged) */
-    .projects-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 2.5rem;
-    }
+    /* Projects — Cards */
     .project-card {
       background: #fff; border-radius: 24px; overflow: hidden;
       box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05);
@@ -302,29 +343,26 @@
       transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.07); border-color: rgba(107,124,69,0.2);
     }
     .project-card:focus-visible { outline: 3px solid var(--olive-light); outline-offset: 4px; }
-    .project-card-img { position: relative; width: 100%; aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9; }
+    .project-card-img { width: 100%; aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9; }
     .project-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
     .project-card:hover .project-card-img img { transform: scale(1.03); }
-    
-    /* Performance Badge */
+    .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
     .project-badge {
-      position: absolute; top: 1.2rem; right: 1.2rem; background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px); padding: 0.5rem 1rem; border-radius: 2rem;
-      font-size: 0.8rem; font-weight: 600; color: var(--olive-dark); box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      display: flex; align-items: center; gap: 0.5rem; z-index: 10; font-family: var(--font-sans);
+      background: rgba(107,124,69,0.1); padding: 0.25rem 0.65rem; border-radius: 2rem;
+      font-size: 0.8rem; font-weight: 600; color: var(--olive-dark);
     }
-    .project-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981; }
-    
-    .project-body { padding: 2.5rem; display: flex; flex-direction: column; flex: 1; }
+    .project-company { background: rgba(15,23,42,0.06); color: var(--ink); }
+
+    .project-body { padding: clamp(1.35rem, 4vw, 2.5rem); display: flex; flex-direction: column; flex: 1; }
     .project-title { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 0.75rem; color: var(--ink); }
-    .project-desc { font-size: 1rem; color: var(--muted); line-height: 1.6; margin-bottom: 2rem; flex: 1; }
+    .project-desc { font-size: 1rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem; }
     .project-result {
       font-size: 0.9rem; font-weight: 600; color: var(--olive-dark);
       background: linear-gradient(135deg, rgba(107,124,69,0.1), rgba(107,124,69,0.05)); 
       padding: 1rem 1.25rem; border-radius: 16px; border-left: 3px solid var(--olive);
       display: inline-block; text-align: left;
     }
-    .project-card-cta { margin-top: 1rem; color: var(--olive); font-size: 0.85rem; font-weight: 600; }
+    .project-card-cta { margin-top: auto; padding-top: 1rem; color: var(--olive-dark); font-size: 0.85rem; font-weight: 600; }
     .project-card-cta span { display: inline-block; transition: transform 0.25s ease; }
     .project-card:hover .project-card-cta span { transform: translate(2px, -2px); }
 
@@ -464,6 +502,7 @@
       .project-dialog-close { top: 0.65rem; right: 0.65rem; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .project-panel { animation: none; }
       .project-card, .project-card-img img, .project-card-cta span, .project-demo-link, .project-dialog-close { transition: none; }
       .project-card:hover, .project-card:hover .project-card-cta span, .project-demo-link:hover, .project-dialog-close:hover { transform: none; }
     }
@@ -496,17 +535,28 @@
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
     @media (max-width: 900px) {
+      .hero { overflow-x: clip; }
       .hero-content { flex-direction: column; }
       .hero-left { padding: 4rem 2rem; align-items: center; text-align: center; }
+      .hero-btns { justify-content: center; }
       .hero-quote { border-left: none; padding-left: 0; font-size: 1.1rem; }
       .hero-right { min-height: 450px; padding-bottom: 4rem; }
-      .hero-stats { flex-wrap: wrap; gap: 2rem; padding: 2rem 1rem; }
-      .stat-cell:not(:last-child)::after { display: none; }
+      .hero-stats { width: calc(100% - 3rem); }
       .nav { padding: 1rem 1.5rem; }
       .nav-links { display: none; }
       .container { padding: 0 1.5rem; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .project-panel.is-active { grid-template-columns: 1fr; }
+      .project-panel.is-active { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      .hero-btns a { padding-inline: 1.3rem; }
+      .hero-stats {
+        grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-block: 0;
+      }
+      .stat-cell { padding-block: 1.125rem; }
+      .stat-cell:only-child { grid-column: 1 / -1; }
+      .stat-cell:nth-child(odd) { border-inline-start: 0; }
+      .stat-cell:nth-child(n+3) { border-top: 1px solid var(--stat-rule); }
     }
   </style>
 </head>
@@ -519,7 +569,7 @@
 <nav class="nav">
   <div class="nav-logo">Debby<span> Huang</span></div>
   <div class="nav-links">
-    <a href="#skills">核心技能</a>
+    <a href="#skills">核心能力</a>
     <a href="#experience">工作經歷</a>
     <a href="#projects">代表專案</a>
     <a href="#contact">聯絡我</a>
@@ -536,8 +586,8 @@
       <p class="hero-subtitle" id="hero-subtitle"></p>
       <blockquote class="hero-quote" id="hero-quote"></blockquote>
       <div class="hero-btns">
-        <a href="#projects" class="btn-primary">探索專案</a>
-        <a href="#contact" class="btn-secondary">與我聯絡</a>
+        <a href="#projects" class="btn-primary">看行銷實績</a>
+        <a href="#experience" class="btn-secondary">看工作經歷</a>
       </div>
     </div>
     <div class="hero-right">
@@ -584,9 +634,9 @@
       <h2 class="section-title">代表專案</h2>
       <p class="section-sub" id="projects-sub"></p>
     </div>
-    <div style="text-align:center;">
-      <div class="project-tabs" role="tablist" aria-label="依公司篩選專案" id="project-tabs"></div>
-    </div>
+    <p class="project-filter-label" id="project-filter-label">依類別篩選專案</p>
+    <div class="project-tabs" role="tablist" aria-labelledby="project-filter-label" id="project-tabs"></div>
+    <p class="project-filter-status" role="status" id="project-filter-status"></p>
     <div id="project-panels"></div>
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
       <button class="project-dialog-close" id="project-dialog-close" type="button" aria-label="關閉專案介紹">×</button>
@@ -642,6 +692,67 @@ function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
+function renderStatValue(value) {
+  const parts = /^(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([^\d.,]*)$/.exec(String(value));
+  if (!parts) return esc(value);
+
+  const [, integer, fraction = '', unit] = parts;
+  return `<span class="stat-digits"><span class="stat-final">${esc(integer + fraction)}</span></span><span class="stat-unit">${esc(unit)}</span>`;
+}
+
+function animateStats(grid) {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+
+  const counters = [];
+  for (const digits of grid.querySelectorAll('.stat-digits')) {
+    const final = digits.textContent;
+    const target = Number(final.replaceAll(',', ''));
+    if (!Number.isFinite(target) || target <= 0 || target > Number.MAX_SAFE_INTEGER) continue;
+
+    const decimalPlaces = (final.split('.')[1] || '').length;
+    if (decimalPlaces > 8) continue;
+    const formatter = new Intl.NumberFormat('en-US', {
+      useGrouping: final.includes(','),
+      minimumFractionDigits: decimalPlaces,
+      maximumFractionDigits: decimalPlaces,
+      roundingMode: 'floor'
+    });
+    const current = document.createElement('span');
+    current.className = 'stat-current';
+    current.setAttribute('aria-hidden', 'true');
+    counters.push({ digits, current, target, formatter });
+  }
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.intersectionRatio >= 0.4)) return;
+    observer.disconnect();
+    if (motion.matches) return;
+
+    const duration = 1050;
+    let startTime;
+    function tick(time) {
+      startTime ??= time;
+      const progress = (time - startTime) / duration;
+      if (progress >= 1 || motion.matches) {
+        counters.forEach(({ current }) => current.remove());
+        return;
+      }
+
+      const eased = 1 - (1 - progress) ** 2;
+      counters.forEach(({ digits, current, target, formatter }) => {
+        const text = formatter.format(target * eased);
+        if (current.textContent !== text) current.textContent = text;
+        if (!current.parentNode) digits.append(current);
+      });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }, { threshold: 0.4 });
+  observer.observe(grid);
+}
+
 async function init() {
   try {
     const [hero, skills, exp, projects, contact] = await Promise.all([
@@ -664,7 +775,7 @@ async function init() {
 
     document.getElementById('stats-grid').innerHTML = hero.stats.map(s => `
       <div class="stat-cell">
-        <div class="stat-num">${esc(s.num)}</div>
+        <div class="stat-num">${renderStatValue(s.num)}</div>
         <div class="stat-label">${esc(s.label)}</div>
       </div>`).join('');
 
@@ -681,6 +792,7 @@ async function init() {
     // Inline SVG icons — Minimal Outline, brand colour #6B7C45
     const SKILL_ICONS = {
       '✍': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7C45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>`,
+      '🧭': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7C45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>`,
       '📊': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7C45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
       '🌐': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7C45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`,
       '🎪': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7C45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
@@ -702,25 +814,57 @@ async function init() {
 
     // EXPERIENCE
     document.getElementById('exp-sub').textContent = exp.sub;
-    document.getElementById('timeline').innerHTML = exp.items.map(e => `
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <p class="timeline-period">${esc(e.period)}</p>
-        <h3 class="timeline-role">${esc(e.role)}</h3>
-        <p class="timeline-company">${esc(e.company)}</p>
-        <ul class="timeline-highlights">
-          ${e.highlights.map(h => `<li>${esc(h)}</li>`).join('')}
-        </ul>
-      </div>`).join('');
+    const timeline = document.getElementById('timeline');
+    timeline.innerHTML = exp.items.map((e, index) => {
+      const highlights = e.highlights.map(h => `<li>${esc(h)}</li>`);
+      const visibleCount = index < 2 ? 3 : highlights.length;
+      const remaining = highlights.slice(visibleCount);
+      return `
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-period">${esc(e.period)}</p>
+          <h3 class="timeline-role">${esc(e.role)}</h3>
+          <p class="timeline-company">${esc(e.company)}</p>
+          <ul class="timeline-highlights">${highlights.slice(0, visibleCount).join('')}</ul>
+          ${remaining.length ? `
+            <details class="timeline-more">
+              <summary>
+                <span class="timeline-more-label">看其他 ${remaining.length} 項工作內容</span>
+                <span class="timeline-less">收合其他工作內容</span>
+              </summary>
+              <ul class="timeline-highlights">${remaining.join('')}</ul>
+            </details>` : ''}
+        </div>`;
+    }).join('');
+    for (const details of timeline.querySelectorAll('.timeline-more')) {
+      const summary = details.querySelector('summary');
+      details.addEventListener('toggle', () => {
+        if (!details.open) summary.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+    }
 
     // PROJECTS — Tab-based rendering
     document.getElementById('projects-sub').textContent = projects.sub;
 
     const tabsEl = document.getElementById('project-tabs');
     const panelsEl = document.getElementById('project-panels');
+    const projectStatus = document.getElementById('project-filter-status');
+
+    const skillTabs = projects.tabs.map(({ key, label, items }) => ({
+      key,
+      label,
+      entries: items.map(project => ({ project, category: label })),
+    }));
+    const projectTabs = [
+      { key: 'all', label: '全部', entries: skillTabs.flatMap(tab => tab.entries) },
+      ...skillTabs,
+    ];
+    function updateProjectStatus(tab) {
+      projectStatus.textContent = `${tab.label} · ${tab.entries.length} 件專案`;
+    }
 
     // Build tabs and panels
-    projects.tabs.forEach((tab, i) => {
+    projectTabs.forEach((tab, i) => {
       // Tab button
       const btn = document.createElement('button');
       btn.className = 'project-tab';
@@ -741,10 +885,14 @@ async function init() {
       panel.className = `project-panel${i === 0 ? ' is-active' : ''}`;
       if (i !== 0) panel.setAttribute('hidden', '');
 
-      panel.innerHTML = tab.items.map((p, projectIndex) => `
+      panel.innerHTML = tab.entries.map(({ project: p }, projectIndex) => `
         <a href="#projects" class="project-card" aria-haspopup="dialog" aria-label="查看 ${esc(p.title)} 的專案詳情" data-tab-key="${esc(tab.key)}" data-project-index="${projectIndex}">
-          ${p.image ? `<div class="project-card-img"><span class="project-badge">${esc(p.badge)}</span><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>` : `<div class="project-card-img" style="background:var(--olive);display:flex;align-items:center;justify-content:center;"><span style="color:#fff;font-family:var(--font-serif);font-size:1.5rem;opacity:0.5;">待補圖片</span></div>`}
+          ${p.image ? `<div class="project-card-img"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>` : ''}
           <div class="project-body">
+            <div class="project-meta">
+              ${p.company ? `<span class="project-badge project-company">${esc(p.company)}</span>` : ''}
+              ${p.badge ? `<span class="project-badge">${esc(p.badge)}</span>` : ''}
+            </div>
             <h3 class="project-title">${esc(p.title)}</h3>
             <p class="project-desc">${esc(p.desc)}</p>
             <div class="project-result">${esc(p.result)}</div>
@@ -754,6 +902,7 @@ async function init() {
 
       panelsEl.appendChild(panel);
     });
+    updateProjectStatus(projectTabs[0]);
 
     // Project case study dialog
     const projectDialog = document.getElementById('project-dialog');
@@ -788,7 +937,6 @@ async function init() {
     }
 
     // Carousel state
-    let carouselImages = [];
     let carouselIndex = 0;
 
     function carouselGoTo(idx) {
@@ -807,7 +955,6 @@ async function init() {
       const prevBtn = document.getElementById('carousel-prev');
       const nextBtn = document.getElementById('carousel-next');
       carouselIndex = 0;
-      carouselImages = imgs;
 
       // Build slides
       track.replaceChildren();
@@ -849,13 +996,15 @@ async function init() {
     document.getElementById('carousel-next').addEventListener('click', () => carouselGoTo(carouselIndex + 1));
 
     // Keyboard navigation inside dialog
-    document.getElementById('project-dialog').addEventListener('keydown', e => {
+    projectDialog.addEventListener('keydown', e => {
+      if (projectDialogVisual.hidden) return;
       if (e.key === 'ArrowLeft') carouselGoTo(carouselIndex - 1);
       else if (e.key === 'ArrowRight') carouselGoTo(carouselIndex + 1);
     });
 
-    function showProjectDialog(project, tabLabel) {
-      document.getElementById('project-dialog-label').textContent = `${project.badge || ''}${tabLabel ? ` · ${tabLabel}` : ''}`;
+    function showProjectDialog(project, category) {
+      const labels = new Set([project.company, category, project.badge].filter(Boolean));
+      document.getElementById('project-dialog-label').textContent = [...labels].join(' · ');
       document.getElementById('project-dialog-title').textContent = project.title || '';
       document.getElementById('project-dialog-desc').textContent = project.desc || '';
 
@@ -892,7 +1041,7 @@ async function init() {
         link.href = demoUrl;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = '查看互動 Demo ↗';
+        link.textContent = '查看實際成果 ↗';
         projectDialogActions.appendChild(link);
       }
       projectDialog.showModal();
@@ -902,9 +1051,9 @@ async function init() {
       const trigger = e.target.closest('.project-card');
       if (!trigger) return;
       e.preventDefault();
-      const tab = projects.tabs.find(item => item.key === trigger.dataset.tabKey);
-      const project = tab && tab.items[Number(trigger.dataset.projectIndex)];
-      if (project) showProjectDialog(project, tab.label);
+      const tab = projectTabs.find(item => item.key === trigger.dataset.tabKey);
+      const entry = tab?.entries[Number(trigger.dataset.projectIndex)];
+      if (entry) showProjectDialog(entry.project, entry.category);
     });
 
     projectDialogClose.addEventListener('click', () => projectDialog.close());
@@ -915,7 +1064,8 @@ async function init() {
     // Tab switching logic
     tabsEl.addEventListener('click', e => {
       const btn = e.target.closest('.project-tab');
-      if (!btn) return;
+      const tab = projectTabs.find(tab => btn?.id === `tab-${tab.key}`);
+      if (!tab) return;
       // Deselect all tabs
       tabsEl.querySelectorAll('.project-tab').forEach(t => {
         t.setAttribute('aria-selected', 'false');
@@ -935,6 +1085,7 @@ async function init() {
       panel.classList.remove('is-active');
       void panel.offsetWidth;
       panel.classList.add('is-active');
+      updateProjectStatus(tab);
     });
 
     // Keyboard navigation for tabs
@@ -945,6 +1096,8 @@ async function init() {
       let next = -1;
       if (e.key === 'ArrowRight') next = (cur + 1) % tabs.length;
       else if (e.key === 'ArrowLeft') next = (cur - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
       if (next >= 0) {
         e.preventDefault();
         tabs[next].focus();
@@ -970,6 +1123,7 @@ async function init() {
   // Hide loading screen
   setTimeout(() => {
     document.getElementById('loading').classList.add('hide');
+    animateStats(document.getElementById('stats-grid'));
   }, 400);
 }
 

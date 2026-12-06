@@ -3,8 +3,8 @@
   "name_zh": "黃鈺雯",
   "name_en": "Debby",
   "photo": "/images/20240608192307-1-1-.jpg",
-  "subtitle": "數位行銷 · 文案力 · 品牌策略 · AI 應用",
-  "quote": "說出品牌故事，贏得顧客信任",
+  "subtitle": "文案力 · 品牌活動 · AI 應用 · 數位行銷",
+  "quote": "相信思考，勇於改變，以好奇心探索世界",
   "stats": [
     {
       "num": "10年",
@@ -12,15 +12,15 @@
     },
     {
       "num": "15萬+",
-      "label": "粉專單篇自然流量"
+      "label": "FB 單篇貼文瀏覽人數"
     },
     {
       "num": "96萬+",
       "label": "IG 短影音\n最高觀看數"
     },
     {
-      "num": "ROAS\n200+",
-      "label": "Google 關鍵字\n廣告回報率"
+      "num": "200%+",
+      "label": "Google 廣告 ROAS"
     }
   ]
 }

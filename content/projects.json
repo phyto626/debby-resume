@@ -2,54 +2,50 @@
   "sub": "以策略驅動、數據佐證的品牌行銷成果",
   "tabs": [
     {
-      "key": "ecoco",
-      "label": "ECOCO",
+      "key": "social",
+      "label": "社群經營",
       "items": [
         {
           "badge": "社群經營",
-          "title": "經營兩個品牌社群，互相導流",
-          "desc": "經營 ECOCO（追蹤數3.3 萬）與台塑便利家（追蹤數1.6 萬）的 FB 粉專，發布內容主要圍繞會員使用故事與機台操作宣導，讓粉絲多留言互動。",
-          "result": "兩個粉專都曾做到單篇貼文自然流量10萬以上，同時利用貼文吸引B端客戶，申請加盟機台",
+          "company": "ECOCO",
+          "title": "雙品牌經營導流",
+          "desc": "經營 ECOCO（追蹤數 3.3 萬）與台塑便利家（追蹤數 1.6 萬）的 FB 粉專，發布內容主要圍繞會員使用故事與機台操作宣導，讓粉絲多留言互動。",
+          "result": "ECOCO 單篇貼文瀏覽人數 159,693（2026/06/24，自然流量、未投廣告）；機台加盟名單 280 位",
           "image": "images/ecoco_social.webp",
           "images": [
             "images/ecoco_social.webp",
+            "images/ecoco_social_1.webp",
             "images/ecoco_social_2.webp"
           ]
         },
         {
           "badge": "品牌活動",
-          "title": "線上活動｜45萬會員感謝祭",
+          "company": "ECOCO",
+          "title": "線上社群活動｜45萬會員感謝祭",
           "desc": "配合歡慶 45 萬會員里程碑，以抽獎擴散流量，帶動商城新品曝光，吸引忠實會員購買。",
-          "result": "新會員註冊成長 12.6%，商城銷售破萬，比平均高出兩倍",
+          "result": "活動期間（07/29–08/16）新增會員 7,654 位，較前 19 天（07/10–07/28）的 6,800 位多 854 位，成長 12.56%",
           "image": ""
-        },
-        {
-          "badge": "品牌活動",
-          "title": "線下活動｜新書分享會",
-          "desc": "與擁有20萬追蹤者的整理師廖心筠合作，舉辦 FB 留言抽書活動回饋舊粉絲，同時把現場人潮轉化成新會員。",
-          "result": "現場發出90幾份會員禮，並在20萬粉專獲得曝光",
-          "image": ""
-        },
-        {
-          "badge": "數位行銷",
-          "title": "官網SEO優化",
-          "desc": "與 SEO 顧問合作，針對 15 個核心關鍵字優化官網技術結構與內容；建立新文章增進內容品質，並持續優化搜尋引擎友好度與站內權重。",
-          "result": "單月點擊 863↗49,348・曝光 6,108↗382,966・12個關鍵字進入 Google 第 1 頁",
-          "image": "images/ecoco_seo.webp",
-          "images": [
-            "images/ecoco_seo.webp",
-            "images/ecoco_seo_2.webp"
-          ],
-          "demo_url": "https://www.ecocogroup.com/category/%e7%92%b0%e4%bf%9d%e7%99%be%e7%a7%91/"
-        },
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "label": "AI 工作流",
+      "items": [
         {
           "badge": "AI 應用",
+          "company": "ECOCO",
           "title": "自建AI工具｜社群報告儀表板",
-          "desc": "串接 Meta Graph API，自動整理社群數據並產出 HTML、Excel、PPTX 報告；並串接AI 協助歸納內容表現與留言洞察。",
-          "result": "3分鐘即可產生每周/月/季 FB社群成長報告",
-          "image": "images/project-ai-social-analytics.jpg",
+          "desc": "串接 Meta Graph API，自動整理社群數據並產出 HTML、Excel、PPTX 報告；並串接 AI 協助歸納內容表現與留言洞察。",
+          "result": "一次產出 HTML、Excel、PPTX 三種格式的週／月／季 FB 社群成長報告",
+          "image": "images/01-FB.webp",
           "images": [
-            "images/project-ai-social-analytics.jpg"
+            "images/01-FB.webp",
+            "images/02-brand-and-date.webp",
+            "images/03-generate-report.webp",
+            "images/04-trend-overview.webp",
+            "images/05-output-formats.webp",
+            "images/06-html-report-example.webp"
           ],
           "demo_url": "https://social-report-fpg.vercel.app/",
           "details": {
@@ -59,45 +55,56 @@
         },
         {
           "badge": "AI 應用",
+          "company": "ECOCO",
           "title": "自建AI工具｜社群客服回覆知識庫",
-          "desc": "建立回覆範本庫，可直接複製、關鍵字搜尋和AI生成回覆內容，並串接Google Sheets 後台，支援持續擴充更新內容。",
-          "result": "累積超過100個標準回覆範本，單則回覆耗時從5分鐘降至30秒內",
-          "image": "images/ecoco_reply_helper.png",
+          "desc": "建立回覆範本庫，可直接複製、關鍵字搜尋和 AI 生成回覆內容，並串接 Google Sheets 後台，支援持續擴充更新內容。",
+          "result": "累積 120 組標準回覆範本，支援關鍵字搜尋與 AI 生成回覆參考",
+          "image": "images/01-CS.webp",
           "images": [
-            "images/ecoco_reply_helper.png",
-            "images/ecoco_reply_helper_2.png",
-            "images/ecoco_reply_helper_3.png"
+            "images/01-CS.webp",
+            "images/02-reply-templates.webp",
+            "images/03-ai-classification.webp",
+            "images/04-community-stories.webp"
           ],
           "demo_url": "https://phyto626.github.io/ecoco-reply-helper/",
           "details": {
             "background": "社群每天都會收到會員留言客訴，詢問內容高度重複，查找舊回覆複製貼上相當耗時。",
-            "strategy": "先建立標準回覆庫，再加關鍵字搜尋；針對特殊問題，則串接AI自動生成內容，作為回覆參考，減少社群負面聲量。"
+            "strategy": "先建立標準回覆庫，再加關鍵字搜尋；針對特殊問題，則串接 AI 自動生成內容，作為回覆參考，減少社群負面聲量。"
           }
         },
         {
           "badge": "AI 應用",
+          "company": "ECOCO",
           "title": "自建AI工具｜App推播工作台",
-          "desc": "為推播文案自建的 AI 輔助工具，可以即時預覽畫面並檢查字數；內建AI生成功能可產出 3 種文案範本，並儲存在雲端資料庫可重複使用。",
-          "result": "↑ 成果數據待補",
-          "image": "",
+          "desc": "為推播文案自建的 AI 輔助工具，可以即時預覽畫面並檢查字數；內建 AI 生成功能可產出 3 種文案範本，並儲存在雲端資料庫可重複使用。",
+          "result": "即時預覽手機畫面與字數檢查；AI 一次生成 3 種文案，範本存雲端重複使用",
+          "image": "images/01-overview.webp",
+          "images": [
+            "images/01-overview.webp",
+            "images/02-live-preview.webp",
+            "images/03-ai-copy.webp",
+            "images/04-notification-queue.webp",
+            "images/05-template-library.webp"
+          ],
           "demo_url": "https://push-notification-preview.vercel.app/",
           "details": {
             "background": "撰寫推播文案時，無法看到呈現在手機畫面的效果，有時要推播的內容相似會重複撰寫。",
-            "strategy": "原始功能是預覽推播通知內容，後續因應使用需求進行優化，加上AI 文案潤飾與可重複利用的範本庫。"
+            "strategy": "原始功能是預覽推播通知內容，後續因應使用需求進行優化，加上 AI 文案潤飾與可重複利用的範本庫。"
           }
         }
       ]
     },
     {
-      "key": "kawasteel",
-      "label": "川鋼",
+      "key": "events",
+      "label": "展覽活動",
       "items": [
         {
           "badge": "活動企劃",
+          "company": "川鋼",
           "title": "府城純浪盃 ── 大力士賽事",
           "desc": "籌備近半年的南部首場全國性大力士比賽，完整規劃報名方式、贊助企劃、社群宣傳；協力溝通場勘場佈、進撤場流程。",
-          "result": "社群曝光 32萬+ · 贊助金 100萬+ · 500人到場",
-          "image": "/images/1j5a1038.webp",
+          "result": "社群曝光 32萬+ · 贊助金與物資合計逾 100 萬 · 200 名選手、現場約 500 人",
+          "image": "/images/1j5a7947.webp",
           "images": [
             "/images/1j5a7947.webp",
             "/images/ppy-04111.webp"
@@ -109,35 +116,171 @@
           }
         },
         {
-          "badge": "電商重建",
-          "title": "品牌電商平台遷移 ── WACA",
-          "desc": "主導從 Shopline 遷移至 WACA，建立後台 SOP，優化顧客購買旅程，並協調業務、美編，提升購物使用體驗。",
-          "result": "每年節省數十萬抽成 · 訂單轉化率提升",
-          "image": "images/kawa_web.webp",
-          "demo_url": "https://www.kawasteel.co/",
+          "badge": "B2B展覽策畫",
+          "company": "川鋼",
+          "title": "TaiSPO 台灣國際運動及健身展",
+          "desc": "2022–2025 連四年負責川鋼展位，統籌進撤場、展位裝潢規劃、預算控管、招商贊助、現場活動與社群宣傳。",
+          "result": "連 4 年參展・逐年升級：製作中英文型錄與 DM、與品牌夥伴聯合設置攤位分攤成本、贊助現場健身活動吸引人潮",
+          "image": "images/TaiSpo_1.webp",
+          "images": [
+            "images/TaiSpo_1.webp",
+            "images/TaiSpo_2.webp"
+          ],
           "details": {
-            "background": "原本使用的電商平台開始要收取成交手續費，因商品客單價高，若維持使用將會多支出數十萬花費。",
-            "strategy": "比較其他電商平台方案，進行轉移與內部教育訓練；同時優化網站SEO與數位行銷串接（LINE@/FB/GA4/Google Ads/GSC）。"
+            "background": "對內需與設計、業務、廠務跨部門協作，對外需與主辦方、裝潢商溝通；任何環節溝通失誤，都可能導致展位無法如期完成。",
+            "strategy": "統籌展位裝潢規劃與預算控管，安排進撤場流程；對現場人員進行教育訓練，並發想文宣與現場活動，與設計、業務、廠務及主辦方、裝潢商協作。"
           }
         },
         {
+          "badge": "海外參展",
+          "company": "川鋼",
+          "title": "SPORTEC 東京體育用品展",
+          "desc": "2023 年 8 月，品牌參加日本 SPORTEC 東京體育用品展。個人負責展品海運與報關、展位裝潢、現場活動企劃（體驗送贈品）與進撤場安排，從台灣端完成展前準備。",
+          "result": "完成品牌首次海外參展；展後公司談成 1 家日本經銷",
+          "image": "images/JP_1.webp",
+          "images": [
+            "images/JP_1.webp",
+            "images/JP_2.webp",
+            "images/DM.webp"
+          ]
+        },
+        {
+          "badge": "品牌活動",
+          "company": "ECOCO",
+          "title": "KOL線下合作分享會",
+          "desc": "與擁有 20 萬追蹤者的整理師廖心筠合作，舉辦 FB 留言抽書活動回饋舊粉絲，同時把現場人潮轉化成新會員。",
+          "result": "現場近百位會員會後參與完成互動，結束後於作者 20 萬粉專獲得曝光",
+          "image": "images/BOOK_1.webp",
+          "images": [
+            "images/BOOK_1.webp",
+            "images/BOOK_2.webp",
+            "images/BOOK_3.webp"
+          ],
+          "demo_url": "https://www.facebook.com/kadatsuke/posts/%E5%89%8D%E9%99%A3%E5%AD%90%E5%8F%B0%E5%8D%97%E7%B0%BD%E6%9B%B8%E6%9C%83-%E6%88%91%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%92%8C-ecoco-%E4%B8%80%E8%B5%B7%E6%BC%94%E8%AC%9B-%E7%9C%9F%E5%BF%83%E6%84%9F%E8%AC%9Decoco-%E5%9C%A8%E4%B8%89%E5%B9%B4%E5%89%8D%E5%BB%96%E5%93%A5%E5%B7%A1%E8%BF%B4%E8%AC%9B%E5%BA%A7%E7%9A%84%E6%99%82%E5%80%99-%E5%B9%AB%E6%88%91%E5%80%9F%E4%BA%86%E5%A0%B4%E5%9C%B0-%E5%AA%BD%E5%AA%BD%E6%A1%91%E7%9A%84%E6%9C%8B%E5%8F%8B%E9%83%BD%E5%A5%BD%E7%B5%A6%E5%8A%9B-%E5%BE%88%E5%A4%9A%E4%BA%BA%E5%8F%AF%E8%83%BD%E6%9C%83%E8%A6%BA%E5%BE%97%E5%A5%87%E6%80%AA-%E6%88%91/1421634703336659/"
+        },
+        {
+          "badge": "B2C展覽策畫",
+          "company": "川鋼",
+          "title": "APEX 台灣健身博覽會",
+          "desc": "參與台灣體適能產業年度盛事 APEX 台灣健身博覽會，負責品牌展位的活動企劃與現場執行。以「15KG 武神錘」挑戰為互動主軸，同時向現場觀眾與同業推廣品牌。",
+          "result": "展期不到 1.5 天，累計超過 200 人到攤位互動，體驗式行銷帶動現場成交多筆訂單",
+          "image": "images/APEX_1.webp",
+          "images": [
+            "images/APEX_1.webp",
+            "images/APEX_2.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "digital",
+      "label": "數位行銷・SEO",
+      "items": [
+        {
           "badge": "數位行銷",
+          "company": "ECOCO",
+          "title": "官網SEO優化",
+          "desc": "與 SEO 顧問合作，針對 15 個核心關鍵字優化官網技術結構與內容；建立新文章增進內容品質，並持續優化搜尋引擎友好度與站內權重。",
+          "result": "與顧問合作期間，單月點擊 863→49,348、曝光 6,108→382,966；12 個關鍵字進入 Google 第 1 頁",
+          "image": "images/ecoco_seo.webp",
+          "images": [
+            "images/ecoco_seo.webp",
+            "images/ecoco_seo_2.webp"
+          ],
+          "demo_url": "https://www.ecocogroup.com/category/%e7%92%b0%e4%bf%9d%e7%99%be%e7%a7%91/"
+        },
+        {
+          "badge": "數位行銷",
+          "company": "川鋼",
           "title": "Google Ads + SEO 雙軌優化",
           "desc": "以 GSC 找高轉換關鍵字、優化廣告圖文與出價策略，同步推進官網 SEO，讓免費流量取代付費廣告。",
-          "result": "ROAS 200+ · TRX 單槓排名 TOP 1 · 加購率 +80%",
+          "result": "Google 關鍵字廣告 ROAS 200%+ · 「TRX 單槓」關鍵字排名 Google 第 1",
           "image": "images/kawa_ads.webp"
+        }
+      ]
+    },
+    {
+      "key": "ecommerce",
+      "label": "電商操作",
+      "items": [
+        {
+          "badge": "電商重建",
+          "company": "川鋼",
+          "title": "品牌電商平台遷移",
+          "desc": "主導從 Shopline 遷移至 WACA，建立後台 SOP，優化顧客購買旅程，並協調業務、美編，提升購物使用體驗。",
+          "result": "每年節省抽成費用超過 10 萬 · 建立後台 SOP",
+          "image": "images/kawa_web.webp",
+          "demo_url": "https://www.kawasteel.co/",
+          "details": {
+            "background": "原本使用的電商平台開始要收取成交手續費，因商品客單價高，若維持使用將會多支出每年十萬以上的花費。",
+            "strategy": "比較其他電商平台方案，進行轉移與內部教育訓練；同時優化網站 SEO 與數位行銷串接（LINE@/FB/GA4/Google Ads/GSC）。"
+          }
+        },
+        {
+          "badge": "產品開發",
+          "company": "川鋼",
+          "title": "新品開發上市｜平價瑜珈系列",
+          "desc": "公司銷售品項從高單價大型健身器材擴展到平價瑜珈系列產品。",
+          "result": "完整串接採購、打樣、下單、定價、包裝、上架到宣傳的產品專案流程",
+          "image": "images/YOGA.webp",
+          "demo_url": "https://www.kawasteel.co/category/160348",
+          "details": {
+            "background": "川鋼官網原本以販售高單價萬元健身器材為主，客戶想買配套的平價品項只能去別家。公司推出瑜珈系列，補上入門價位產品線，讓客戶一站買齊。",
+            "strategy": "篩選符合品牌標準的供應商，確定製造方式、訂購數量，並進行樣品檢驗，確保產品品質達標；規畫出貨包裝、產品形象拍攝、商品文案撰寫。"
+          }
+        },
+        {
+          "badge": "品牌型錄",
+          "company": "川鋼",
+          "title": "川鋼健身器材型錄改版",
+          "desc": "將單純的產品規格型錄，改版加入其他品牌合作廣告頁與人物專訪，提升品牌能見度與價值；用於展覽發放、寄送開發新客戶與展間擺放。",
+          "result": "2023 完成內容中翻英、規格整理與類別編排；2024–2025 新增廣告頁招商與專訪專題",
+          "image": "images/CA.webp",
+          "demo_url": "https://online.fliphtml5.com/iestb/zjbo/#p=1",
+          "details": {
+            "background": "原本只是產品規格介紹，缺少品牌故事與外部合作，不易拉開與同業的差距。",
+            "strategy": "負責企劃內容、整理產品規格、販售廣告版位與印刷發包；2023 完成中翻英與類別編排，2024–2025 導入合作品牌廣告頁與人物專訪專題。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "partnership",
+      "label": "合作開發",
+      "items": [
+        {
+          "badge": "體驗行銷",
+          "company": "川鋼",
+          "title": "實體通路合作｜7 間品牌體驗點",
+          "desc": "與健身房異業合作，在北中南都設立品牌體驗點，讓顧客購買高單價器材前能先親自試用。",
+          "result": "完成 7 間體驗點布局，預約通知系統穩定運作；體驗客戶成交率約 9 成（預約名單對照訂單）",
+          "image": "images/SR.webp",
+          "demo_url": "https://www.kawasteel.co/page/8422/gymequipment-TainanShowroom",
+          "details": {
+            "background": "健身器材單價高，線上銷售常卡在「沒摸過不敢買」。自設門市要負擔租金與人事，對中小品牌成本過重，需要低成本的實體試用場域。",
+            "strategy": "執行與健身房的洽談與簽約，以 Google 表單串接 LINE 通知，建立線上預約與即時通知，追蹤體驗後的購買狀況。"
+          }
         },
         {
           "badge": "KOL 合作",
-          "title": "75萬 YouTuber 合作｜啾c 物理治療師",
+          "company": "川鋼",
+          "title": "75萬訂閱 YouTuber 合作｜啾c 物理治療師",
           "desc": "除邀約拍攝健身器材介紹影片，更延伸到線下合作，把 KOL 物理治療所設計為品牌器材實體體驗點，吸引更多潛在客戶。",
-          "result": "預約體驗數 +30% · 訂單成交率上升",
+          "result": "影片合作延伸為線下體驗點，打造高雄首間品牌器材體驗店",
           "image": "images/kawa_kol.webp",
           "demo_url": "https://youtu.be/u-J3OhtP1Uk?si=9d94oNHXGl9M7ulo&t=200",
           "details": {
             "background": "起初只是邀請 KOL 拍攝器材介紹影片；溝通中發現雙方能彼此互補，合作從線上內容延伸到線下體驗。",
             "strategy": "主動提案並協調互惠內容，取得宣傳素材，讓診所成為器材體驗點，民眾線上預約即可體驗。"
           }
+        },
+        {
+          "badge": "異業合作",
+          "company": "川鋼",
+          "title": "中秋創意聯名｜川鋼 × 連得堂餅家",
+          "desc": "中秋檔期，與台南百年老店連得堂餅家聯名推出品牌專屬壓印煎餅，執行聯名洽談、文案、活動規劃，用在地信任感替品牌加溫。",
+          "result": "設計「預約體驗 × 節慶小禮」的行動誘因，降低觀望客戶的決策門檻",
+          "image": "images/MOON.webp"
         }
       ]
     }

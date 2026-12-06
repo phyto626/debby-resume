@@ -1,46 +1,46 @@
 {
-  "sub": "橫跨數位、實體、內容與數據的全方位行銷執行力",
+  "sub": "橫跨品牌社群、活動、數位廣告與 AI 工具的全方位行銷執行力",
   "items": [
     {
       "icon": "✍",
-      "name": "文案力 × 內容策略",
-      "desc": "以故事塑造品牌溫度，從官網銷售頁到 FB 社群貼文，讓文字直接轉換業績。",
-      "tags": "FB/IG 貼文,官網文案,型錄企劃",
-      "featured": false
-    },
-    {
-      "icon": "📊",
-      "name": "數位廣告投放",
-      "desc": "Google Ads、FB 廣告操作，ROAS 達 200+。結合 GA4 數據優化廣告素材與出價策略。",
-      "tags": "Google Ads,GA4,GSC",
-      "featured": false
-    },
-    {
-      "icon": "🌐",
-      "name": "官網 SEO 優化",
-      "desc": "「TRX 單槓」關鍵字排名第一，點擊率提升 30%、加購率提升 80%，免費流量降廣告成本。",
-      "tags": "SEO,關鍵字研究,WACA/Shopline",
-      "featured": false
-    },
-    {
-      "icon": "🎪",
-      "name": "展覽 × 活動策劃",
-      "desc": "連 3 年主導 TaiSPO，策辦南部首場大力士賽事，募得百萬贊助、現場 500+ 人次。",
-      "tags": "展位規劃,贊助洽談,賽事執行",
-      "featured": false
-    },
-    {
-      "icon": "🤝",
-      "name": "KOL × 異業合作",
-      "desc": "與 57 萬訂閱 YouTuber 啾c 物理治療師合作，帶動體驗預約成長 30% 並打入高雄市場。",
-      "tags": "KOL 開發,異業聯盟,合約初擬",
+      "name": "社群經營 × 品牌公關",
+      "desc": "2026 年單篇貼文觸及超過 15 萬人，以會員故事與操作宣導帶動互動。面對粉絲負面情緒聲量，第一時間發布訊息維護品牌形象。",
+      "tags": "FB,IG,Threads,LINE OA,App,Canva",
       "featured": false
     },
     {
       "icon": "🤖",
-      "name": "AI 工具應用",
-      "desc": "熟用 ChatGPT、Claude、Notion AI，應用於內容創作、A/B 測試標題、專案流程優化。",
-      "tags": "ChatGPT,Claude,Antigravity,Codex ",
+      "name": "AI 工作流 × 數據分析",
+      "desc": "把 AI 放進行銷流程：串接社群平台與資料庫，Vibe Coding打造社群與會員分析儀表板等工具，並以 Claude、ChatGPT 產出社群素材。",
+      "tags": "Claude,ChatGPT,Codex,Antigravity,HeidiSQL",
+      "featured": false
+    },
+    {
+      "icon": "🎪",
+      "name": "線上活動 × 實體展會",
+      "desc": "主導線上社群與實體品牌活動講座的企劃簡報提案、執行到成效追蹤。負責國內外 B2B 展覽與賽事活動贊助，包含展位裝潢、進撤場統籌與現場活動企劃。",
+      "tags": "國際展覽,品牌講座,線上活動",
+      "featured": false
+    },
+    {
+      "icon": "📊",
+      "name": "廣告投放 × SEO",
+      "desc": "Google 關鍵字廣告做到 ROAS 200%+，「TRX 單槓」關鍵字搜尋排名至第一位 ；與 SEO 顧問合作，品牌 12 個關鍵字進入 Google 第 1 頁，提升官網流量。",
+      "tags": "Google Ads,GA4,GSC,Wordpress",
+      "featured": false
+    },
+    {
+      "icon": "🧭",
+      "name": "電商營運 × 會員經營",
+      "desc": "負責品牌商品上下架全流程：選品定價、素材企劃、上架販售到商品宣傳；結合節慶與時事規劃檔期，經由 LINE 官方帳號、FB、App 導流至官網商品頁，追蹤導流點擊與訂單轉換。",
+      "tags": "WACA,Shopline",
+      "featured": false
+    },
+    {
+      "icon": "🤝",
+      "name": "KOL合作x通路開發",
+      "desc": "擬定推廣內容邀約KOL,KOC互惠合作。跨產業洽談新通路，成功設立 7 間品牌體驗店。",
+      "tags": "KOL 開發,異業聯盟",
       "featured": false
     }
   ]

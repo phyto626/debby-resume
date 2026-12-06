@@ -63,17 +63,18 @@ collections:
         file: "content/projects.json"
         fields:
           - { label: "副標題", name: "sub", widget: "string" }
-          - label: "公司／專案分類"
+          - label: "技能分類"
             name: "tabs"
             widget: "list"
             fields:
-              - { label: "分類識別碼", name: "key", widget: "string", hint: "英文小寫，例如 kawasteel；請勿與其他分類重複。" }
+              - { label: "分類識別碼", name: "key", widget: "string", hint: "英文小寫，例如 social。請使用唯一識別碼，all 由網站自動建立。" }
               - { label: "前台分類名稱", name: "label", widget: "string" }
               - label: "專案"
                 name: "items"
                 widget: "list"
                 fields:
                   - { label: "類型標籤", name: "badge", widget: "string" }
+                  - { label: "公司", name: "company", widget: "select", options: ["ECOCO", "川鋼"] }
                   - { label: "標題", name: "title", widget: "string" }
                   - { label: "描述", name: "desc", widget: "text" }
                   - { label: "成果", name: "result", widget: "string" }
