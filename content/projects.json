@@ -19,12 +19,22 @@
           ]
         },
         {
-          "badge": "品牌活動",
+          "badge": "線上社群活動",
           "company": "ECOCO",
-          "title": "線上社群活動｜45萬會員感謝祭",
+          "title": "45萬會員感謝祭",
           "desc": "配合歡慶 45 萬會員里程碑，以抽獎擴散流量，帶動商城新品曝光，吸引忠實會員購買。",
-          "result": "活動期間（07/29–08/16）新增會員 7,654 位，較前 19 天（07/10–07/28）的 6,800 位多 854 位，成長 12.56%",
-          "image": ""
+          "result": "活動期間新增會員 7,654 位，成長 12.56%；商城客單價提升60%以上",
+          "image": "images/45.webp",
+          "demo_url": "https://drive.google.com/file/d/1FaFg3aJGWDQ6lWpuTafR91Zorn-9ltP5/view?usp=sharing"
+        },
+        {
+          "badge": "線上社群活動",
+          "company": "ECOCO",
+          "title": "E起挺台灣｜WBC賽事跟風",
+          "desc": "邀請粉絲到 ECOCO 回收站點，手持瓶罐與機台合照，再到 Facebook 活動貼文留言分享加油照，讓球迷應援串起線上線下互動。",
+          "result": "以時事做創意發想，帶動 UGC，獲得 675 則留言互動",
+          "image": "images/TEAM.webp",
+          "demo_url": "https://www.facebook.com/share/p/1KgKV8gusZ/"
         }
       ]
     },

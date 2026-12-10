@@ -38,8 +38,17 @@ collections:
             name: "items"
             widget: "list"
             fields:
-              - { label: "圖示（emoji）", name: "icon", widget: "string" }
               - { label: "名稱", name: "name", widget: "string" }
+              - { label: "成果摘要", name: "result", widget: "string", required: false }
+              - { label: "成果強調文字", name: "result_emphasis", widget: "string", required: false, hint: "輸入成果摘要內要放大的文字，例如 15 萬人。" }
+              - label: "執行流程"
+                name: "workflow_steps"
+                widget: "list"
+                required: false
+                max: 3
+                fields:
+                  - { label: "步驟名稱", name: "label", widget: "string" }
+                  - { label: "做法說明", name: "detail", widget: "text" }
               - { label: "說明", name: "desc", widget: "text" }
               - { label: "標籤（逗號分隔）", name: "tags", widget: "string" }
               - { label: "醒目樣式", name: "featured", widget: "boolean", default: false }
