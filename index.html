@@ -374,45 +374,68 @@
       margin-bottom: 0.5rem; color: var(--ink);
       font-size: 0.875rem; font-weight: 600; line-height: 1.5;
     }
+    /* 分段控制：一個軌道 + 跟著選取項滑動的深色膠囊 */
     .project-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 4px;
-      margin: 0 -4px 0.5rem;
+      position: relative; isolation: isolate;
+      display: flex; flex-wrap: nowrap; gap: 2px;
+      width: fit-content; max-width: 100%;
+      padding: 4px; margin-bottom: 2rem;
+      border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 1.75rem;
+      background: #fff; box-shadow: var(--shadow-rest);
+      /* 放不下時改為單行左右滑動，兩側漸隱提示還有更多 */
+      overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity; scrollbar-width: none;
+      --fade-l: 0px; --fade-r: 0px;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
     }
+    .project-tabs::-webkit-scrollbar { display: none; }
+    .project-tabs.fade-left { --fade-l: 2.5rem; }
+    .project-tabs.fade-right { --fade-r: 2.5rem; }
+    .project-tab-indicator {
+      position: absolute; z-index: -1; top: 0; left: 0;
+      width: var(--ind-w, 0); height: var(--ind-h, 0);
+      transform: translate(var(--ind-x, 0), var(--ind-y, 0));
+      border-radius: 2rem; background: var(--ink);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+      pointer-events: none;
+    }
+    .project-tabs:not(.has-indicator) .project-tab-indicator { display: none; }
     .project-filter-status {
-      margin-bottom: 1.5rem; color: var(--muted);
-      font-size: 0.875rem; line-height: 1.5;
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
     }
     .project-tab {
       appearance: none;
       flex: 0 0 auto;
+      display: inline-flex; align-items: center; gap: 0.45rem;
       min-height: 44px;
-      padding: 0.55rem 1rem;
-      border-radius: 2rem;
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      background: #fff;
+      padding: 0.55rem 0.95rem 0.55rem 1.1rem;
+      border: 0; border-radius: 2rem;
+      background: transparent;
       color: var(--muted);
       font-family: var(--font-sans);
       font-size: 0.9rem;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
+      scroll-snap-align: center;
     }
-    .project-tab:hover {
-      color: var(--ink);
-      background: rgba(0, 0, 0, 0.03);
+    .project-tab-count {
+      min-width: 1.5rem; padding: 0.1rem 0.4rem; border-radius: 1rem;
+      background: rgba(107, 124, 69, 0.12); color: var(--olive-dark);
+      font-size: 0.75rem; font-weight: 600; line-height: 1.3; text-align: center;
+      font-variant-numeric: tabular-nums;
     }
-    .project-tab[aria-selected="true"] {
-      background: var(--ink);
-      color: #fff;
+    .project-tab:hover { color: var(--ink); }
+    .project-tab[aria-selected="true"] { color: #fff; }
+    .project-tab[aria-selected="true"] .project-tab-count { background: rgba(255, 255, 255, 0.16); color: var(--accent); }
+    .project-tabs:not(.has-indicator) .project-tab[aria-selected="true"] { background: var(--ink); }
+    .project-tab:focus-visible { outline: 2px solid var(--olive); outline-offset: -2px; }
+    @media (hover: hover) and (pointer: fine) {
+      .project-tab[aria-selected="false"]:hover .project-tab-count { background: rgba(107, 124, 69, 0.2); }
     }
-    .project-tab:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
-    @media (max-width: 600px) {
-      .project-tabs { gap: 0.5rem; }
-      .project-tab { max-width: 100%; padding-inline: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
-    }
+
 
     .project-panel:not([hidden]) {
       display: grid;
@@ -668,6 +691,10 @@
       .project-card {
         transition: border-color var(--motion-slow) var(--motion-ease), transform var(--motion-slow) var(--motion-ease), box-shadow var(--motion-slow) var(--motion-ease);
       }
+      .project-tab-indicator.is-ready {
+        transition: transform 450ms var(--motion-ease), width 450ms var(--motion-ease), height 450ms var(--motion-ease);
+      }
+      .project-tab-count { transition: background-color var(--motion-slow) var(--motion-ease), color var(--motion-slow) var(--motion-ease); }
       .skill-choice, .skill-select, .skill-icon, .skill-marker, .project-tab {
         transition: background-color var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease);
       }
@@ -1088,7 +1115,13 @@ async function init() {
       btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
       btn.setAttribute('aria-controls', `panel-${tab.key}`);
       btn.id = `tab-${tab.key}`;
-      btn.textContent = tab.label;
+      const name = document.createElement('span');
+      name.textContent = tab.label;
+      const count = document.createElement('span');
+      count.className = 'project-tab-count';
+      count.textContent = tab.entries.length;
+      count.setAttribute('aria-label', `${tab.entries.length} 件`);
+      btn.append(name, count);
       if (i !== 0) btn.setAttribute('tabindex', '-1');
       tabsEl.appendChild(btn);
 
@@ -1118,6 +1151,40 @@ async function init() {
       panelsEl.appendChild(panel);
     });
     updateProjectStatus(projectTabs[0]);
+
+    // 滑動膠囊：量測選取中的分類，把膠囊移過去
+    const indicator = document.createElement('span');
+    indicator.className = 'project-tab-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    tabsEl.prepend(indicator);
+    function moveIndicator() {
+      const sel = tabsEl.querySelector('.project-tab[aria-selected="true"]');
+      if (!sel) return;
+      indicator.style.setProperty('--ind-x', `${sel.offsetLeft}px`);
+      indicator.style.setProperty('--ind-y', `${sel.offsetTop}px`);
+      indicator.style.setProperty('--ind-w', `${sel.offsetWidth}px`);
+      indicator.style.setProperty('--ind-h', `${sel.offsetHeight}px`);
+      tabsEl.classList.add('has-indicator');
+    }
+    function updateTabFades() {
+      const max = tabsEl.scrollWidth - tabsEl.clientWidth;
+      tabsEl.classList.toggle('fade-left', tabsEl.scrollLeft > 4);
+      tabsEl.classList.toggle('fade-right', max > 4 && tabsEl.scrollLeft < max - 4);
+    }
+    function revealSelectedTab(btn) {
+      if (tabsEl.scrollWidth <= tabsEl.clientWidth) return;
+      const target = btn.offsetLeft - (tabsEl.clientWidth - btn.offsetWidth) / 2;
+      tabsEl.scrollTo({ left: Math.max(0, target) });
+    }
+    moveIndicator();
+    updateTabFades();
+    requestAnimationFrame(() => indicator.classList.add('is-ready'));
+    tabsEl.addEventListener('scroll', updateTabFades, { passive: true });
+    if ('ResizeObserver' in window) {
+      const tabsResizeObserver = new ResizeObserver(() => { moveIndicator(); updateTabFades(); });
+      tabsResizeObserver.observe(tabsEl);
+    }
+    document.fonts?.ready.then(() => { moveIndicator(); updateTabFades(); });
 
     // 精選分頁底部的「看全部」按鈕
     const moreWrap = document.getElementById('project-more');
@@ -1328,6 +1395,8 @@ async function init() {
       const activeTab = projectTabs.find(tab => btn.id === `tab-${tab.key}`);
       updateProjectStatus(activeTab);
       updateMoreButton(activeTab);
+      moveIndicator();
+      revealSelectedTab(btn);
     });
 
     // Keyboard navigation for tabs
