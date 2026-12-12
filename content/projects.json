@@ -9,6 +9,7 @@
           "badge": "社群經營",
           "company": "ECOCO",
           "title": "雙品牌經營導流",
+          "featured": 3,
           "desc": "經營 ECOCO（追蹤數 3.3 萬）與台塑便利家（追蹤數 1.6 萬）的 FB 粉專，發布內容主要圍繞會員使用故事與機台操作宣導，讓粉絲多留言互動。",
           "result": "ECOCO 單篇貼文瀏覽人數 159,693（2026/06/24，自然流量、未投廣告）；機台加盟名單 280 位",
           "image": "images/ecoco_social.webp",
@@ -22,6 +23,7 @@
           "badge": "線上社群活動",
           "company": "ECOCO",
           "title": "45萬會員感謝祭",
+          "featured": 2,
           "desc": "配合歡慶 45 萬會員里程碑，以抽獎擴散流量，帶動商城新品曝光，吸引忠實會員購買。",
           "result": "活動期間新增會員 7,654 位，成長 12.56%；商城客單價提升60%以上",
           "image": "images/45.webp",
@@ -112,12 +114,13 @@
           "badge": "活動企劃",
           "company": "川鋼",
           "title": "府城純浪盃 ── 大力士賽事",
+          "featured": 4,
           "desc": "籌備近半年的南部首場全國性大力士比賽，完整規劃報名方式、贊助企劃、社群宣傳；協力溝通場勘場佈、進撤場流程。",
           "result": "社群曝光 32萬+ · 贊助金與物資合計逾 100 萬 · 200 名選手、現場約 500 人",
-          "image": "/images/1j5a7947.webp",
+          "image": "images/1j5a7947.webp",
           "images": [
-            "/images/1j5a7947.webp",
-            "/images/ppy-04111.webp"
+            "images/1j5a7947.webp",
+            "images/ppy-04111.webp"
           ],
           "demo_url": "https://youtu.be/IOuckz0E6B0?si=USzkAGPnppsqWKbV&t=96",
           "details": {
@@ -190,6 +193,7 @@
           "badge": "數位行銷",
           "company": "ECOCO",
           "title": "官網SEO優化",
+          "featured": 1,
           "desc": "與 SEO 顧問合作，針對 15 個核心關鍵字優化官網技術結構與內容；建立新文章增進內容品質，並持續優化搜尋引擎友好度與站內權重。",
           "result": "與顧問合作期間，單月點擊 863→49,348、曝光 6,108→382,966；12 個關鍵字進入 Google 第 1 頁",
           "image": "images/ecoco_seo.webp",
@@ -203,6 +207,7 @@
           "badge": "數位行銷",
           "company": "川鋼",
           "title": "Google Ads + SEO 雙軌優化",
+          "featured": 5,
           "desc": "以 GSC 找高轉換關鍵字、優化廣告圖文與出價策略，同步推進官網 SEO，讓免費流量取代付費廣告。",
           "result": "Google 關鍵字廣告 ROAS 200%+ · 「TRX 單槓」關鍵字排名 Google 第 1",
           "image": "images/kawa_ads.webp"
@@ -262,6 +267,7 @@
           "badge": "體驗行銷",
           "company": "川鋼",
           "title": "實體通路合作｜7 間品牌體驗點",
+          "featured": 6,
           "desc": "與健身房異業合作，在北中南都設立品牌體驗點，讓顧客購買高單價器材前能先親自試用。",
           "result": "完成 7 間體驗點布局，預約通知系統穩定運作；體驗客戶成交率約 9 成（預約名單對照訂單）",
           "image": "images/SR.webp",
