@@ -8,25 +8,42 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236B7C45%22/><text x=%2250%25%22 y=%2250%25%22 font-family=%22serif%22 font-size=%2265%22 font-style=%22italic%22 font-weight=%22bold%22 fill=%22%23C8A96E%22 dy=%22.35em%22 text-anchor=%22middle%22>H</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <link rel="preload" href="images/hero-portrait.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    document.documentElement.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
+    // Netlify Identity 只在後台邀請／登入連結時才需要，一般訪客不載入
+    if (/(invite|confirmation|recovery|email_change)_token|access_token/.test(location.hash)) {
+      const s = document.createElement('script');
+      s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+      s.onload = () => window.netlifyIdentity && netlifyIdentity.on('login', () => { location.href = '/admin/'; });
+      document.head.appendChild(s);
+    }
+  </script>
   <style>
     :root {
       --olive: #6B7C45;
       --olive-light: #8A9E5A;
       --olive-dark: #3a4724;
+      --olive-text: #5A6B36;
       --accent: #C8A96E;
+      --accent-text: #8A6A2A;
       --ink: #0f172a;
       --muted: #475569;
       --bg: #f8fafc;
-      --font-serif: 'Playfair Display', serif;
-      --font-sans: 'Inter', sans-serif;
+      --font-serif: 'Playfair Display', 'Noto Serif TC', serif;
+      --font-sans: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+      --section-space: clamp(5rem, 9vw, 8rem);
       --section-inset: 2rem;
       --heading-gap: 2rem;
       --content-gap: 1.5rem;
       --card-inset: 1.5rem;
       --motion-duration: 180ms;
-      --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --motion-slow: 400ms;
+      --shadow-rest: 0 4px 20px rgba(0,0,0,0.03);
+      --shadow-hover: 0 24px 48px rgba(0,0,0,0.08);
     }
 
     @media (max-width: 767px) {
@@ -35,10 +52,19 @@
         --heading-gap: 1.5rem;
         --content-gap: 1rem;
         --card-inset: 1.25rem;
+        --section-space: 4rem;
       }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 鍵盤焦點框：白色內圈 + 深色外環，深底淺底都清楚，且不會和選取樣式混淆 */
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px #fff;
+    }
+    :focus:not(:focus-visible) { outline: none; }
 
     body {
       font-family: var(--font-sans);
@@ -62,8 +88,14 @@
       background: rgba(248, 250, 252, 0.7);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid transparent;
       display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav.is-scrolled {
+      padding-block: 0.6rem;
+      background: rgba(248, 250, 252, 0.88);
+      border-bottom-color: rgba(0, 0, 0, 0.06);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
     }
     .nav-logo {
       font-family: var(--font-serif);
@@ -74,8 +106,14 @@
     .nav-links a {
       font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
       color: var(--muted); text-decoration: none;
+      position: relative; padding-block: 0.35rem;
     }
-    .nav-links a:hover { color: var(--olive); }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+      border-radius: 2px; background: var(--olive); transform: scaleX(0); transform-origin: left;
+    }
+    .nav-links a:hover, .nav-links a[aria-current="true"] { color: var(--olive-text); }
+    .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
     .nav-cta {
       background: var(--ink); color: #fff;
       padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 0.8rem; font-weight: 500;
@@ -101,7 +139,7 @@
     }
     .hero-tag {
       display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
-      color: var(--olive); background: rgba(107,124,69,0.1);
+      color: var(--olive-text); background: rgba(107,124,69,0.1);
       padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem; width: fit-content;
     }
     .hero-name {
@@ -178,10 +216,10 @@
     }
 
     /* Sections */
-    .section, .contact-section { padding-block: var(--section-inset); scroll-margin-block-start: 4.5rem; }
+    .section, .contact-section { padding-block: var(--section-space); scroll-margin-block-start: 4rem; }
     .section-header { text-align: center; margin-bottom: var(--heading-gap); }
     .section-label {
-      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0.75rem;
     }
     .section-title { font-family: var(--font-serif); font-size: 2.5rem; color: var(--ink); margin-bottom: 1rem; }
     .section-sub { font-size: 1.05rem; color: var(--muted); font-weight: 400; max-width: 600px; margin: 0 auto; line-height: 1.6; }
@@ -217,7 +255,6 @@
       cursor: pointer; scroll-margin-top: 5rem;
     }
     .skill-select[aria-expanded="true"] { cursor: default; }
-    .skill-select:focus-visible { outline: 2px solid var(--skill-accent); outline-offset: 2px; }
     .skill-icon {
       display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
       border-radius: 12px; background: var(--skill-wash); color: var(--olive-dark);
@@ -308,7 +345,7 @@
     }
     .timeline-item:hover .timeline-dot { background: var(--olive); }
     .timeline-period {
-      font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent); font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase;
+      font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent-text); font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase;
     }
     .timeline-role { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.25rem; color: var(--ink); }
     .timeline-company { font-size: 1rem; color: var(--olive-dark); font-weight: 500; margin-bottom: 1.2rem; }
@@ -335,53 +372,75 @@
     }
     .timeline-more[open] > summary::after { transform: translateY(0.12em) rotate(225deg); }
     .timeline-more > summary:hover span { text-decoration: underline; text-underline-offset: 0.22em; }
-    .timeline-more > summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
     .timeline-more:not([open]) .timeline-less, .timeline-more[open] .timeline-more-label { display: none; }
 
     /* Projects — Tab switcher */
     .project-filter-label {
+      scroll-margin-top: 5.5rem;
       margin-bottom: 0.5rem; color: var(--ink);
       font-size: 0.875rem; font-weight: 600; line-height: 1.5;
     }
+    /* 分段控制：一個軌道 + 跟著選取項滑動的深色膠囊 */
     .project-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 4px;
-      margin: 0 -4px 0.5rem;
+      position: relative; isolation: isolate;
+      display: flex; flex-wrap: nowrap; gap: 2px;
+      width: fit-content; max-width: 100%;
+      padding: 4px; margin-bottom: 2rem;
+      border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 1.75rem;
+      background: #fff; box-shadow: var(--shadow-rest);
+      /* 放不下時改為單行左右滑動，兩側漸隱提示還有更多 */
+      overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity; scrollbar-width: none;
+      --fade-l: 0px; --fade-r: 0px;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
     }
+    .project-tabs::-webkit-scrollbar { display: none; }
+    .project-tabs.fade-left { --fade-l: 2.5rem; }
+    .project-tabs.fade-right { --fade-r: 2.5rem; }
+    .project-tab-indicator {
+      position: absolute; z-index: -1; top: 0; left: 0;
+      width: var(--ind-w, 0); height: var(--ind-h, 0);
+      transform: translate(var(--ind-x, 0), var(--ind-y, 0));
+      border-radius: 2rem; background: var(--ink);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+      pointer-events: none;
+    }
+    .project-tabs:not(.has-indicator) .project-tab-indicator { display: none; }
     .project-filter-status {
-      margin-bottom: 1.5rem; color: var(--muted);
-      font-size: 0.875rem; line-height: 1.5;
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
     }
     .project-tab {
       appearance: none;
       flex: 0 0 auto;
+      display: inline-flex; align-items: center; gap: 0.45rem;
       min-height: 44px;
-      padding: 0.55rem 1rem;
-      border-radius: 2rem;
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      background: #fff;
+      padding: 0.55rem 0.95rem 0.55rem 1.1rem;
+      border: 0; border-radius: 2rem;
+      background: transparent;
       color: var(--muted);
       font-family: var(--font-sans);
       font-size: 0.9rem;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
+      scroll-snap-align: center;
     }
-    .project-tab:hover {
-      color: var(--ink);
-      background: rgba(0, 0, 0, 0.03);
+    .project-tab-count {
+      min-width: 1.5rem; padding: 0.1rem 0.4rem; border-radius: 1rem;
+      background: rgba(107, 124, 69, 0.12); color: var(--olive-dark);
+      font-size: 0.75rem; font-weight: 600; line-height: 1.3; text-align: center;
+      font-variant-numeric: tabular-nums;
     }
-    .project-tab[aria-selected="true"] {
-      background: var(--ink);
-      color: #fff;
+    .project-tab:hover { color: var(--ink); }
+    .project-tab[aria-selected="true"] { color: #fff; }
+    .project-tab[aria-selected="true"] .project-tab-count { background: rgba(255, 255, 255, 0.16); color: var(--accent); }
+    .project-tabs:not(.has-indicator) .project-tab[aria-selected="true"] { background: var(--ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .project-tab[aria-selected="false"]:hover .project-tab-count { background: rgba(107, 124, 69, 0.2); }
     }
-    .project-tab:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
-    @media (max-width: 600px) {
-      .project-tabs { gap: 0.5rem; }
-      .project-tab { max-width: 100%; padding-inline: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
-    }
+
 
     .project-panel:not([hidden]) {
       display: grid;
@@ -395,9 +454,24 @@
       box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05);
       display: flex; flex-direction: column; cursor: pointer; text-decoration: none;
     }
-    .project-card:hover { border-color: rgba(107,124,69,0.35); }
-    .project-card:focus-visible { outline: 3px solid var(--olive-light); outline-offset: 4px; }
-    .project-card-img { width: 100%; aspect-ratio: 16/10; overflow: hidden; background: #f1f5f9; }
+    .project-card { box-shadow: var(--shadow-rest); }
+    .project-card-img img { transform-origin: center; }
+    @media (hover: hover) and (pointer: fine) {
+      .project-card:hover { border-color: rgba(107,124,69,0.35); transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+      .project-card:hover .project-card-img img { transform: scale(1.04); }
+      .project-card:hover .project-card-cta span { transform: translate(2px, -2px); }
+    }
+    .project-card-cta span { display: inline-block; }
+    .project-card:focus-visible { box-shadow: 0 0 0 2px #fff, var(--shadow-hover); }
+    .project-more { display: flex; justify-content: center; margin-top: 2.5rem; }
+    .project-more[hidden] { display: none; }
+    .project-more button {
+      appearance: none; min-height: 44px; padding: 0.8rem 1.75rem; border-radius: 2rem;
+      border: 1px solid rgba(15,23,42,0.15); background: #fff; color: var(--ink);
+      font: 500 0.9rem var(--font-sans); cursor: pointer;
+    }
+    .project-more button:hover { border-color: var(--olive); color: var(--olive-dark); }
+    .project-card-img { width: 100%; aspect-ratio: 16/10; overflow: hidden; background: #eef0eb; }
     .project-card-img img { width: 100%; height: 100%; object-fit: cover; }
     .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
     .project-badge {
@@ -479,7 +553,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
     .carousel-btn:hover { background: #fff; }
-    .carousel-btn:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
     .carousel-btn[hidden] { display: none; }
     .carousel-prev { left: 0.75rem; }
     .carousel-next { right: 0.75rem; }
@@ -504,7 +577,6 @@
       padding: 0;
     }
     .carousel-dot.is-active { background: #fff; transform: scale(1.3); }
-    .carousel-dot:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
     .project-dialog-close {
       position: absolute;
       top: 1rem;
@@ -521,9 +593,8 @@
       cursor: pointer;
     }
     .project-dialog-close:hover { background: #fff; }
-    .project-dialog-close:focus-visible { outline: 3px solid var(--olive-light); outline-offset: 3px; }
     .project-dialog-body { padding: var(--card-inset); }
-    .project-dialog-label { font-size: 0.8rem; font-weight: 600; color: var(--olive); margin-bottom: 0.5rem; }
+    .project-dialog-label { font-size: 0.8rem; font-weight: 600; color: var(--olive-text); margin-bottom: 0.5rem; }
     .project-dialog-title { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; margin-bottom: 0.8rem; color: var(--ink); }
     .project-dialog-desc { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 1.25rem; }
     .project-detail-section { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(15,23,42,0.09); }
@@ -539,7 +610,6 @@
     .project-dialog-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .project-demo-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.7rem 1.25rem; border-radius: 2rem; background: var(--ink); color: #fff; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease; }
     .project-demo-link:hover { transform: translateY(-1px); background: var(--olive-dark); }
-    .project-demo-link:focus-visible { outline: 3px solid var(--olive-light); outline-offset: 3px; }
     @media (max-width: 600px) {
       .project-dialog { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); border-radius: 20px; }
       .project-dialog-visual { min-height: 125px; max-height: 220px; }
@@ -551,6 +621,7 @@
     /* Contact */
     .contact-section { background: var(--ink); color: #fff; }
     .contact-section .section-title { color: #fff; }
+    .contact-section .section-label { color: var(--accent); }
     .contact-grid { display: flex; justify-content: center; gap: var(--content-gap); flex-wrap: wrap; }
     .contact-item { padding: 0.5rem var(--card-inset); text-align: center; overflow-wrap: anywhere; }
     .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; }
@@ -568,33 +639,72 @@
     .footer-logo { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: #fff; }
     .footer-logo span { color: var(--accent); font-style: italic; }
 
-    /* Loading screen */
-    #loading { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 9999; }
-    #loading.hide { opacity: 0; pointer-events: none; }
-    .loading-logo { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; color: var(--ink); }
-    .loading-logo span { color: var(--accent); font-style: italic; }
+    /* Skeleton：內容載入前先顯示版面，避免整頁空白 */
+    .hero-tag:empty, .hero-name:empty, .hero-subtitle:empty, .section-sub:empty {
+      display: block; border-radius: 0.5rem;
+      background: linear-gradient(90deg, #eceff1 0%, #f6f7f8 50%, #eceff1 100%) 0 0 / 200% 100%;
+    }
+    .hero-tag:empty { width: 13rem; height: 1.9rem; border-radius: 2rem; }
+    .hero-name:empty { width: min(22rem, 100%); height: 9rem; }
+    .hero-subtitle:empty { width: min(20rem, 90%); height: 1.5rem; }
+    .section-sub:empty { width: min(24rem, 80%); height: 1.4rem; }
+    .contact-section .section-sub:empty { background: rgba(255,255,255,0.08); }
+    .hero-quote:empty { visibility: hidden; }
+
+    /* Scroll reveal：只有 JS 與動效皆可用時才隱藏，避免內容消失 */
+    .motion-ok [data-reveal] {
+      transition: opacity 600ms var(--motion-ease), transform 600ms var(--motion-ease);
+      transition-delay: calc(var(--i, 0) * 70ms);
+    }
+    .motion-ok [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(18px); }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
+      .nav { transition: padding var(--motion-slow) var(--motion-ease), background-color var(--motion-slow) var(--motion-ease), box-shadow var(--motion-slow) var(--motion-ease), border-color var(--motion-slow) var(--motion-ease); }
       .nav-links a { transition: color var(--motion-duration) var(--motion-ease); }
-      .nav-cta, .btn-primary, .timeline-dot, .project-demo-link, .project-dialog-close, .carousel-btn {
+      .nav-links a::after { transition: transform var(--motion-slow) var(--motion-ease); }
+      .hero-tag:empty, .hero-name:empty, .hero-subtitle:empty, .section-sub:empty { animation: shimmer 1.4s linear infinite; }
+      @keyframes shimmer { to { background-position: -200% 0; } }
+      .project-card-img img, .project-card-cta span { transition: transform 600ms var(--motion-ease); }
+      .project-more button { transition: border-color var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease); }
+      .btn-primary, .btn-secondary, .nav-cta { transition: background-color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease), transform var(--motion-slow) var(--motion-ease); }
+      .btn-primary:hover, .btn-secondary:hover, .nav-cta:hover { transform: translateY(-2px); }
+      .project-panel.is-entering .project-card {
+        animation: card-in 520ms var(--motion-ease) both;
+        animation-delay: calc(var(--i, 0) * 55ms);
+      }
+      @keyframes card-in { from { opacity: 0; transform: translateY(14px); } }
+      .skill-panel:not([hidden]) > * { animation: rise-in var(--motion-slow) var(--motion-ease) both; }
+      .skill-panel:not([hidden]) > :nth-child(2) { animation-delay: 50ms; }
+      .skill-panel:not([hidden]) > :nth-child(3) { animation-delay: 100ms; }
+      .project-dialog[open] { animation: dialog-in var(--motion-slow) var(--motion-ease); }
+      .project-dialog[open]::backdrop { animation: fade-in var(--motion-slow) var(--motion-ease); }
+      .hero-left > :not(:empty) { animation: rise-in 700ms var(--motion-ease) both; }
+      .hero-left > :nth-child(2) { animation-delay: 60ms; }
+      .hero-left > :nth-child(3) { animation-delay: 120ms; }
+      .hero-left > :nth-child(4) { animation-delay: 180ms; }
+      .hero-left > :nth-child(5) { animation-delay: 240ms; }
+      .hero-portrait:not([hidden]) { animation: fade-in 900ms var(--motion-ease) 150ms both; }
+      @keyframes dialog-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+      .timeline-dot, .project-demo-link, .project-dialog-close, .carousel-btn {
         transition: background-color var(--motion-duration) var(--motion-ease);
       }
-      .btn-secondary, .project-card {
-        transition: background-color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease);
+      .project-card {
+        transition: border-color var(--motion-slow) var(--motion-ease), transform var(--motion-slow) var(--motion-ease), box-shadow var(--motion-slow) var(--motion-ease);
       }
+      .project-tab-indicator.is-ready {
+        transition: transform 450ms var(--motion-ease), width 450ms var(--motion-ease), height 450ms var(--motion-ease);
+      }
+      .project-tab-count { transition: background-color var(--motion-slow) var(--motion-ease), color var(--motion-slow) var(--motion-ease); }
       .skill-choice, .skill-select, .skill-icon, .skill-marker, .project-tab {
         transition: background-color var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease);
       }
       .carousel-dot { transition: background-color var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease); }
-      .carousel-slide, #loading { transition: opacity var(--motion-duration) var(--motion-ease); }
-      .skill-panel:not([hidden]), .project-panel:not([hidden]), .project-dialog[open] {
-        animation: fade-in var(--motion-duration) var(--motion-ease);
-      }
+      .carousel-slide { transition: opacity var(--motion-slow) var(--motion-ease); }
       .timeline-more[open] > .timeline-highlights {
         animation: rise-in var(--motion-duration) var(--motion-ease);
       }
       @keyframes fade-in { from { opacity: 0; } }
-      @keyframes rise-in { from { opacity: 0; transform: translateY(4px); } }
+      @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
     }
 
     @media (max-width: 900px) {
@@ -637,10 +747,6 @@
 </head>
 <body>
 
-<div id="loading">
-  <div class="loading-logo">Debby<span> Huang</span></div>
-</div>
-
 <nav class="nav">
   <div class="nav-logo">Debby<span> Huang</span></div>
   <div class="nav-links">
@@ -667,7 +773,7 @@
     </div>
     <div class="hero-portrait" hidden>
       <div class="hero-photo-frame">
-        <img id="hero-photo" alt="Debby Huang" fetchpriority="high" />
+        <img id="hero-photo" alt="Debby Huang" fetchpriority="high" width="900" height="1157" decoding="async" />
       </div>
     </div>
   </div>
@@ -677,19 +783,19 @@
 <!-- SKILLS -->
 <section class="section skills-section" id="skills">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header" data-reveal>
       <p class="section-label">Core Skills</p>
       <h2 class="section-title">核心能力</h2>
       <p class="section-sub" id="skills-sub"></p>
     </div>
-    <div class="skills-index" id="skills-index"></div>
+    <div class="skills-index" id="skills-index" data-reveal></div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
 <section class="section" id="experience">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header" data-reveal>
       <p class="section-label">Experience & Timeline</p>
       <h2 class="section-title">工作經歷</h2>
       <p class="section-sub" id="exp-sub"></p>
@@ -703,7 +809,7 @@
 <!-- PROJECTS -->
 <section class="section" id="projects" style="background: rgba(0,0,0,0.02)">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header" data-reveal>
       <p class="section-label">Project Showcase</p>
       <h2 class="section-title">代表專案</h2>
       <p class="section-sub" id="projects-sub"></p>
@@ -712,6 +818,9 @@
     <div class="project-tabs" role="tablist" aria-labelledby="project-filter-label" id="project-tabs"></div>
     <p class="project-filter-status" role="status" id="project-filter-status"></p>
     <div id="project-panels"></div>
+    <div class="project-more" id="project-more" hidden>
+      <button type="button" id="project-more-btn"></button>
+    </div>
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
       <button class="project-dialog-close" id="project-dialog-close" type="button" aria-label="關閉專案介紹">×</button>
       <div class="project-dialog-visual" id="project-dialog-visual" hidden>
@@ -742,12 +851,12 @@
 <!-- CONTACT -->
 <section class="contact-section" id="contact">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header" data-reveal>
       <p class="section-label">Get in Touch</p>
       <h2 class="section-title" id="contact-title"></h2>
       <p class="section-sub" id="contact-sub" style="color: rgba(255,255,255,0.7)"></p>
     </div>
-    <div class="contact-grid" id="contact-grid"></div>
+    <div class="contact-grid" id="contact-grid" data-reveal></div>
   </div>
 </section>
 
@@ -760,7 +869,9 @@
 
 <script>
 async function loadJSON(path) {
-  const r = await fetch(path + '?v=' + Date.now());
+  // no-cache：每次向伺服器驗證（未改動回 304），CMS 更新能即時反映，又不必每次重新下載
+  const r = await fetch(path, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${path} ${r.status}`);
   return r.json();
 }
 
@@ -946,7 +1057,7 @@ async function init() {
       const visibleCount = index < 2 ? 3 : highlights.length;
       const remaining = highlights.slice(visibleCount);
       return `
-        <div class="timeline-item">
+        <div class="timeline-item" data-reveal>
           <div class="timeline-dot"></div>
           <p class="timeline-period">${esc(e.period)}</p>
           <h3 class="timeline-role">${esc(e.role)}</h3>
@@ -981,9 +1092,14 @@ async function init() {
       label,
       entries: items.map(project => ({ project, category: label })),
     }));
+    const allEntries = skillTabs.flatMap(tab => tab.entries);
+    const featuredEntries = allEntries
+      .filter(({ project }) => Number(project.featured) > 0)
+      .sort((a, b) => Number(a.project.featured) - Number(b.project.featured));
     const projectTabs = [
-      { key: 'all', label: '全部', entries: skillTabs.flatMap(tab => tab.entries) },
+      ...(featuredEntries.length ? [{ key: 'featured', label: '精選', entries: featuredEntries }] : []),
       ...skillTabs,
+      { key: 'all', label: '全部', entries: allEntries },
     ];
     function updateProjectStatus(tab) {
       projectStatus.textContent = `${tab.label} · ${tab.entries.length} 件專案`;
@@ -999,7 +1115,13 @@ async function init() {
       btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
       btn.setAttribute('aria-controls', `panel-${tab.key}`);
       btn.id = `tab-${tab.key}`;
-      btn.textContent = tab.label;
+      const name = document.createElement('span');
+      name.textContent = tab.label;
+      const count = document.createElement('span');
+      count.className = 'project-tab-count';
+      count.textContent = tab.entries.length;
+      count.setAttribute('aria-label', `${tab.entries.length} 件`);
+      btn.append(name, count);
       if (i !== 0) btn.setAttribute('tabindex', '-1');
       tabsEl.appendChild(btn);
 
@@ -1012,7 +1134,7 @@ async function init() {
       panel.hidden = i !== 0;
 
       panel.innerHTML = tab.entries.map(({ project: p }, projectIndex) => `
-        <a href="#projects" class="project-card" aria-haspopup="dialog" aria-label="查看 ${esc(p.title)} 的專案詳情" data-tab-key="${esc(tab.key)}" data-project-index="${projectIndex}">
+        <a href="#projects" class="project-card" style="--i:${Math.min(projectIndex, 8)}" aria-haspopup="dialog" aria-label="查看 ${esc(p.title)} 的專案詳情" data-tab-key="${esc(tab.key)}" data-project-index="${projectIndex}">
           ${p.image ? `<div class="project-card-img"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>` : ''}
           <div class="project-body">
             <div class="project-meta">
@@ -1029,6 +1151,74 @@ async function init() {
       panelsEl.appendChild(panel);
     });
     updateProjectStatus(projectTabs[0]);
+
+    // 滑動膠囊：量測選取中的分類，把膠囊移過去
+    const indicator = document.createElement('span');
+    indicator.className = 'project-tab-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    tabsEl.prepend(indicator);
+    function moveIndicator() {
+      const sel = tabsEl.querySelector('.project-tab[aria-selected="true"]');
+      if (!sel) return;
+      indicator.style.setProperty('--ind-x', `${sel.offsetLeft}px`);
+      indicator.style.setProperty('--ind-y', `${sel.offsetTop}px`);
+      indicator.style.setProperty('--ind-w', `${sel.offsetWidth}px`);
+      indicator.style.setProperty('--ind-h', `${sel.offsetHeight}px`);
+      tabsEl.classList.add('has-indicator');
+    }
+    function updateTabFades() {
+      const max = tabsEl.scrollWidth - tabsEl.clientWidth;
+      tabsEl.classList.toggle('fade-left', tabsEl.scrollLeft > 4);
+      tabsEl.classList.toggle('fade-right', max > 4 && tabsEl.scrollLeft < max - 4);
+    }
+    function revealSelectedTab(btn) {
+      if (tabsEl.scrollWidth <= tabsEl.clientWidth) return;
+      const target = btn.offsetLeft - (tabsEl.clientWidth - btn.offsetWidth) / 2;
+      tabsEl.scrollTo({ left: Math.max(0, target) });
+    }
+    moveIndicator();
+    updateTabFades();
+    requestAnimationFrame(() => indicator.classList.add('is-ready'));
+    tabsEl.addEventListener('scroll', updateTabFades, { passive: true });
+    if ('ResizeObserver' in window) {
+      const tabsResizeObserver = new ResizeObserver(() => { moveIndicator(); updateTabFades(); });
+      tabsResizeObserver.observe(tabsEl);
+    }
+    document.fonts?.ready.then(() => { moveIndicator(); updateTabFades(); });
+
+    // 精選分頁底部的「看全部」按鈕
+    const moreWrap = document.getElementById('project-more');
+    const moreBtn = document.getElementById('project-more-btn');
+    function updateMoreButton(tab) {
+      moreWrap.hidden = tab.key !== 'featured';
+    }
+    if (featuredEntries.length) {
+      moreBtn.textContent = `看全部 ${allEntries.length} 件專案`;
+      moreBtn.addEventListener('click', () => {
+        document.getElementById('tab-all').click();
+        document.getElementById('project-filter-label').scrollIntoView({ block: 'start' });
+      });
+    }
+    updateMoreButton(projectTabs[0]);
+
+    function playPanelEntrance(panel) {
+      if (!document.documentElement.classList.contains('motion-ok')) return;
+      panel.classList.remove('is-entering');
+      void panel.offsetWidth;
+      panel.classList.add('is-entering');
+    }
+    // 第一次捲到專案區時才播放卡片進場
+    const firstPanel = panelsEl.querySelector('.project-panel:not([hidden])');
+    if (firstPanel && 'IntersectionObserver' in window && document.documentElement.classList.contains('motion-ok')) {
+      firstPanel.querySelectorAll('.project-card').forEach(card => { card.style.opacity = '0'; });
+      const panelObserver = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        panelObserver.disconnect();
+        firstPanel.querySelectorAll('.project-card').forEach(card => { card.style.opacity = ''; });
+        playPanelEntrance(firstPanel);
+      }, { threshold: 0.1 });
+      panelObserver.observe(firstPanel);
+    }
 
     // Project case study dialog
     const projectDialog = document.getElementById('project-dialog');
@@ -1198,8 +1388,15 @@ async function init() {
 
       btn.setAttribute('aria-selected', 'true');
       btn.removeAttribute('tabindex');
-      document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
-      updateProjectStatus(projectTabs.find(tab => btn.id === `tab-${tab.key}`));
+      const nextPanel = document.getElementById(btn.getAttribute('aria-controls'));
+      nextPanel.hidden = false;
+      nextPanel.querySelectorAll('.project-card').forEach(card => { card.style.opacity = ''; });
+      playPanelEntrance(nextPanel);
+      const activeTab = projectTabs.find(tab => btn.id === `tab-${tab.key}`);
+      updateProjectStatus(activeTab);
+      updateMoreButton(activeTab);
+      moveIndicator();
+      revealSelectedTab(btn);
     });
 
     // Keyboard navigation for tabs
@@ -1234,22 +1431,59 @@ async function init() {
     console.error('載入內容失敗：', e);
   }
 
-  document.getElementById('loading').classList.add('hide');
   animateStats(document.getElementById('stats-grid'));
+  setupReveal();
 }
+
+// 區塊進場：進入視窗時淡入上浮
+function setupReveal() {
+  const items = document.querySelectorAll('[data-reveal]');
+  if (!document.documentElement.classList.contains('motion-ok') || !('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  document.querySelectorAll('.timeline [data-reveal]').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 3)));
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(el => revealObserver.observe(el));
+}
+
+// 導覽列：捲動後收合，並標示目前所在區塊
+function setupNav() {
+  const nav = document.querySelector('.nav');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      nav.classList.toggle('is-scrolled', scrollY > 24);
+      ticking = false;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (!('IntersectionObserver' in window)) return;
+  const links = new Map([...document.querySelectorAll('.nav-links a')].map(a => [a.getAttribute('href').slice(1), a]));
+  const sectionObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      links.forEach(a => a.removeAttribute('aria-current'));
+      links.get(entry.target.id)?.setAttribute('aria-current', 'true');
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((_, id) => { const el = document.getElementById(id); if (el) sectionObserver.observe(el); });
+}
+
+setupNav();
 
 init();
 </script>
-<script>
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", user => {
-      if (!user) {
-        window.netlifyIdentity.on("login", () => {
-          document.location.href = "/admin/";
-        });
-      }
-    });
-  }
-</script>
+
 </body>
 </html>
