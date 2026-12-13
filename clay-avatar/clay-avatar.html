@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Debby Huang｜黏土風自我介紹動畫</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Noto+Sans+TC:wght@500;700&family=Inter:wght@700&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#e9e3d6}
+  body{display:grid;place-items:center;min-height:100vh}
+  svg{display:block;width:1008px;height:848px}
+  .zh{font-family:'Noto Sans TC',sans-serif}
+  .num{font-family:'Playfair Display',serif;font-variant-numeric:lining-nums}
+  .en{font-family:'Inter',sans-serif}
+</style>
+</head>
+<body>
+<!--
+  1008 x 848, 10 秒循環。render(t) 為純函式：同一個 t 永遠畫出同一格，
+  方便 render.js 逐格輸出成 MP4。直接用瀏覽器開啟則以 12fps（逐格動畫感）播放。
+-->
+<svg id="stage" viewBox="0 0 1008 848" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+    <stop offset="0" stop-color="#FBF7EE"/>
+    <stop offset="1" stop-color="#EDE5D4"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#F7E3A6" stop-opacity=".85"/>
+    <stop offset="1" stop-color="#F7E3A6" stop-opacity="0"/>
+  </radialGradient>
+
+  <!-- 黏土質感：模糊的 alpha 當作凸起高度 + 少量雜訊（指紋感），再打漫射光與高光 -->
+  <filter id="clay" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
+    <feTurbulence class="boil" type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="1" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.07 0 0 0 0" result="na"/>
+    <feComposite in="b" in2="na" operator="arithmetic" k2="1" k3="1" result="bump"/>
+    <feDiffuseLighting in="bump" surfaceScale="7" diffuseConstant="1.05" lighting-color="#fff" result="diff">
+      <feDistantLight azimuth="235" elevation="58"/>
+    </feDiffuseLighting>
+    <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="1.18" result="lit"/>
+    <feSpecularLighting in="bump" surfaceScale="7" specularConstant=".55" specularExponent="16" lighting-color="#fff" result="spec">
+      <feDistantLight azimuth="235" elevation="52"/>
+    </feSpecularLighting>
+    <feComposite in="spec" in2="SourceAlpha" operator="in" result="spec2"/>
+    <feComposite in="lit" in2="spec2" operator="arithmetic" k2="1" k3=".32" result="lit2"/>
+    <feComposite in="lit2" in2="SourceAlpha" operator="in" result="body"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="sb"/>
+    <feOffset in="sb" dx="5" dy="11" result="so"/>
+    <feFlood flood-color="#5b4a2e" flood-opacity=".22"/>
+    <feComposite in2="so" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="body"/></feMerge>
+  </filter>
+
+  <!-- 小物件版（眼睛、文字、細節）：凸起較細 -->
+  <filter id="clayS" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="3" diffuseConstant="1.05" lighting-color="#fff" result="diff">
+      <feDistantLight azimuth="235" elevation="58"/>
+    </feDiffuseLighting>
+    <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="1.16" result="lit"/>
+    <feSpecularLighting in="b" surfaceScale="3" specularConstant=".5" specularExponent="18" lighting-color="#fff" result="spec">
+      <feDistantLight azimuth="235" elevation="52"/>
+    </feSpecularLighting>
+    <feComposite in="spec" in2="SourceAlpha" operator="in" result="spec2"/>
+    <feComposite in="lit" in2="spec2" operator="arithmetic" k2="1" k3=".3" result="lit2"/>
+    <feComposite in="lit2" in2="SourceAlpha" operator="in"/>
+  </filter>
+
+  <!-- 整體顆粒 -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence class="boil" type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="1"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+</defs>
+
+<rect width="1008" height="848" fill="url(#bg)"/>
+
+<!-- ===== 背景飄浮物（在人物後面） ===== -->
+<g id="bulbGlow" opacity="0"><circle cx="504" cy="112" r="95" fill="url(#glow)"/></g>
+
+<!-- 左側：社群貼文卡片 -->
+<g id="cards"></g>
+<!-- 右側：儀表板 -->
+<g id="dash" opacity="0">
+  <g filter="url(#clay)">
+    <rect x="-145" y="-105" width="290" height="210" rx="26" fill="#FFFCF5"/>
+  </g>
+  <g filter="url(#clayS)">
+    <circle cx="-118" cy="-82" r="6" fill="#D9776F"/>
+    <circle cx="-100" cy="-82" r="6" fill="#C8A96E"/>
+    <circle cx="-82" cy="-82" r="6" fill="#8A9E5A"/>
+    <rect x="-120" y="-62" width="128" height="10" rx="5" fill="#E4DCCB"/>
+    <g id="bars">
+      <rect class="bar" x="-120" width="22" rx="7" fill="#8A9E5A" data-h="52"/>
+      <rect class="bar" x="-90"  width="22" rx="7" fill="#8A9E5A" data-h="78"/>
+      <rect class="bar" x="-60"  width="22" rx="7" fill="#6B7C45" data-h="64"/>
+      <rect class="bar" x="-30"  width="22" rx="7" fill="#3a4724" data-h="104"/>
+    </g>
+    <rect x="-124" y="80" width="124" height="6" rx="3" fill="#E4DCCB"/>
+    <circle cx="74" cy="-6" r="44" fill="none" stroke="#E4DCCB" stroke-width="20"/>
+    <circle id="donut" cx="74" cy="-6" r="44" fill="none" stroke="#6B7C45" stroke-width="20"
+            stroke-linecap="round" transform="rotate(-90 74 -6)" stroke-dasharray="0 400"/>
+    <circle id="donut2" cx="74" cy="-6" r="44" fill="none" stroke="#C8A96E" stroke-width="20"
+            stroke-linecap="round" transform="rotate(150 74 -6)" stroke-dasharray="0 400"/>
+    <polyline id="spark" points="22,82 48,66 74,74 100,50 126,40" fill="none" stroke="#3a4724"
+              stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 200"/>
+  </g>
+</g>
+
+<!-- 檔案方塊 HTML / XLSX / PPTX -->
+<g id="chips"></g>
+
+<!-- 15萬+ 徽章 -->
+<g id="badge" opacity="0">
+  <g filter="url(#clay)">
+    <rect x="-118" y="-46" width="236" height="92" rx="46" fill="#1b2438"/>
+  </g>
+  <g filter="url(#clayS)">
+    <text class="num" x="-8" y="10" font-size="44" font-weight="700" fill="#C8A96E" text-anchor="middle">15萬+</text>
+  </g>
+  <text class="zh" x="-8" y="34" font-size="14" font-weight="500" fill="#E9E2D2" text-anchor="middle" letter-spacing="2">單篇貼文觸及</text>
+  <g filter="url(#clayS)"><path d="M84 -12 l6 12 l13 2 l-9 9 l2 13 l-12 -6 l-12 6 l2 -13 l-9 -9 l13 -2z" fill="#C8A96E"/></g>
+</g>
+
+<!-- ===== 人物 ===== -->
+<g id="char">
+  <!-- 後髮 -->
+  <g filter="url(#clay)">
+    <path id="hairBack" d="M366 336 C354 150 654 150 642 336 L652 478 C654 506 622 512 600 500 L408 500 C386 512 354 506 356 478 Z" fill="#2b2427"/>
+  </g>
+  <!-- 身體：米色針織上衣 -->
+  <g id="torso">
+    <g filter="url(#clay)">
+      <path d="M392 530 C392 480 440 456 504 456 C568 456 616 480 616 530 L634 680 L374 680 Z" fill="#EFE2C8"/>
+    </g>
+    <g filter="url(#clayS)" opacity=".55" stroke="#DCCBA8" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M440 505 L432 660"/><path d="M472 498 L468 660"/><path d="M536 498 L540 660"/><path d="M568 505 L576 660"/>
+    </g>
+  </g>
+  <!-- 脖子 -->
+  <g filter="url(#clayS)"><rect x="484" y="420" width="40" height="52" rx="16" fill="#E6B897"/></g>
+  <!-- 荷葉領 -->
+  <g filter="url(#clayS)" fill="#F7EDDA">
+    <circle cx="458" cy="470" r="16"/><circle cx="478" cy="478" r="16"/><circle cx="504" cy="481" r="16"/>
+    <circle cx="530" cy="478" r="16"/><circle cx="550" cy="470" r="16"/>
+  </g>
+
+  <!-- 頭 -->
+  <g id="head">
+    <g filter="url(#clay)"><ellipse cx="504" cy="322" rx="112" ry="118" fill="#F3CDB0"/></g>
+    <!-- 腮紅 -->
+    <ellipse cx="438" cy="370" rx="19" ry="10" fill="#EE9C96" opacity=".45"/>
+    <ellipse cx="570" cy="370" rx="19" ry="10" fill="#EE9C96" opacity=".45"/>
+    <!-- 眼睛 -->
+    <g id="eyeL" filter="url(#clayS)">
+      <g class="open"><ellipse cx="0" cy="0" rx="10" ry="13" fill="#2b2427"/><circle cx="-3" cy="-5" r="3.6" fill="#fff"/></g>
+      <path class="shut" d="M-13 2 Q0 -10 13 2" fill="none" stroke="#2b2427" stroke-width="5" stroke-linecap="round" opacity="0"/>
+    </g>
+    <g id="eyeR" filter="url(#clayS)">
+      <g class="open"><ellipse cx="0" cy="0" rx="10" ry="13" fill="#2b2427"/><circle cx="-3" cy="-5" r="3.6" fill="#fff"/></g>
+      <path class="shut" d="M-13 2 Q0 -10 13 2" fill="none" stroke="#2b2427" stroke-width="5" stroke-linecap="round" opacity="0"/>
+    </g>
+    <!-- 鼻子、嘴巴 -->
+    <path d="M500 356 Q505 362 510 356" fill="none" stroke="#D99A7E" stroke-width="3.5" stroke-linecap="round"/>
+    <g filter="url(#clayS)">
+      <path id="mouthSmile" d="M486 382 Q504 398 522 382" fill="none" stroke="#9B4446" stroke-width="5" stroke-linecap="round"/>
+      <path id="mouthOpen" d="M484 379 Q504 381 524 379 Q522 404 504 405 Q486 404 484 379 Z" fill="#B24B4E" opacity="0"/>
+    </g>
+    <!-- 瀏海與鬢髮 -->
+    <g filter="url(#clay)" fill="#2b2427">
+      <path d="M386 312 C372 214 420 180 504 180 C588 180 636 214 622 312 C600 300 560 290 504 290 C448 290 408 300 386 312 Z"/>
+      <path d="M386 300 C378 350 384 404 404 448 L424 440 C410 396 408 346 414 300 Z"/>
+      <path d="M622 300 C630 350 624 404 604 448 L584 440 C598 396 600 346 594 300 Z"/>
+    </g>
+  </g>
+</g>
+
+<!-- 燈泡 -->
+<g id="bulb" opacity="0">
+  <g filter="url(#clay)">
+    <circle cx="0" cy="0" r="34" fill="#F6E2A4"/>
+    <rect x="-16" y="28" width="32" height="24" rx="7" fill="#3a4724"/>
+  </g>
+  <g id="rays" stroke="#C8A96E" stroke-width="6" stroke-linecap="round" filter="url(#clayS)">
+    <path d="M0 -50 L0 -64"/><path d="M38 -36 L48 -46"/><path d="M-38 -36 L-48 -46"/><path d="M50 2 L64 2"/><path d="M-50 2 L-64 2"/>
+  </g>
+</g>
+
+<!-- 書桌 -->
+<g filter="url(#clay)">
+  <rect x="150" y="648" width="708" height="260" rx="28" fill="#6B7C45"/>
+  <rect x="190" y="690" width="628" height="10" rx="5" fill="#5f6f3c"/>
+  <rect x="122" y="600" width="764" height="74" rx="32" fill="#8A9E5A"/>
+</g>
+
+<!-- 桌前名牌：Wordmark -->
+<g id="plaque">
+  <g filter="url(#clay)"><rect x="354" y="722" width="300" height="76" rx="22" fill="#1b2438"/></g>
+  <g filter="url(#clayS)">
+    <text x="504" y="772" text-anchor="middle" font-size="36" font-weight="700" style="font-family:'Playfair Display',serif">
+      <tspan fill="#FFFFFF">Debby </tspan><tspan fill="#C8A96E" font-style="italic" font-weight="600">Huang</tspan>
+    </text>
+  </g>
+</g>
+
+<!-- 書 -->
+<g id="book">
+  <g filter="url(#clay)">
+    <path d="M176 606 Q300 596 424 606 L428 650 Q300 640 172 650 Z" fill="#26324d"/>
+    <path d="M300 614 Q246 590 188 600 L190 638 Q246 630 300 646 Z" fill="#FBF5E7"/>
+    <path d="M300 614 Q354 590 412 600 L410 638 Q354 630 300 646 Z" fill="#FBF5E7"/>
+  </g>
+  <g stroke="#D8CDB6" stroke-width="3" stroke-linecap="round" opacity=".9">
+    <path d="M206 610 Q246 604 284 616"/><path d="M206 620 Q246 614 284 626"/>
+    <path d="M316 616 Q354 604 394 610"/><path d="M316 626 Q354 614 394 620"/>
+  </g>
+  <g id="flipPage" filter="url(#clay)" opacity="0">
+    <path d="M0 0 Q56 -24 112 -14 L110 24 Q56 16 0 32 Z" fill="#FFFBF2"/>
+  </g>
+</g>
+
+<!-- 手臂（在書桌之上） -->
+<g filter="url(#clay)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path id="armL" stroke="#EFE2C8" stroke-width="46"/>
+  <path id="armR" stroke="#EFE2C8" stroke-width="46"/>
+</g>
+<g filter="url(#clayS)" fill="#F1C6A6">
+  <circle id="handL" r="21"/>
+  <circle id="handR" r="21"/>
+</g>
+
+<!-- 放大鏡 -->
+<g id="magnifier" opacity="0">
+  <g filter="url(#clay)">
+    <path d="M30 30 L76 84" stroke="#26324d" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#3a4724" stroke-width="15"/>
+  </g>
+  <circle cx="0" cy="0" r="43" fill="#E6F0EA" opacity=".28"/>
+  <path d="M-26 -18 Q-20 -30 -6 -34" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/>
+</g>
+
+<!-- 筆電（背面，擋住打字的手） -->
+<g filter="url(#clay)">
+  <rect x="650" y="586" width="206" height="26" rx="12" fill="#3a4724"/>
+  <path d="M672 456 L834 456 Q846 456 846 468 L846 594 L660 594 L660 468 Q660 456 672 456 Z" fill="#4b5a30"/>
+</g>
+<g filter="url(#clayS)"><circle cx="753" cy="524" r="12" fill="#8A9E5A"/></g>
+
+<!-- 金色火花 ✦ -->
+<g id="sparkles"></g>
+
+<!-- 愛心與留言泡泡 -->
+<g id="pops"></g>
+
+<!-- 顆粒 -->
+<rect width="1008" height="848" filter="url(#grain)" opacity=".06" style="mix-blend-mode:multiply"/>
+</svg>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - k, 3);
+const eInOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eBack = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+// 出場（彈出）與退場（縮回）合成的縮放值
+const popScale = (t, inAt, outAt, dIn = .45, dOut = .35) =>
+  eBack(seg(t, inAt, inAt + dIn)) * (1 - eInOut(seg(t, outAt, outAt + dOut)));
+const el = (tag, attrs, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const place = (node, x, y, s = 1, r = 0, o = 1) => {
+  node.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${Math.max(s, 0.0001).toFixed(4)})`);
+  node.setAttribute('opacity', clamp(o).toFixed(3));
+};
+
+/* ---------- 建立重複物件 ---------- */
+const CARD_FROM = [300, 600];
+const CARDS = [
+  { to: [118, 262], rot: -8, at: 2.15, out: 8.55, hue: '#8A9E5A' },
+  { to: [292, 318], rot: 6,  at: 2.45, out: 8.65, hue: '#6B7C45' },
+  { to: [150, 440], rot: 4,  at: 2.75, out: 8.75, hue: '#3a4724' },
+];
+CARDS.forEach((c, i) => {
+  const g = el('g', {}, $('cards'));
+  const f = el('g', { filter: 'url(#clay)' }, g);
+  el('rect', { x: -64, y: -52, width: 128, height: 104, rx: 16, fill: '#FFFCF5' }, f);
+  const d = el('g', { filter: 'url(#clayS)' }, g);
+  el('rect', { x: -50, y: -40, width: 100, height: 44, rx: 9, fill: c.hue }, d);
+  el('circle', { cx: 26, cy: -26, r: 7, fill: '#F3DFA8' }, d);
+  el('path', { d: 'M-50 4 L-22 -16 L2 4 Z', fill: '#C9D3A8', opacity: .8 }, d);
+  el('rect', { x: -50, y: 14, width: 66, height: 8, rx: 4, fill: '#E1D8C6' }, d);
+  el('rect', { x: -50, y: 28, width: 44, height: 8, rx: 4, fill: '#E1D8C6' }, d);
+  el('path', { d: 'M40 24 c-6 -8 -18 -2 -12 6 l12 10 l12 -10 c6 -8 -6 -14 -12 -6z', fill: '#D9776F' }, d);
+  c.node = g;
+});
+
+const HEART = 'M0 -6 c-9 -13 -30 -4 -20 11 l20 17 l20 -17 c10 -15 -11 -24 -20 -11z';
+const POPS = [
+  { type: 'heart',  p: [236, 206], at: 3.0,  out: 8.5, s: 1.1 },
+  { type: 'heart',  p: [44, 344],  at: 3.25, out: 8.6, s: .85 },
+  { type: 'bubble', p: [352, 420], at: 3.5,  out: 8.7, s: 1 },
+  { type: 'heart',  p: [262, 498], at: 3.75, out: 8.8, s: .75 },
+];
+POPS.forEach(p => {
+  const g = el('g', {}, $('pops'));
+  const f = el('g', { filter: 'url(#clay)' }, g);
+  if (p.type === 'heart') el('path', { d: HEART, fill: '#D9776F' }, f);
+  else {
+    el('path', { d: 'M-34 -24 h68 a14 14 0 0 1 14 14 v20 a14 14 0 0 1 -14 14 h-40 l-16 14 v-14 h-12 a14 14 0 0 1 -14 -14 v-20 a14 14 0 0 1 14 -14z', fill: '#FFFCF5' }, f);
+    const d = el('g', { fill: '#6B7C45' }, g);
+    [-16, 0, 16].forEach(x => el('circle', { cx: x, cy: 0, r: 4.5 }, d));
+  }
+  p.node = g;
+});
+
+const CHIPS = [
+  { label: 'HTML', fill: '#1b2438', x: 704, at: 6.75 },
+  { label: 'XLSX', fill: '#6B7C45', x: 804, at: 6.95 },
+  { label: 'PPTX', fill: '#8A6A2A', x: 904, at: 7.15 },
+];
+CHIPS.forEach(c => {
+  const g = el('g', {}, $('chips'));
+  const f = el('g', { filter: 'url(#clay)' }, g);
+  el('rect', { x: -44, y: -30, width: 88, height: 60, rx: 16, fill: c.fill }, f);
+  const tx = el('text', { class: 'en', x: 0, y: 7, 'font-size': 19, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle', 'letter-spacing': 1 }, g);
+  tx.textContent = c.label;
+  c.node = g;
+});
+
+const STAR = 'M0 -20 C3 -5 5 -3 20 0 C5 3 3 5 0 20 C-3 5 -5 3 -20 0 C-5 -3 -3 -5 0 -20Z';
+const SPARKS = [0, 1, 2].map(i => {
+  const g = el('g', {}, $('sparkles'));
+  el('path', { d: STAR, fill: '#C8A96E', filter: 'url(#clayS)' }, g);
+  return { node: g, at: 5.0 + i * .18, dx: [-60, 10, 70][i] };
+});
+
+const bars = [...document.querySelectorAll('.bar')];
+
+/* ---------- 姿勢 ---------- */
+const POSE = {
+  armL: { rest: [[420, 508], [362, 586], [392, 630]] },
+  armR: {
+    rest: [[588, 508], [642, 586], [610, 630]],
+    tap:  [[588, 508], [650, 574], [676, 612]],
+    lift: [[588, 508], [666, 540], [640, 428]],
+  },
+};
+const mixPose = (a, b, k) => a.map((p, i) => [lerp(p[0], b[i][0], k), lerp(p[1], b[i][1], k)]);
+const armPath = p => `M${p[0][0]} ${p[0][1]} Q${p[1][0]} ${p[1][1]} ${p[2][0]} ${p[2][1]}`;
+
+/* ---------- 每一格 ---------- */
+const T = 10;
+function render(tRaw, frame = 0) {
+  const t = ((tRaw % T) + T) % T;
+  document.querySelectorAll('.boil').forEach(n => n.setAttribute('seed', 1 + (frame % 3)));
+
+  // 呼吸與頭部擺動
+  const breathe = Math.sin(t / T * Math.PI * 4);
+  $('torso').setAttribute('transform', `translate(504 680) scale(1 ${1 + breathe * .008}) translate(-504 -680)`);
+  const nod = Math.sin(t / T * Math.PI * 2) * 2.2
+            + 5 * Math.sin(Math.PI * seg(t, .5, 1.3)) * (t < 1.3 ? 1 : 0)   // 靈光一閃的抬頭
+            - 4 * eInOut(seg(t, 7.9, 8.4)) * (1 - eInOut(seg(t, 9.3, 9.8))); // 拿放大鏡時歪頭
+  $('head').setAttribute('transform', `rotate(${nod.toFixed(2)} 504 450)`);
+  $('hairBack').setAttribute('transform', `rotate(${(nod * .6).toFixed(2)} 504 450)`);
+
+  // 視線：書 → 上方 → 卡片 → 筆電 → 儀表板 → 鏡頭
+  const look = [[0, [-6, 6]], [.6, [-6, 6]], [.9, [0, -6]], [1.9, [0, -6]], [2.3, [-7, -2]], [4.4, [-7, -2]],
+                [4.7, [7, 5]], [5.4, [7, 5]], [5.7, [7, -5]], [7.6, [7, -5]], [7.9, [0, 0]], [9.6, [0, 0]], [10, [-6, 6]]];
+  let lx = 0, ly = 0;
+  for (let i = 0; i < look.length - 1; i++) {
+    const [a, pa] = look[i], [b, pb] = look[i + 1];
+    if (t >= a && t <= b) { const k = eInOut(seg(t, a, b)); lx = lerp(pa[0], pb[0], k); ly = lerp(pa[1], pb[1], k); }
+  }
+  const magOn = eInOut(seg(t, 7.85, 8.35)) * (1 - eInOut(seg(t, 9.25, 9.75)));
+  const blink = [1.55, 6.2].some(b => t > b && t < b + .14);
+  const wink = t > 8.65 && t < 9.15;
+  const setEye = (id, cx, cy, shut, scale) => {
+    const e = $(id);
+    e.setAttribute('transform', `translate(${cx + lx} ${cy + ly}) scale(${scale})`);
+    e.querySelector('.open').setAttribute('opacity', shut ? 0 : 1);
+    e.querySelector('.shut').setAttribute('opacity', shut ? 1 : 0);
+  };
+  setEye('eyeL', 462, 334, blink || wink, 1);
+  setEye('eyeR', 546, 334, blink, 1 + .55 * magOn);  // 放大鏡後的眼睛變大
+
+  // 嘴巴：興奮時張嘴
+  const excited = (t > .9 && t < 2.0) || (t > 3.4 && t < 4.2) || (t > 6.9 && t < 7.7) || (t > 8.6 && t < 9.2);
+  $('mouthOpen').setAttribute('opacity', excited ? 1 : 0);
+  $('mouthSmile').setAttribute('opacity', excited ? 0 : 1);
+
+  // 燈泡
+  const bs = popScale(t, .65, 2.0, .45, .3);
+  place($('bulb'), 504, 112 + Math.sin(t * 6) * 3, bs, Math.sin(t * 5) * 4, bs > .01 ? 1 : 0);
+  $('bulbGlow').setAttribute('opacity', (bs * (.75 + .25 * Math.sin(t * 14))).toFixed(3));
+  $('rays').setAttribute('opacity', (seg(t, .95, 1.1) * (1 - seg(t, 1.9, 2.0))).toFixed(3));
+
+  // 書頁翻起（卡片從書裡飛出的前奏）
+  const fp = Math.sin(Math.PI * seg(t, 1.95, 2.85));
+  place($('flipPage'), 300, 612, 1, -fp * 38, fp > .02 ? 1 : 0);
+
+  // 手臂
+  const tap = eInOut(seg(t, 4.55, 4.8)) * (1 - eInOut(seg(t, 5.8, 6.1)));
+  const lift = magOn;
+  let pr = mixPose(POSE.armR.rest, POSE.armR.tap, tap);
+  if (tap > 0) pr[2][1] += Math.abs(Math.sin((t - 4.8) * 22)) * -10 * (t < 5.8 ? 1 : 0);
+  pr = mixPose(pr, POSE.armR.lift, lift);
+  let pl = POSE.armL.rest.map(p => [...p]);
+  pl[2][0] += -fp * 26; pl[2][1] += -fp * 18;  // 左手翻書
+  $('armL').setAttribute('d', armPath(pl));
+  $('armR').setAttribute('d', armPath(pr));
+  $('handL').setAttribute('cx', pl[2][0]); $('handL').setAttribute('cy', pl[2][1]);
+  $('handR').setAttribute('cx', pr[2][0]); $('handR').setAttribute('cy', pr[2][1]);
+
+  // 放大鏡：鏡片對準右眼
+  place($('magnifier'), 546 + lx * .6, 334 + ly * .6 - 2, lerp(.4, 1, magOn), lerp(30, 0, magOn), magOn > .01 ? 1 : 0);
+  // 放大鏡出場前，讓它從手的位置長出來
+  if (magOn < 1 && magOn > 0) {
+    const mx = lerp(pr[2][0] - 60, 546, magOn), my = lerp(pr[2][1] - 60, 332, magOn);
+    place($('magnifier'), mx, my, lerp(.4, 1, magOn), lerp(30, 0, magOn), 1);
+  }
+
+  // 貼文卡片：從書飛出，走弧線
+  CARDS.forEach((c, i) => {
+    const k = eOut(seg(t, c.at, c.at + .75));
+    const out = eInOut(seg(t, c.out, c.out + .35));
+    const x = lerp(CARD_FROM[0], c.to[0], k);
+    const y = lerp(CARD_FROM[1], c.to[1], k) - Math.sin(Math.PI * k) * 70;
+    const fl = Math.sin(t * 2.2 + i * 1.7) * 6 * k;
+    const s = lerp(.15, 1, eBack(seg(t, c.at, c.at + .75))) * (1 - out);
+    place(c.node, x, y + fl, s, lerp(-40, c.rot, k) + Math.sin(t * 1.8 + i) * 2, t >= c.at ? 1 : 0);
+  });
+
+  POPS.forEach((p, i) => {
+    const s = popScale(t, p.at, p.out) * p.s;
+    place(p.node, p.p[0], p.p[1] + Math.sin(t * 2.6 + i * 2) * 5, s, Math.sin(t * 3 + i) * 6, s > .005 ? 1 : 0);
+  });
+
+  const bdg = popScale(t, 3.45, 8.5, .5);
+  place($('badge'), 210, 106 + Math.sin(t * 2) * 4, bdg, -3 + Math.sin(t * 1.6) * 1.5, bdg > .005 ? 1 : 0);
+
+  // 金色火花：筆電 → 儀表板
+  SPARKS.forEach(s => {
+    const k = seg(t, s.at, s.at + .7);
+    const x = lerp(753, 800 + s.dx, eInOut(k)) + Math.sin(k * Math.PI) * s.dx * .6;
+    const y = lerp(520, 210, eOut(k));
+    const sc = Math.sin(Math.PI * k) * 1.1;
+    place(s.node, x, y, sc, k * 220, k > 0 && k < 1 ? 1 : 0);
+  });
+
+  // 儀表板
+  const ds = popScale(t, 5.55, 8.55, .55);
+  place($('dash'), 800, 206 + Math.sin(t * 1.9 + 1) * 5, ds, 2 + Math.sin(t * 1.4) * 1.2, ds > .005 ? 1 : 0);
+  bars.forEach((b, i) => {
+    const h = +b.dataset.h * eBack(seg(t, 5.9 + i * .12, 6.4 + i * .12));
+    b.setAttribute('y', (64 - h).toFixed(2));
+    b.setAttribute('height', Math.max(h, 0).toFixed(2));
+  });
+  const C = 2 * Math.PI * 44;
+  const d1 = eOut(seg(t, 6.0, 6.7)) * C * .62, d2 = eOut(seg(t, 6.5, 7.0)) * C * .2;
+  $('donut').setAttribute('stroke-dasharray', `${d1.toFixed(1)} ${C}`);
+  $('donut2').setAttribute('stroke-dasharray', `${d2.toFixed(1)} ${C}`);
+  $('spark').setAttribute('stroke-dasharray', `${(eOut(seg(t, 6.2, 6.9)) * 120).toFixed(1)} 200`);
+
+  CHIPS.forEach((c, i) => {
+    const s = popScale(t, c.at, 8.6 + i * .08, .45);
+    place(c.node, c.x, 368 + Math.sin(t * 2.4 + i * 1.3) * 5, s, Math.sin(t * 2 + i) * 4, s > .005 ? 1 : 0);
+  });
+}
+window.render = render;
+
+/* 瀏覽器預覽：12fps 逐格播放 */
+if (!location.search.includes('static')) {
+  const t0 = performance.now();
+  let last = -1;
+  (function loop(now) {
+    const f = Math.floor((now - t0) / 1000 * 12);
+    if (f !== last) { render(f / 12, f); last = f; }
+    requestAnimationFrame(loop);
+  })(t0);
+} else render(0, 0);
+</script>
+</body>
+</html>
