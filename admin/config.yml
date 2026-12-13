@@ -102,6 +102,7 @@ collections:
                   - { label: "精選排序", name: "featured", widget: "number", value_type: "int", min: 1, max: 6, required: false, hint: "填 1–6 會出現在「精選」分頁並依數字排序；留空則只出現在所屬分類。建議維持 6 件以內。" }
                   - { label: "描述", name: "desc", widget: "text" }
                   - { label: "成果", name: "result", widget: "string" }
+                  - { label: "成果強調文字", name: "result_emphasis", widget: "string", required: false, hint: "卡片上要加粗的數字，需與成果文字完全相同，例如 200 人。留空會自動挑第一個數字。" }
                   - { label: "專案圖片（封面）", name: "image", widget: "image", required: false, hint: "卡片封面用，只需一張" }
                   - label: "輪播圖片（dialog 展示）"
                     name: "images"
