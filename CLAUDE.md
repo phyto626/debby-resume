@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 專案概要
 
-Debby Huang（黃鈺雯）的個人履歷／作品集網站。純靜態站：沒有 build step、沒有套件、沒有測試、沒有 linter。部署在 Netlify（`netlify.toml`，publish 目錄為 `.`），push 到 `main` 即自動部署；後台用 Netlify CMS（Decap）＋ Git Gateway，編輯後會以 `Update 網站設定 "xxx"` 的 commit 直接寫回 `main`。
+Debby Huang（黃鈺雯）的個人履歷／作品集網站。純靜態站：沒有 build step、沒有套件、沒有測試、沒有 linter。部署在 Netlify（`netlify.toml`，publish 目錄為 `.`），push 到 `main` 即自動部署；後台用 Decap CMS 3.x（前身 Netlify CMS）＋ Git Gateway，並開啟 `publish_mode: editorial_workflow`：後台儲存會先開 `cms/...` 分支與 PR（有 Netlify 預覽），按「發布」才合併進 `main`。
 
 ## 本機預覽
 
@@ -27,7 +27,7 @@ python3 -m http.server 8000
 
 - **代表專案分頁**：`projects.json` 的 `tabs[]` 是技能分類；JS 會自動在前面加「精選」分頁（收集 `featured` 為 1–6 的專案，依數字排序），在最後加「全部」分頁。`featured` 與 `all` 是保留的 tab key，不可用在 `tabs[].key`。
 - **專案 `company`** 在 CMS 是 select（目前只有 `ECOCO`、`川鋼`），新增公司要同步改 `admin/config.yml`。
-- **技能 icon** 寫死在 `index.html` 的 `skillIcons` Map，用 `skills.json` 的 `name` 完整字串當 key。在 CMS 改技能名稱會讓 icon 消失，需同步更新 Map。
+- **技能 icon**：`skills.json` 的 `icon` 欄位（如 `chat`、`workflow`）對應 `index.html` 的 `skillIcons` Map。新增圖示要同時改 Map 與 `admin/config.yml` 的 select 選項。
 - **`skills.items[].result_emphasis`** 必須是 `result` 內的子字串才會被放大顯示。
 - 首頁照片在 `<head>` 有 `preload`（`images/hero-portrait.webp`），更換照片檔名時要一起改。
 - Netlify Identity widget 只在 URL hash 帶 token 時才動態載入（`<head>` 內 script），不要改成全站載入，這是為了首屏效能。

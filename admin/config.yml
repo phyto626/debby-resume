@@ -2,6 +2,9 @@ backend:
   name: git-gateway
   branch: main
 
+# 編輯 → 審核 → 發布：儲存後先建立草稿（PR + Netlify 預覽），按「發布」才寫進 main
+publish_mode: editorial_workflow
+
 media_folder: "images"
 public_folder: "/images"
 
@@ -39,6 +42,17 @@ collections:
             widget: "list"
             fields:
               - { label: "名稱", name: "name", widget: "string" }
+              - label: "圖示"
+                name: "icon"
+                widget: "select"
+                required: false
+                options:
+                  - { label: "對話框（社群／公關）", value: "chat" }
+                  - { label: "流程節點（AI／數據）", value: "workflow" }
+                  - { label: "螢幕簡報（活動／展會）", value: "event" }
+                  - { label: "成長曲線（廣告／SEO）", value: "growth" }
+                  - { label: "購物袋（電商／會員）", value: "commerce" }
+                  - { label: "握手（合作／通路）", value: "partnership" }
               - { label: "成果摘要", name: "result", widget: "string", required: false }
               - { label: "成果強調文字", name: "result_emphasis", widget: "string", required: false, hint: "輸入成果摘要內要放大的文字，例如 15 萬人。" }
               - label: "執行流程"
