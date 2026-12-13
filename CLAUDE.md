@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 專案概要
+
+Debby Huang（黃鈺雯）的個人履歷／作品集網站。純靜態站：沒有 build step、沒有套件、沒有測試、沒有 linter。部署在 Netlify（`netlify.toml`，publish 目錄為 `.`），push 到 `main` 即自動部署；後台用 Decap CMS 3.x（前身 Netlify CMS）＋ Git Gateway，並開啟 `publish_mode: editorial_workflow`：後台儲存會先開 `cms/...` 分支與 PR（有 Netlify 預覽），按「發布」才合併進 `main`。
+
+## 本機預覽
+
+`index.html` 用 `fetch()` 讀取 `content/*.json`，直接用 `file://` 開會失敗，必須起 HTTP server：
+
+```bash
+python3 -m http.server 8000
+```
+
+然後開 `http://localhost:8000`。`/admin` 在本機無法登入（需要 Netlify Identity），只能在正式站使用。
+
+## 架構
+
+- **`index.html`（單檔，約 1500 行）**：所有 CSS（`<style>`）、HTML 骨架、JS（檔尾 `<script>`）都在這裡。`init()` 平行載入五個 JSON，再把各區塊 render 成 innerHTML／DOM。插入使用者內容時一律經過 `esc()`；外部連結經過 `safeProjectLink()`。
+- **`content/*.json`**：網站所有文案與資料（hero、skills、experience、projects、contact）。改內容只改 JSON，不要把文字寫死進 `index.html`。
+- **`admin/config.yml`**：CMS 欄位定義，必須與 JSON 結構和 `index.html` 讀取的欄位保持一致。新增／改名任何 JSON 欄位時，三處要一起改，否則後台編輯會遺失或寫壞資料。
+- **`images/`**：CMS 的 media folder（JSON 內以 `images/xxx.webp` 引用）。
+
+### 容易踩到的耦合
+
+- **代表專案分頁**：`projects.json` 的 `tabs[]` 是技能分類；JS 會自動在前面加「精選」分頁（收集 `featured` 為 1–6 的專案，依數字排序），在最後加「全部」分頁。`featured` 與 `all` 是保留的 tab key，不可用在 `tabs[].key`。
+- **專案 `company`** 在 CMS 是 select（目前只有 `ECOCO`、`川鋼`），新增公司要同步改 `admin/config.yml`。
+- **技能 icon**：`skills.json` 的 `icon` 欄位（如 `chat`、`workflow`）對應 `index.html` 的 `skillIcons` Map。新增圖示要同時改 Map 與 `admin/config.yml` 的 select 選項。
+- **`skills.items[].result_emphasis`** 必須是 `result` 內的子字串才會被放大顯示。
+- 首頁照片在 `<head>` 有 `preload`（`images/hero-portrait.webp`），更換照片檔名時要一起改。
+- Netlify Identity widget 只在 URL hash 帶 token 時才動態載入（`<head>` 內 script），不要改成全站載入，這是為了首屏效能。
+
+## 設計規範（改 CSS 前先看）
+
+- **`Debby Huang 個人品牌識別規範.md`**：色彩、對比度、字型、圓角、陰影、動態規則。CSS 變數定義在 `index.html` 的 `:root`（`--olive`、`--olive-text`、`--accent`、`--accent-text`、`--ink`、`--muted`…）。重點：
+  - 淺底上的小字不可用原色金 `#C8A96E`（2.1:1），改用 `--accent-text` `#8A6A2A`；橄欖綠小字用 `--olive-text` `#5A6B36`。
+  - 金色只當點綴（每頁 1–2 處）；不混入 ECOCO／川鋼的品牌色。
+  - 只有可點擊元件才有 hover 上浮；動畫需尊重 `prefers-reduced-motion`（JS 會在 `<html>` 加 `motion-ok` class）。
+- **`圖片尺寸規範指南.md`**：卡片封面 16:10（`cover`）、dialog 輪播 16:9 或 16:10（`contain`，同專案多張需同比例）、首頁照 4:5；優先用 WebP，圖片檔名用英文。
+
+## 內容撰寫慣例
+
+- 這是求職履歷，所有成效數字必須來自使用者提供的資料，不可自行編造或「美化」。
+- 專案 `details.strategy` 第一句以「我負責…」開頭（見 `admin/config.yml` 的 hint）。
