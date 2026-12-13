@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="images/hero-portrait.webp" as="image" type="image/webp" fetchpriority="high" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <script>
     document.documentElement.classList.add('js');
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
@@ -72,7 +72,10 @@
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      line-break: strict;
     }
+    /* 避免段落最後一行只剩一兩個字 */
+    p, li, blockquote { text-wrap: pretty; }
 
     .container {
       max-width: 1200px;
@@ -145,12 +148,12 @@
     .hero-name {
       font-family: var(--font-serif); font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.15; margin-bottom: 1.2rem;
     }
-    .hero-name em { color: var(--accent); font-style: italic; }
+    .hero-name em { color: var(--accent); font-style: normal; font-weight: 600; }
     .hero-subtitle {
       font-size: 1.05rem; color: var(--muted); font-weight: 400; margin-bottom: 2rem; line-height: 1.6; max-width: 90%;
     }
     .hero-quote {
-      font-family: var(--font-serif); font-style: italic; font-size: 1.25rem;
+      font-family: var(--font-serif); font-weight: 400; font-size: 1.25rem;
       color: var(--olive-dark); border-left: 2px solid var(--accent);
       padding-left: 1.5rem; line-height: 1.6; margin-bottom: 3rem;
       white-space: pre-line; text-wrap: pretty;
@@ -219,13 +222,14 @@
     .section, .contact-section { padding-block: var(--section-space); scroll-margin-block-start: 4rem; }
     .section-header { text-align: center; margin-bottom: var(--heading-gap); }
     .section-label {
-      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0.75rem;
+      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em; color: var(--accent-text); margin-bottom: 0.75rem;
     }
     .section-title { font-family: var(--font-serif); font-size: 2.5rem; color: var(--ink); margin-bottom: 1rem; }
     .section-sub { font-size: 1.05rem; color: var(--muted); font-weight: 400; max-width: 600px; margin: 0 auto; line-height: 1.6; }
 
     /* Skills */
     .skills-section {
+      padding-block-start: clamp(3rem, 6vw, 5rem);
       --skill-wash: #eaf0e3;
       --skill-rule: #dfe6d8;
       --skill-paper: #fcfdf9;
@@ -330,7 +334,7 @@
     }
 
     /* Timeline */
-    .timeline-wrap { max-width: 800px; margin: 0 auto; }
+    .timeline-wrap { max-width: 680px; margin: 0 auto; }
     .timeline { position: relative; display: grid; gap: var(--content-gap); padding-left: 2.5rem; margin-left: 1rem; }
     .timeline::before {
       content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
@@ -345,16 +349,18 @@
     }
     .timeline-item:hover .timeline-dot { background: var(--olive); }
     .timeline-period {
-      font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent-text); font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase;
+      font-size: 0.875rem; color: var(--accent-text); font-weight: 600; margin-bottom: 0.5rem;
+      font-variant-numeric: lining-nums tabular-nums;
     }
     .timeline-role { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.25rem; color: var(--ink); }
     .timeline-company { font-size: 1rem; color: var(--olive-dark); font-weight: 500; margin-bottom: 1.2rem; }
     .timeline-highlights { display: grid; gap: 0.5rem; list-style: none; padding: 0; }
     .timeline-highlights li {
-      font-size: 0.95rem; color: var(--muted); line-height: 1.7; position: relative; padding-left: 1.5rem;
+      font-size: 1rem; color: var(--muted); line-height: 1.8; position: relative; padding-left: 1.5rem;
+      max-width: 36em;
     }
     .timeline-highlights li::before {
-      content: '✦'; position: absolute; left: 0; top: 0; font-size: 0.8rem; color: var(--accent);
+      content: '✦'; position: absolute; left: 0; top: 0.1em; font-size: 0.8rem; color: var(--accent);
     }
     .timeline-more[open] { display: flex; flex-direction: column-reverse; }
     .timeline-more > .timeline-highlights { margin-block-start: 0.5rem; }
@@ -484,10 +490,12 @@
     .project-title { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 0.75rem; color: var(--ink); }
     .project-desc { font-size: 1rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem; }
     .project-result {
-      font-size: 0.9rem; font-weight: 600; color: var(--olive-dark);
-      background: linear-gradient(135deg, rgba(107,124,69,0.1), rgba(107,124,69,0.05)); 
-      padding: 1rem 1.25rem; border-radius: 16px; border-left: 3px solid var(--olive);
-      display: inline-block; text-align: left;
+      font-size: 0.9375rem; font-weight: 400; line-height: 1.65; color: var(--ink);
+      padding-top: 1rem; border-top: 1px solid rgba(15,23,42,0.08);
+    }
+    .project-result strong {
+      color: var(--olive-dark); font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
     }
     .project-card-cta { margin-top: auto; padding-top: 1rem; color: var(--olive-dark); font-size: 0.85rem; font-weight: 600; }
 
@@ -624,7 +632,7 @@
     .contact-section .section-label { color: var(--accent); }
     .contact-grid { display: flex; justify-content: center; gap: var(--content-gap); flex-wrap: wrap; }
     .contact-item { padding: 0.5rem var(--card-inset); text-align: center; overflow-wrap: anywhere; }
-    .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; }
+    .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 0.6rem; }
     .contact-item-value { font-size: 1.15rem; font-weight: 500; font-family: var(--font-serif); color: #fff;}
 
     /* Footer */
@@ -784,7 +792,7 @@
 <section class="section skills-section" id="skills">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Core Skills</p>
+      <p class="section-label">Core skills</p>
       <h2 class="section-title">核心能力</h2>
       <p class="section-sub" id="skills-sub"></p>
     </div>
@@ -796,7 +804,7 @@
 <section class="section" id="experience">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Experience & Timeline</p>
+      <p class="section-label">Experience &amp; timeline</p>
       <h2 class="section-title">工作經歷</h2>
       <p class="section-sub" id="exp-sub"></p>
     </div>
@@ -810,7 +818,7 @@
 <section class="section" id="projects" style="background: rgba(0,0,0,0.02)">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Project Showcase</p>
+      <p class="section-label">Project showcase</p>
       <h2 class="section-title">代表專案</h2>
       <p class="section-sub" id="projects-sub"></p>
     </div>
@@ -852,7 +860,7 @@
 <section class="contact-section" id="contact">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Get in Touch</p>
+      <p class="section-label">Get in touch</p>
       <h2 class="section-title" id="contact-title"></h2>
       <p class="section-sub" id="contact-sub" style="color: rgba(255,255,255,0.7)"></p>
     </div>
@@ -877,6 +885,23 @@ async function loadJSON(path) {
 
 function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// 專案成果：把第一個關鍵數字加粗，年份與日期不算
+function renderResult(text, emphasis) {
+  const str = String(text || '');
+  const pick = String(emphasis || '').trim();
+  const at = pick ? str.indexOf(pick) : -1;
+  if (at >= 0) return esc(str.slice(0, at)) + '<strong>' + esc(pick) + '</strong>' + esc(str.slice(at + pick.length));
+  const re = /\d[\d,.]*(?:→\d[\d,.]*)?(?:\s?萬)?%?\+?(?:\s?(?:小時|[位則組間家種人天年]))?/g;
+  for (const m of str.matchAll(re)) {
+    const token = m[0];
+    const next = str[m.index + token.length] || '';
+    const prev = str[m.index - 1] || '';
+    if (/^(19|20)\d{2}$/.test(token) || /[\/／–-]/.test(next) || /[\/／–-]/.test(prev)) continue;
+    return esc(str.slice(0, m.index)) + '<strong>' + esc(token) + '</strong>' + esc(str.slice(m.index + token.length));
+  }
+  return esc(str);
 }
 
 function renderStatValue(value) {
@@ -987,7 +1012,7 @@ async function init() {
       ['線上活動 × 實體展會', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8M7 12l3-3 3 2 4-4"/>'],
       ['廣告投放 × SEO', '<path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6m-4 0h4v4"/>'],
       ['電商營運 × 會員經營', '<path d="M7 8V7a5 5 0 0 1 10 0v1m-12 0h14a2 2 0 0 1 2 2v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-8a2 2 0 0 1 2-2z"/><path d="M9 13a3 3 0 0 0 6 0"/>'],
-      ['KOL合作x通路開發', '<path d="M13 19l-2 1-6-5V9l4-3 3 2 3-2 4 3v6l-5 4a2 2 0 0 1-2 .2L9 17m3-9-2 2a1.6 1.6 0 0 0 2 2.5l2-1.5 4 4M3 8v8m18-8v8"/>']
+      ['KOL 合作 × 通路開發', '<path d="M13 19l-2 1-6-5V9l4-3 3 2 3-2 4 3v6l-5 4a2 2 0 0 1-2 .2L9 17m3-9-2 2a1.6 1.6 0 0 0 2 2.5l2-1.5 4 4M3 8v8m18-8v8"/>']
     ]);
     skillsIndex.style.setProperty('--skill-count', skills.items.length);
     skillsIndex.innerHTML = skills.items.map((skill, index) => {
@@ -1143,7 +1168,7 @@ async function init() {
             </div>
             <h3 class="project-title">${esc(p.title)}</h3>
             <p class="project-desc">${esc(p.desc)}</p>
-            <div class="project-result">${esc(p.result)}</div>
+            <div class="project-result">${renderResult(p.result, p.result_emphasis)}</div>
             <span class="project-card-cta">查看案例詳情 <span aria-hidden="true">↗</span></span>
           </div>
         </a>`).join('');
