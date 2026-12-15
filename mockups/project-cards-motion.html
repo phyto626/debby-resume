@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>代表專案卡片：動態與浮動感</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --olive: #6B7C45; --olive-dark: #3a4724; --olive-text: #5A6B36;
+    --accent: #C8A96E; --accent-text: #8A6A2A;
+    --ink: #0f172a; --muted: #475569; --faint: #64748b; --bg: #f8fafc;
+    --line: rgba(15,23,42,0.08);
+    --font-serif: 'Playfair Display', 'Noto Serif TC', serif;
+    --font-sans: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--ink); padding: 48px 32px 96px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  .variant { margin-top: 64px; }
+  .variant:first-child { margin-top: 0; }
+  .variant-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+  .variant-key { font: 600 14px var(--font-sans); color: var(--accent-text); font-variant-numeric: tabular-nums; }
+  .variant-name { font: 600 28px var(--font-serif); }
+  .variant-note { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 24px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .card { background: #fff; border: 1px solid rgba(0,0,0,0.05); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+  .img { aspect-ratio: 16/10; overflow: hidden; background: #eef0eb; position: relative; }
+  .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .meta { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tag { font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 14px; background: rgba(107,124,69,0.1); color: var(--olive-dark); }
+  .tag.co { background: rgba(15,23,42,0.06); color: var(--ink); }
+  .title { font: 600 22px/1.35 var(--font-serif); margin-bottom: 8px; }
+  .desc { color: var(--muted); font-size: 15px; line-height: 1.65; }
+  .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cta { margin-top: auto; padding-top: 20px; color: var(--olive-dark); font-size: 14px; font-weight: 500; }
+  .num { font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums; }
+  .flag { display: inline-block; margin-top: 8px; font-size: 12px; color: #9a3412; background: #fff7ed; border-radius: 6px; padding: 2px 8px; }
+
+  /* A — 一個數字領銜 */
+  .a .kpi { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .a .kpi-value { font-size: 44px; line-height: 1; font-weight: 600; color: var(--olive-dark); }
+  .a .kpi-value small { font-size: 20px; margin-left: 4px; font-family: var(--font-sans); font-weight: 500; }
+  .a .kpi-label { margin-top: 8px; font-size: 14px; color: var(--olive-text); font-weight: 500; }
+  .a .also { margin-top: 12px; font-size: 13px; color: var(--faint); line-height: 1.6; }
+
+  /* B — 成果指標列 */
+  .b .stats { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); background: #f5f6f1; border-top: 1px solid var(--line); }
+  .b .stat { padding: 16px 16px 18px; }
+  .b .stat + .stat { border-left: 1px solid var(--line); }
+  .b .stat-value { font-size: 24px; font-weight: 600; color: var(--olive-dark); line-height: 1.1; white-space: nowrap; }
+  .b .stat-value small { font-size: 13px; font-family: var(--font-sans); font-weight: 500; margin-left: 2px; }
+  .b .stat-label { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .b .stat.lead .stat-value { color: var(--accent-text); }
+  .b .body { flex: 0 0 auto; }
+  .b .cta { padding: 0 24px 0; }
+  .b .card-foot { display: flex; flex-direction: column; flex: 1; }
+  .b .stats-wrap { margin-top: auto; }
+
+  /* C — 封面數字 */
+  .c .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0) 40%, rgba(15,23,42,0.78) 100%); }
+  .c .overlay { position: absolute; left: 24px; right: 24px; bottom: 18px; z-index: 1; color: #fff; }
+  .c .ov-value { font-size: 48px; line-height: 1; font-weight: 600; }
+  .c .ov-value small { font-size: 20px; margin-left: 4px; font-family: var(--font-sans); font-weight: 500; }
+  .c .ov-label { margin-top: 6px; font-size: 14px; opacity: 0.92; }
+  .c .outcome { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; line-height: 1.6; }
+  .c .outcome dt { color: var(--accent-text); font-weight: 500; }
+  .c .outcome dd { color: var(--ink); }
+
+  .replay { margin: 0 0 32px; font: 500 14px var(--font-sans); padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(15,23,42,0.15); background: #fff; cursor: pointer; }
+  .kicker { font-size: 13px; font-weight: 500; color: var(--accent-text); margin-bottom: 6px; }
+  .card { transition: transform 300ms var(--ease), box-shadow 300ms var(--ease), border-color 300ms var(--ease); }
+  :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+  @media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(0,0,0,0.08); border-color: rgba(107,124,69,0.35); } }
+
+  /* G — 螢光筆劃線 */
+  .g .res { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .g .res-text { font: 600 19px/1.6 var(--font-serif); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  .g .hl { background-image: linear-gradient(rgba(138,158,90,0.32), rgba(138,158,90,0.32)); background-repeat: no-repeat; background-position: 0 90%; background-size: 0% 42%; transition: background-size 900ms var(--ease) 250ms; color: var(--olive-dark); }
+  .g .in .hl { background-size: 100% 42%; }
+
+  /* H — 浮動成果貼紙 */
+  .h .card { overflow: visible; }
+  .h .img { border-radius: 24px 24px 0 0; }
+  .h .sticker { position: relative; z-index: 1; margin: -32px 16px 0; background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 10px 28px rgba(15,23,42,0.12); border: 1px solid rgba(107,124,69,0.18); transition: transform 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .h .sticker p { font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .h .sticker strong { color: var(--olive-dark); font-weight: 600; }
+  .h .body { padding-top: 16px; }
+  @media (hover: hover) { .h .card:hover .sticker { transform: translateY(-8px); box-shadow: 0 18px 36px rgba(15,23,42,0.16); } }
+
+  /* I — 依序浮現＋數字跳動 */
+  .i .box { margin-top: 16px; background: #f1f3ea; border-radius: 14px; padding: 16px 18px; opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease) 200ms, transform 500ms var(--ease) 200ms; }
+  .i .in .box { opacity: 1; transform: none; }
+  .i .big { font: 600 30px/1.15 var(--font-serif); color: var(--olive-dark); font-variant-numeric: lining-nums tabular-nums; }
+  .i .big.text { font-size: 21px; line-height: 1.45; }
+  .i .reveal { display: inline-block; clip-path: inset(0 100% 0 0); transition: clip-path 800ms var(--ease) 450ms; }
+  .i .in .reveal { clip-path: inset(0 0 0 0); }
+  .i .sub { margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap"><button class="replay" type="button">重播進場動畫</button><section class="variant g"><div class="variant-head"><span class="variant-key">G</span><h2 class="variant-name">螢光筆劃線</h2></div><p class="variant-note">成果寫成一句話，最關鍵的片語由螢光筆從左到右劃過。數字和文字都能劃，第三張「高雄首間品牌器材體驗店」沒有數字一樣搶眼。卡片捲進畫面時只播一次</p><div class="grid"><article class="card"><div class="img"><img src="../images/1j5a7947.webp" alt=""></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">活動企劃</span></div><h3 class="title">府城純浪盃 ── 大力士賽事</h3><p class="desc clamp2">籌備近半年的南部首場全國性大力士比賽，完整規劃報名方式、贊助企劃、社群宣傳；協力溝通場勘場佈、進撤場流程。</p><div class="res"><div class="kicker">成果</div><p class="res-text">社群曝光 <span class="hl">32萬+</span>，贊助金與物資逾 100 萬</p></div><span class="cta">查看案例詳情 ↗</span></div></article><article class="card"><div class="img"><img src="../images/JP_1.webp" alt=""></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">海外參展</span></div><h3 class="title">SPORTEC 東京體育用品展</h3><p class="desc clamp2">2023 年 8 月，品牌參加日本 SPORTEC 東京體育用品展。個人負責展品海運與報關、展位裝潢、現場活動企劃與進撤場安排。</p><div class="res"><div class="kicker">成果</div><p class="res-text">品牌首次海外參展，展後談成 <span class="hl">1 家日本經銷</span></p></div><span class="cta">查看案例詳情 ↗</span></div></article><article class="card"><div class="img"><img src="../images/kawa_kol.webp" alt=""></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">KOL 合作</span></div><h3 class="title">75萬訂閱 YouTuber 合作｜啾c 物理治療師</h3><p class="desc clamp2">除邀約拍攝健身器材介紹影片，更延伸到線下合作，把 KOL 物理治療所設計為品牌器材實體體驗點，吸引更多潛在客戶。</p><div class="res"><div class="kicker">成果</div><p class="res-text">影片合作延伸到線下，打造<span class="hl">高雄首間品牌器材體驗店</span></p></div><span class="cta">查看案例詳情 ↗</span></div></article></div></section><section class="variant h"><div class="variant-head"><span class="variant-key">H</span><h2 class="variant-name">浮動成果貼紙</h2></div><p class="variant-note">成果做成一張白色小卡，一半壓在照片上、帶柔和陰影，看起來就像浮在卡片上。滑鼠移上去時整張卡浮起，貼紙再多浮 8px，有層次感。手機上直接是浮起的靜態狀態，不會遺失資訊</p><div class="grid"><article class="card"><div class="img"><img src="../images/1j5a7947.webp" alt=""></div><div class="sticker"><div class="kicker">成果</div><p>社群曝光 <strong>32萬+</strong>，贊助金與物資逾 100 萬</p></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">活動企劃</span></div><h3 class="title">府城純浪盃 ── 大力士賽事</h3><p class="desc clamp2">籌備近半年的南部首場全國性大力士比賽，完整規劃報名方式、贊助企劃、社群宣傳；協力溝通場勘場佈、進撤場流程。</p><span class="cta">查看案例詳情 ↗</span></div></article><article class="card"><div class="img"><img src="../images/JP_1.webp" alt=""></div><div class="sticker"><div class="kicker">成果</div><p>品牌首次海外參展，展後談成 <strong>1 家日本經銷</strong></p></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">海外參展</span></div><h3 class="title">SPORTEC 東京體育用品展</h3><p class="desc clamp2">2023 年 8 月，品牌參加日本 SPORTEC 東京體育用品展。個人負責展品海運與報關、展位裝潢、現場活動企劃與進撤場安排。</p><span class="cta">查看案例詳情 ↗</span></div></article><article class="card"><div class="img"><img src="../images/kawa_kol.webp" alt=""></div><div class="sticker"><div class="kicker">成果</div><p>影片合作延伸到線下，打造<strong>高雄首間品牌器材體驗店</strong></p></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">KOL 合作</span></div><h3 class="title">75萬訂閱 YouTuber 合作｜啾c 物理治療師</h3><p class="desc clamp2">除邀約拍攝健身器材介紹影片，更延伸到線下合作，把 KOL 物理治療所設計為品牌器材實體體驗點，吸引更多潛在客戶。</p><span class="cta">查看案例詳情 ↗</span></div></article></div></section><section class="variant i"><div class="variant-head"><span class="variant-key">I</span><h2 class="variant-name">依序浮現＋數字跳動</h2></div><p class="variant-note">卡片進場後，成果框晚 0.2 秒從下方浮上來。有數字就從 0 跳到目標值，沒有數字就讓關鍵片語由左往右展開。動態本身就在告訴讀者「這裡是重點」</p><div class="grid"><article class="card"><div class="img"><img src="../images/1j5a7947.webp" alt=""></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">活動企劃</span></div><h3 class="title">府城純浪盃 ── 大力士賽事</h3><p class="desc clamp2">籌備近半年的南部首場全國性大力士比賽，完整規劃報名方式、贊助企劃、社群宣傳；協力溝通場勘場佈、進撤場流程。</p><div class="box"><div class="kicker">成果</div><div class="big"><span data-count="32">0</span>萬+</div><div class="sub">社群曝光 · 贊助金與物資逾 100 萬 · 200 名選手</div></div><span class="cta">查看案例詳情 ↗</span></div></article><article class="card"><div class="img"><img src="../images/JP_1.webp" alt=""></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">海外參展</span></div><h3 class="title">SPORTEC 東京體育用品展</h3><p class="desc clamp2">2023 年 8 月，品牌參加日本 SPORTEC 東京體育用品展。個人負責展品海運與報關、展位裝潢、現場活動企劃與進撤場安排。</p><div class="box"><div class="kicker">成果</div><div class="big text"><span class="reveal">1 家日本經銷</span></div><div class="sub">品牌首次海外參展</div></div><span class="cta">查看案例詳情 ↗</span></div></article><article class="card"><div class="img"><img src="../images/kawa_kol.webp" alt=""></div><div class="body"><div class="meta"><span class="tag co">川鋼</span><span class="tag">KOL 合作</span></div><h3 class="title">75萬訂閱 YouTuber 合作｜啾c 物理治療師</h3><p class="desc clamp2">除邀約拍攝健身器材介紹影片，更延伸到線下合作，把 KOL 物理治療所設計為品牌器材實體體驗點，吸引更多潛在客戶。</p><div class="box"><div class="kicker">成果</div><div class="big text"><span class="reveal">高雄首間品牌器材體驗店</span></div><div class="sub">從線上影片合作延伸為線下體驗點</div></div><span class="cta">查看案例詳情 ↗</span></div></article></div></section></div>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){ const to=+el.dataset.count; if(reduce){el.textContent=to;return;} const t0=performance.now(), d=1100;
+  (function step(t){ const k=Math.min(1,(t-t0)/d), e=1-Math.pow(1-k,3); el.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(step); })(t0); }
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(n=>setTimeout(()=>countUp(n), 450)); io.unobserve(e.target); }), {threshold:0.35});
+const cards=[...document.querySelectorAll('.card')]; cards.forEach(c=>io.observe(c));
+document.querySelector('.replay').onclick=()=>{ cards.forEach(c=>{c.classList.remove('in'); c.querySelectorAll('[data-count]').forEach(n=>n.textContent='0');});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cards.forEach(c=>io.observe(c)))); };
+</script>
+</body>
+</html>
