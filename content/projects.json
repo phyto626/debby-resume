@@ -50,6 +50,7 @@
           "featured": 2,
           "desc": "串接 Meta Graph API，自動整理社群數據並產出 HTML、Excel、PPTX 報告；並串接 AI 協助歸納內容表現與留言洞察。",
           "result": "一次產出 HTML、Excel、PPTX 三種格式的週／月／季 FB 社群成長報告",
+          "result_emphasis": "三種格式",
           "image": "images/01-FB.webp",
           "images": [
             "images/01-FB.webp",
@@ -166,6 +167,7 @@
           "title": "SPORTEC 東京體育用品展",
           "desc": "2023 年 8 月，品牌參加日本 SPORTEC 東京體育用品展。個人負責展品海運與報關、展位裝潢、現場活動企劃（體驗送贈品）與進撤場安排，從台灣端完成展前準備。",
           "result": "完成品牌首次海外參展；展後公司談成 1 家日本經銷",
+          "result_emphasis": "1 家日本經銷",
           "image": "images/JP_1.webp",
           "images": [
             "images/JP_1.webp",
@@ -179,6 +181,7 @@
           "title": "KOL線下合作分享會",
           "desc": "與擁有 20 萬追蹤者的整理師廖心筠合作，舉辦 FB 留言抽書活動回饋舊粉絲，同時把現場人潮轉化成新會員。",
           "result": "現場近百位會員會後參與完成互動，結束後於作者 20 萬粉專獲得曝光",
+          "result_emphasis": "近百位會員",
           "image": "images/BOOK_1.webp",
           "images": [
             "images/BOOK_1.webp",
@@ -254,6 +257,7 @@
           "title": "新品開發上市｜平價瑜珈系列",
           "desc": "公司銷售品項從高單價大型健身器材擴展到平價瑜珈系列產品。",
           "result": "完整串接採購、打樣、下單、定價、包裝、上架到宣傳的產品專案流程",
+          "result_emphasis": "產品專案流程",
           "image": "images/YOGA.webp",
           "demo_url": "https://www.kawasteel.co/category/160348",
           "details": {
@@ -267,6 +271,7 @@
           "title": "川鋼健身器材型錄改版",
           "desc": "將單純的產品規格型錄，改版加入其他品牌合作廣告頁與人物專訪，提升品牌能見度與價值；用於展覽發放、寄送開發新客戶與展間擺放。",
           "result": "2023 完成內容中翻英、規格整理與類別編排；2024–2025 新增廣告頁招商與專訪專題",
+          "result_emphasis": "新增廣告頁招商與專訪專題",
           "image": "images/CA.webp",
           "demo_url": "https://online.fliphtml5.com/iestb/zjbo/#p=1",
           "details": {
@@ -300,6 +305,7 @@
           "featured": 6,
           "desc": "除邀約拍攝健身器材介紹影片，更延伸到線下合作，把 KOL 物理治療所設計為品牌器材實體體驗點，吸引更多潛在客戶。",
           "result": "影片合作延伸為線下體驗點，打造高雄首間品牌器材體驗店",
+          "result_emphasis": "高雄首間品牌器材體驗店",
           "image": "images/kawa_kol.webp",
           "demo_url": "https://youtu.be/u-J3OhtP1Uk?si=9d94oNHXGl9M7ulo&t=200",
           "details": {
@@ -313,6 +319,7 @@
           "title": "中秋創意聯名｜川鋼 × 連得堂餅家",
           "desc": "中秋檔期，與台南百年老店連得堂餅家聯名推出品牌專屬壓印煎餅，執行聯名洽談、文案、活動規劃，用在地信任感替品牌加溫。",
           "result": "設計「預約體驗 × 節慶小禮」的行動誘因，降低觀望客戶的決策門檻",
+          "result_emphasis": "降低觀望客戶的決策門檻",
           "image": "images/MOON.webp"
         }
       ]

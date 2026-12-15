@@ -488,15 +488,24 @@
 
     .project-body { padding: var(--card-inset); display: flex; flex-direction: column; flex: 1; }
     .project-title { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 0.75rem; color: var(--ink); }
-    .project-desc { font-size: 1rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem; }
-    .project-result {
-      font-size: 0.9375rem; font-weight: 400; line-height: 1.65; color: var(--ink);
-      padding-top: 1rem; border-top: 1px solid rgba(15,23,42,0.08);
+    .project-desc {
+      font-size: 1rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .project-result strong {
-      color: var(--olive-dark); font-weight: 600;
+    /* 成果摘要：一句話＋螢光筆劃過關鍵片語（result_emphasis 或第一個數字） */
+    .project-result { padding-top: 1rem; border-top: 1px solid rgba(15,23,42,0.08); }
+    .project-result-label { display: block; margin-bottom: 0.35rem; font-size: 0.8125rem; font-weight: 500; color: var(--accent-text); }
+    .project-result-text {
+      font-family: var(--font-serif); font-size: 1.0625rem; font-weight: 600; line-height: 1.65; color: var(--ink);
       font-variant-numeric: lining-nums tabular-nums;
     }
+    .project-result strong {
+      font-weight: 600; color: var(--olive-dark);
+      background-image: linear-gradient(rgba(138,158,90,0.32), rgba(138,158,90,0.32));
+      background-repeat: no-repeat; background-position: 0 90%; background-size: 100% 42%;
+    }
+    .motion-ok .project-result strong { transition: background-size 900ms var(--motion-ease) 250ms; }
+    .motion-ok .project-result:not(.is-lit) strong { background-size: 0% 42%; }
     .project-card-cta { margin-top: auto; padding-top: 1rem; color: var(--olive-dark); font-size: 0.85rem; font-weight: 600; }
 
     /* Project case study dialog */
@@ -1169,7 +1178,7 @@ async function init() {
             </div>
             <h3 class="project-title">${esc(p.title)}</h3>
             <p class="project-desc">${esc(p.desc)}</p>
-            <div class="project-result">${renderResult(p.result, p.result_emphasis)}</div>
+            ${p.result ? `<div class="project-result"><span class="project-result-label">成果</span><p class="project-result-text">${renderResult(p.result, p.result_emphasis)}</p></div>` : ''}
             <span class="project-card-cta">查看案例詳情 <span aria-hidden="true">↗</span></span>
           </div>
         </a>`).join('');
@@ -1244,6 +1253,21 @@ async function init() {
         playPanelEntrance(firstPanel);
       }, { threshold: 0.1 });
       panelObserver.observe(firstPanel);
+    }
+
+    // 成果螢光筆：卡片進入畫面時劃一次；分頁切換後新出現的卡片也會觸發
+    const resultEls = panelsEl.querySelectorAll('.project-result');
+    if (document.documentElement.classList.contains('motion-ok') && 'IntersectionObserver' in window) {
+      const resultObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-lit');
+          resultObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+      resultEls.forEach(el => resultObserver.observe(el));
+    } else {
+      resultEls.forEach(el => el.classList.add('is-lit'));
     }
 
     // Project case study dialog
