@@ -465,9 +465,9 @@
     @media (hover: hover) and (pointer: fine) {
       .project-card:hover { border-color: rgba(107,124,69,0.35); transform: translateY(-4px); box-shadow: var(--shadow-hover); }
       .project-card:hover .project-card-img img { transform: scale(1.04); }
-      .project-card:hover .project-card-cta span { transform: translate(2px, -2px); }
+      .project-card:hover .project-card-arrow { background: var(--olive); color: #fff; }
+      .project-card:hover .project-card-arrow svg { transform: translateX(2px); }
     }
-    .project-card-cta span { display: inline-block; }
     .project-card:focus-visible { box-shadow: 0 0 0 2px #fff, var(--shadow-hover); }
     .project-more { display: flex; justify-content: center; margin-top: 2.5rem; }
     .project-more[hidden] { display: none; }
@@ -494,7 +494,6 @@
     }
     /* 成果摘要：一句話＋螢光筆劃過關鍵片語（result_emphasis 或第一個數字） */
     .project-result { padding-top: 1rem; border-top: 1px solid rgba(15,23,42,0.08); }
-    .project-result-label { display: block; margin-bottom: 0.35rem; font-size: 0.8125rem; font-weight: 500; color: var(--accent-text); }
     .project-result-text {
       font-family: var(--font-serif); font-size: 1.0625rem; font-weight: 600; line-height: 1.65; color: var(--ink);
       font-variant-numeric: lining-nums tabular-nums;
@@ -506,7 +505,17 @@
     }
     .motion-ok .project-result strong { transition: background-size 900ms var(--motion-ease) 250ms; }
     .motion-ok .project-result:not(.is-lit) strong { background-size: 0% 42%; }
-    .project-card-cta { margin-top: auto; padding-top: 1rem; color: var(--olive-dark); font-size: 0.85rem; font-weight: 600; }
+    .project-card-cta {
+      margin-top: auto; padding-top: 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      color: var(--olive-dark); font-size: 0.875rem; font-weight: 600;
+    }
+    /* 圓形箭頭：手機沒有 hover，靠它提示整張卡可以點開 */
+    .project-card-arrow {
+      flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(107,124,69,0.12); color: var(--olive-dark);
+    }
+    .project-card-arrow svg { width: 16px; height: 16px; }
 
     /* Project case study dialog */
     .project-dialog {
@@ -681,7 +690,9 @@
       .nav-links a::after { transition: transform var(--motion-slow) var(--motion-ease); }
       .hero-tag:empty, .hero-name:empty, .hero-subtitle:empty, .section-sub:empty { animation: shimmer 1.4s linear infinite; }
       @keyframes shimmer { to { background-position: -200% 0; } }
-      .project-card-img img, .project-card-cta span { transition: transform 600ms var(--motion-ease); }
+      .project-card-img img { transition: transform 600ms var(--motion-ease); }
+      .project-card-arrow { transition: background-color var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease); }
+      .project-card-arrow svg { transition: transform var(--motion-slow) var(--motion-ease); }
       .project-more button { transition: border-color var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease); }
       .btn-primary, .btn-secondary, .nav-cta { transition: background-color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease), transform var(--motion-slow) var(--motion-ease); }
       .btn-primary:hover, .btn-secondary:hover, .nav-cta:hover { transform: translateY(-2px); }
@@ -1178,8 +1189,8 @@ async function init() {
             </div>
             <h3 class="project-title">${esc(p.title)}</h3>
             <p class="project-desc">${esc(p.desc)}</p>
-            ${p.result ? `<div class="project-result"><span class="project-result-label">成果</span><p class="project-result-text">${renderResult(p.result, p.result_emphasis)}</p></div>` : ''}
-            <span class="project-card-cta">查看案例詳情 <span aria-hidden="true">↗</span></span>
+            ${p.result ? `<div class="project-result"><p class="project-result-text">${renderResult(p.result, p.result_emphasis)}</p></div>` : ''}
+            <span class="project-card-cta"><span>查看案例詳情</span><span class="project-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
           </div>
         </a>`).join('');
 
