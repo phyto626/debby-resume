@@ -633,6 +633,8 @@
     .project-dialog-result { padding: 1rem 1.25rem; margin-top: 0.5rem; border-left: 3px solid var(--olive); border-radius: 0 14px 14px 0; background: rgba(107,124,69,0.08); }
     .project-dialog-result h3 { font-size: 0.9rem; color: var(--olive-dark); margin-bottom: 0.35rem; }
     .project-dialog-result p { color: var(--ink); font-size: 0.95rem; line-height: 1.65; }
+    .project-dialog-outcomes { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
+    .project-dialog-outcomes[hidden] { display: none; }
     .project-dialog-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .project-demo-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.7rem 1.25rem; border-radius: 2rem; background: var(--ink); color: #fff; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease; }
     .project-demo-link:hover { transform: translateY(-1px); background: var(--olive-dark); }
@@ -869,6 +871,7 @@
         <div class="project-dialog-result" id="project-dialog-result">
           <h3>成果摘要</h3>
           <p id="project-dialog-result-text"></p>
+          <ul class="project-dialog-outcomes" id="project-dialog-outcomes" hidden></ul>
         </div>
         <div class="project-dialog-actions" id="project-dialog-actions"></div>
       </div>
@@ -1408,7 +1411,17 @@ async function init() {
 
       const resultText = document.getElementById('project-dialog-result-text');
       resultText.textContent = project.result || '';
-      projectDialogResult.hidden = !project.result;
+      // 成果補充（details.outcomes）：卡片放不下的日期、計算方式等細節
+      const outcomesList = document.getElementById('project-dialog-outcomes');
+      const outcomes = (Array.isArray(details.outcomes) ? details.outcomes : [])
+        .map(o => String(typeof o === 'object' && o ? o.outcome ?? '' : o ?? '').trim()).filter(Boolean);
+      outcomesList.replaceChildren(...outcomes.map(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      }));
+      outcomesList.hidden = !outcomes.length;
+      projectDialogResult.hidden = !project.result && !outcomes.length;
 
       projectDialogActions.replaceChildren();
       const demoUrl = safeProjectLink(project.demo_url);
