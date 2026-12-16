@@ -15,10 +15,9 @@
           "result_emphasis": "近 16 萬人瀏覽",
           "image": "images/ecoco_social.webp",
           "images": [
-            "images/ecoco_social.webp",
-            "images/ecoco_social_1.webp",
-            "images/ecoco_social_2.webp"
+            "images/ecoco_social.webp"
           ],
+          "report_pdf": "images/ecoco_social_report.pdf",
           "details": {
             "outcomes": [
               "單篇貼文高點：2026/06/24，自然流量、未投廣告"

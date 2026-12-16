@@ -1434,6 +1434,16 @@ async function init() {
         link.textContent = '查看實際成果 ↗';
         projectDialogActions.appendChild(link);
       }
+      const reportUrl = safeProjectLink(project.report_pdf);
+      if (reportUrl) {
+        const report = document.createElement('a');
+        report.className = 'project-demo-link';
+        report.href = reportUrl;
+        report.target = '_blank';
+        report.rel = 'noopener';
+        report.textContent = '查看成效報告（PDF）↗';
+        projectDialogActions.appendChild(report);
+      }
       projectDialog.showModal();
     }
 
