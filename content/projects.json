@@ -55,7 +55,7 @@
           "company": "ECOCO",
           "title": "自建AI工具｜社群報告儀表板",
           "featured": 2,
-          "desc": "串接 Meta Graph API，自動整理社群數據並產出 HTML、Excel、PPTX 報告；並串接 AI 協助歸納內容表現與留言洞察。",
+          "desc": "串接 Meta Graph API，自動整理社群數據並產出成效報告。",
           "result": "每次報告省下約 1 小時，一鍵產出 HTML、Excel、PPTX 三種格式",
           "result_emphasis": "省下約 1 小時",
           "image": "images/01-FB.webp",
@@ -117,7 +117,7 @@
         {
           "badge": "AI 應用",
           "company": "ECOCO",
-          "title": "自建AI工具｜打造會員經營看板",
+          "title": "自建AI工具｜會員經營看板",
           "desc": "定義要追蹤的指標和要回答的營運問題，再運用 AI 完成程式開發、資料清理和分析文字，把會員、推播與站點資料整合成四個分頁：會員成長與活躍、推播受眾、推播時段、站點週比較",
           "result": "每週 1 小時的手動報表改為每天自動更新，推播時段改依已讀率排程",
           "result_emphasis": "每天自動更新",
