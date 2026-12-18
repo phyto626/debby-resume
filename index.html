@@ -223,7 +223,7 @@
     .section, .contact-section { padding-block: var(--section-space); scroll-margin-block-start: 4rem; }
     .section-header { text-align: center; margin-bottom: var(--heading-gap); }
     .section-label {
-      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em; color: var(--accent-text); margin-bottom: 0.75rem;
+      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em; color: var(--olive-text); margin-bottom: 0.75rem;
     }
     .section-title { font-family: var(--font-serif); font-size: 2.5rem; color: var(--ink); margin-bottom: 1rem; }
     .section-sub { font-size: 1.05rem; color: var(--muted); font-weight: 400; max-width: 600px; margin: 0 auto; line-height: 1.6; }
@@ -361,7 +361,7 @@
       max-width: 36em;
     }
     .timeline-highlights li::before {
-      content: '✦'; position: absolute; left: 0; top: 0.1em; font-size: 0.8rem; color: var(--accent);
+      content: '✦'; position: absolute; left: 0; top: 0.1em; font-size: 0.8rem; color: var(--olive);
     }
     .timeline-more[open] { display: flex; flex-direction: column-reverse; }
     .timeline-more > .timeline-highlights { margin-block-start: 0.5rem; }
@@ -631,7 +631,7 @@
     .project-detail-section p { white-space: pre-line; }
     .project-detail-section ul { margin: 0; padding-left: 1.25rem; }
     .project-detail-section li + li { margin-top: 0.5rem; }
-    .project-dialog-result { padding: 1rem 1.25rem; margin-top: 0.5rem; border-left: 3px solid var(--olive); border-radius: 0 14px 14px 0; background: rgba(107,124,69,0.08); }
+    .project-dialog-result { padding: 1rem 1.25rem; margin-top: 0.5rem; border-left: 3px solid var(--olive); border-radius: 0 14px 14px 0; background: rgba(107,124,69,0.08); margin-bottom: 1.25rem; }
     .project-dialog-result h3 { font-size: 0.9rem; color: var(--olive-dark); margin-bottom: 0.35rem; }
     .project-dialog-result p { color: var(--ink); font-size: 0.95rem; line-height: 1.65; }
     .project-dialog-outcomes { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
@@ -648,23 +648,23 @@
       .project-dialog-close { top: 0.65rem; right: 0.65rem; }
     }
     /* Contact */
-    .contact-section { background: var(--ink); color: #fff; }
+    .contact-section { background: var(--olive-dark); color: #fff; }
     .contact-section .section-title { color: #fff; }
-    .contact-section .section-label { color: var(--accent); }
+    .contact-section .section-label { color: rgba(255,255,255,0.75); }
     .contact-grid { display: flex; justify-content: center; gap: var(--content-gap); flex-wrap: wrap; }
     .contact-item { padding: 0.5rem var(--card-inset); text-align: center; overflow-wrap: anywhere; }
-    .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 0.6rem; }
+    .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 0.6rem; }
     .contact-item-value { font-size: 1.15rem; font-weight: 500; font-family: var(--font-serif); color: #fff;}
 
     /* Footer */
     .footer {
-      background: var(--ink); border-top: 1px solid rgba(255,255,255,0.1);
+      background: var(--olive-dark); border-top: 1px solid rgba(255,255,255,0.12);
       padding-block: var(--content-gap);
     }
     .footer-inner {
       display: flex; justify-content: space-between; align-items: center;
     }
-    .footer-copy { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+    .footer-copy { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
     .footer-logo { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: #fff; }
     .footer-logo span { color: var(--accent); font-style: italic; }
 
@@ -748,12 +748,17 @@
       .hero-quote { border-left: none; padding-left: 0; font-size: 1.1rem; margin-bottom: 2rem; }
       .hero-portrait { justify-self: center; width: min(78%, 20rem); }
       .hero-stats { width: calc(100% - 3rem); }
-      .nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
+      .nav { padding: 0.5rem 1rem 0.5rem 1.5rem; }
+      /* 手機保留導覽：縮成兩字短標，點擊區至少 44px */
+      .nav-links { gap: 0.25rem; }
+      .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.5rem; }
+      .nav-links a::after { left: 0.5rem; right: 0.5rem; bottom: 6px; }
+      .nav-long { display: none; }
       .container { padding: 0 1.5rem; }
       .project-panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 640px) {
+      .footer-inner { flex-direction: column-reverse; gap: 0.5rem; text-align: center; }
       .hero-content { gap: 1.75rem; padding-block: 1.25rem 2.5rem; }
       .hero-tag { margin-bottom: 0.9rem; }
       .hero-name { font-size: clamp(2.45rem, 10vw, 3rem); margin-bottom: 0.75rem; }
@@ -783,10 +788,10 @@
 <nav class="nav">
   <div class="nav-logo">Debby<span> Huang</span></div>
   <div class="nav-links">
-    <a href="#projects">代表專案</a>
-    <a href="#experience">工作經歷</a>
-    <a href="#skills">核心能力</a>
-    <a href="#contact">聯絡我</a>
+    <a href="#projects"><span class="nav-long">代表</span>專案</a>
+    <a href="#experience"><span class="nav-long">工作</span>經歷</a>
+    <a href="#skills"><span class="nav-long">核心</span>能力</a>
+    <a href="#contact">聯絡<span class="nav-long">我</span></a>
   </div>
   <a id="nav-resume" href="#" class="nav-cta" style="display:none;">下載履歷</a>
 </nav>
@@ -814,7 +819,7 @@
 </section>
 
 <!-- PROJECTS -->
-<section class="section" id="projects" style="background: rgba(0,0,0,0.02)">
+<section class="section" id="projects" style="background: #eef2e6">
   <div class="container">
     <div class="section-header" data-reveal>
       <p class="section-label">Project showcase</p>
@@ -843,13 +848,13 @@
       <div class="project-dialog-body">
         <p class="project-dialog-label" id="project-dialog-label"></p>
         <h2 class="project-dialog-title" id="project-dialog-title"></h2>
-        <p class="project-dialog-desc" id="project-dialog-desc"></p>
-        <div id="project-dialog-details"></div>
         <div class="project-dialog-result" id="project-dialog-result">
           <h3>成果摘要</h3>
           <p id="project-dialog-result-text"></p>
           <ul class="project-dialog-outcomes" id="project-dialog-outcomes" hidden></ul>
         </div>
+        <p class="project-dialog-desc" id="project-dialog-desc"></p>
+        <div id="project-dialog-details"></div>
         <div class="project-dialog-actions" id="project-dialog-actions"></div>
       </div>
     </dialog>
@@ -1390,8 +1395,10 @@ async function init() {
     });
 
     function showProjectDialog(project, category) {
-      const labels = new Set([project.company, category, project.badge].filter(Boolean));
-      document.getElementById('project-dialog-label').textContent = [...labels].join(' · ');
+      // 去掉被其他標籤包含的重複字，例如「數位行銷・SEO」已含「數位行銷」
+      const labels = [...new Set([project.company, category, project.badge].filter(Boolean))];
+      document.getElementById('project-dialog-label').textContent =
+        labels.filter(l => !labels.some(o => o !== l && o.includes(l))).join(' · ');
       document.getElementById('project-dialog-title').textContent = project.title || '';
       document.getElementById('project-dialog-desc').textContent = project.desc || '';
 
