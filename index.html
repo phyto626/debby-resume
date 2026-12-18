@@ -232,9 +232,6 @@
     /* Sections */
     .section, .contact-section { padding-block: var(--section-space); scroll-margin-block-start: 4rem; }
     .section-header { text-align: center; margin-bottom: var(--heading-gap); }
-    .section-label {
-      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em; color: var(--olive-text); margin-bottom: 0.75rem;
-    }
     .section-title { font-family: var(--font-serif); font-size: 2.5rem; color: var(--ink); margin-bottom: 1rem; }
     .section-sub { font-size: 1.05rem; color: var(--muted); font-weight: 400; max-width: 600px; margin: 0 auto; line-height: 1.6; }
 
@@ -360,7 +357,7 @@
     }
     .timeline-item:hover .timeline-dot { background: var(--olive); }
     .timeline-period {
-      font-size: 0.875rem; color: var(--accent-text); font-weight: 600; margin-bottom: 0.5rem;
+      font-size: 0.875rem; color: var(--olive-text); font-weight: 600; margin-bottom: 0.5rem;
       font-variant-numeric: lining-nums tabular-nums;
     }
     .timeline-role { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.25rem; color: var(--ink); }
@@ -370,6 +367,7 @@
       font-size: 1rem; color: var(--muted); line-height: 1.8; position: relative; padding-left: 1.5rem;
       max-width: 36em;
     }
+    .timeline-highlights strong { color: var(--ink); font-weight: 600; }
     .timeline-highlights li::before {
       content: '✦'; position: absolute; left: 0; top: 0.1em; font-size: 0.8rem; color: var(--olive);
     }
@@ -504,12 +502,8 @@
 
     .project-body { padding: var(--card-inset); display: flex; flex-direction: column; flex: 1; }
     .project-title { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 0.75rem; color: var(--ink); }
-    .project-desc {
-      font-size: 1rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
     /* 成果摘要：一句話＋螢光筆劃過關鍵片語（result_emphasis 或第一個數字） */
-    .project-result { padding-top: 1rem; border-top: 1px solid rgba(15,23,42,0.08); }
+    .project-result { padding-top: 0.25rem; }
     .project-result-text {
       font-family: var(--font-serif); font-size: 1.0625rem; font-weight: 600; line-height: 1.65; color: var(--ink);
       font-variant-numeric: lining-nums tabular-nums;
@@ -523,8 +517,7 @@
     .motion-ok .project-result:not(.is-lit) strong { background-size: 0% 42%; }
     .project-card-cta {
       margin-top: auto; padding-top: 1.25rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      color: var(--olive-dark); font-size: 0.875rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: flex-end;
     }
     /* 圓形箭頭：手機沒有 hover，靠它提示整張卡可以點開 */
     .project-card-arrow {
@@ -665,7 +658,6 @@
     /* Contact */
     .contact-section { background: var(--olive-dark); color: #fff; }
     .contact-section .section-title { color: #fff; }
-    .contact-section .section-label { color: rgba(255,255,255,0.75); }
     .contact-grid { display: flex; justify-content: center; gap: var(--content-gap); flex-wrap: wrap; }
     .contact-item { padding: 0.5rem var(--card-inset); text-align: center; overflow-wrap: anywhere; }
     .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 0.6rem; }
@@ -842,7 +834,6 @@
 <section class="section skills-section" id="skills">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Core skills</p>
       <h2 class="section-title">核心能力</h2>
       <p class="section-sub" id="skills-sub"></p>
     </div>
@@ -854,7 +845,6 @@
 <section class="section" id="experience">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Experience &amp; timeline</p>
       <h2 class="section-title">工作經歷</h2>
       <p class="section-sub" id="exp-sub"></p>
     </div>
@@ -868,7 +858,6 @@
 <section class="section" id="projects" style="background: #eef2e6">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Project showcase</p>
       <h2 class="section-title">代表專案</h2>
       <p class="section-sub" id="projects-sub"></p>
     </div>
@@ -911,7 +900,6 @@
 <section class="contact-section" id="contact">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Get in touch</p>
       <h2 class="section-title" id="contact-title"></h2>
       <p class="section-sub" id="contact-sub" style="color: rgba(255,255,255,0.7)"></p>
     </div>
@@ -1134,7 +1122,11 @@ async function init() {
     document.getElementById('exp-sub').textContent = exp.sub;
     const timeline = document.getElementById('timeline');
     timeline.innerHTML = exp.items.map((e, index) => {
-      const highlights = e.highlights.map(h => `<li>${esc(h)}</li>`);
+      // 「分類：內容」的分類加粗成一條可掃讀的直欄
+      const highlights = e.highlights.map(h => {
+        const m = /^([^：:]{2,10})[：:](.+)$/s.exec(h);
+        return m ? `<li><strong>${esc(m[1])}</strong>：${esc(m[2])}</li>` : `<li>${esc(h)}</li>`;
+      });
       const visibleCount = index < 2 ? 3 : highlights.length;
       const remaining = highlights.slice(visibleCount);
       return `
@@ -1228,9 +1220,8 @@ async function init() {
               ${proofLabel(p, tabKey) ? `<span class="project-proof">${proofLabel(p, tabKey)}</span>` : ''}
             </div>
             <h3 class="project-title">${esc(p.title)}</h3>
-            <p class="project-desc">${esc(p.desc)}</p>
             ${p.result ? `<div class="project-result"><p class="project-result-text">${renderResult(p.result, p.result_emphasis)}</p></div>` : ''}
-            <span class="project-card-cta"><span>查看案例詳情</span><span class="project-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
+            <span class="project-card-cta"><span class="project-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
           </div>
         </a>`).join('');
 
