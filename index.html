@@ -135,7 +135,7 @@
       display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
       align-items: center; gap: clamp(2rem, 6vw, 6rem);
       width: min(calc(100% - 4rem), 1136px); margin-inline: auto;
-      padding-block: clamp(2.5rem, 5vw, 4.75rem);
+      padding-block: clamp(1.5rem, 3vw, 3rem);
     }
     .hero-left {
       display: flex; flex-direction: column;
@@ -146,17 +146,18 @@
       padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem; width: fit-content;
     }
     .hero-name {
-      font-family: var(--font-serif); font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.15; margin-bottom: 1.2rem;
+      font-family: var(--font-serif); font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.15; margin-bottom: 1rem;
     }
     .hero-name em { color: var(--accent); font-style: normal; font-weight: 600; }
     .hero-subtitle {
-      font-size: 1.05rem; color: var(--muted); font-weight: 400; margin-bottom: 2rem; line-height: 1.6; max-width: 90%;
+      font-size: 1.05rem; color: var(--muted); font-weight: 400; margin-bottom: 1.5rem; line-height: 1.6; max-width: 90%;
     }
     .hero-quote {
-      font-family: var(--font-serif); font-weight: 400; font-size: 1.25rem;
-      color: var(--olive-dark); border-left: 2px solid var(--accent);
-      padding-left: 1.5rem; line-height: 1.6; margin-bottom: 3rem;
+      font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.3rem, 1.9vw, 1.55rem);
+      color: var(--ink); border-left: 2px solid var(--accent);
+      padding-left: 1.5rem; line-height: 1.55; margin-bottom: 2.25rem;
       white-space: pre-line; text-wrap: pretty;
+      word-break: keep-all; overflow-wrap: anywhere;
     }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
     .hero-btns a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
@@ -175,7 +176,7 @@
       --portrait-radius: 1.5rem 1.5rem clamp(3.25rem, 7vw, 6rem) 1.5rem;
       --portrait-offset: 0.875rem;
       position: relative; justify-self: end;
-      width: min(100%, clamp(20rem, 32vw, 26rem)); aspect-ratio: 4 / 5;
+      width: min(100%, clamp(16rem, 32vw, 26rem), calc((100svh - 20rem) * 0.8)); aspect-ratio: 4 / 5;
     }
     .hero-portrait::before {
       content: ''; position: absolute; inset: 0;
@@ -760,10 +761,12 @@
       .hero-quote { margin-bottom: 1.25rem; font-size: 1.05rem; }
       .hero-btns a { padding-inline: 1.3rem; }
       .hero-portrait {
-        --portrait-radius: 1.125rem 1.125rem 3.5rem 1.125rem;
-        --portrait-offset: 0.625rem;
-        width: min(75%, 16.25rem); aspect-ratio: 5 / 6;
+        --portrait-radius: 50%;
+        order: -1; width: 7.5rem; aspect-ratio: 1;
+        margin-block-end: -0.75rem;
       }
+      .hero-portrait::before { transform: translate(-0.375rem, 0.375rem); }
+      .hero-photo-frame img { object-position: center 18%; }
       .hero-stats {
         grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr));
         padding-block: 0;
@@ -780,9 +783,9 @@
 <nav class="nav">
   <div class="nav-logo">Debby<span> Huang</span></div>
   <div class="nav-links">
-    <a href="#skills">核心能力</a>
-    <a href="#experience">工作經歷</a>
     <a href="#projects">代表專案</a>
+    <a href="#experience">工作經歷</a>
+    <a href="#skills">核心能力</a>
     <a href="#contact">聯絡我</a>
   </div>
   <a id="nav-resume" href="#" class="nav-cta" style="display:none;">下載履歷</a>
@@ -808,32 +811,6 @@
     </div>
   </div>
   <div class="hero-stats" id="stats-grid"></div>
-</section>
-
-<!-- SKILLS -->
-<section class="section skills-section" id="skills">
-  <div class="container">
-    <div class="section-header" data-reveal>
-      <p class="section-label">Core skills</p>
-      <h2 class="section-title">核心能力</h2>
-      <p class="section-sub" id="skills-sub"></p>
-    </div>
-    <div class="skills-index" id="skills-index" data-reveal></div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="section" id="experience">
-  <div class="container">
-    <div class="section-header" data-reveal>
-      <p class="section-label">Experience &amp; timeline</p>
-      <h2 class="section-title">工作經歷</h2>
-      <p class="section-sub" id="exp-sub"></p>
-    </div>
-    <div class="timeline-wrap">
-      <div class="timeline" id="timeline"></div>
-    </div>
-  </div>
 </section>
 
 <!-- PROJECTS -->
@@ -876,6 +853,32 @@
         <div class="project-dialog-actions" id="project-dialog-actions"></div>
       </div>
     </dialog>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <p class="section-label">Experience &amp; timeline</p>
+      <h2 class="section-title">工作經歷</h2>
+      <p class="section-sub" id="exp-sub"></p>
+    </div>
+    <div class="timeline-wrap">
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-section" id="skills">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <p class="section-label">Core skills</p>
+      <h2 class="section-title">核心能力</h2>
+      <p class="section-sub" id="skills-sub"></p>
+    </div>
+    <div class="skills-index" id="skills-index" data-reveal></div>
   </div>
 </section>
 
@@ -1001,7 +1004,7 @@ async function init() {
     // HERO
     document.getElementById('hero-tag').textContent = hero.tag;
     document.getElementById('hero-name').innerHTML =
-      `<em>${esc(hero.name_zh)}</em><br>${esc(hero.name_en)}`;
+      `<em>${esc(hero.name_zh)}</em> ${esc(hero.name_en)}`;
     document.getElementById('hero-subtitle').textContent = hero.subtitle;
     document.getElementById('hero-quote').textContent = hero.quote;
     if (hero.photo) {
