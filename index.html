@@ -4,7 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Debby Huang｜行銷企劃</title>
-  <meta name="description" content="黃鈺雯 Debby｜文案力・品牌活動・AI 應用・數位行銷，10 年編輯與行銷實戰經歷。" />
+  <meta name="description" content="黃鈺雯 Debby｜行銷企劃。用內容與活動帶流量、用 AI 工具省人力、用數據證明成效，10 年編輯與行銷實戰經歷。" />
+  <!-- 分享到 LINE、Email、LinkedIn 時的預覽卡（網址需為完整網址） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yu-resume.netlify.app/" />
+  <meta property="og:title" content="黃鈺雯 Debby｜行銷企劃" />
+  <meta property="og:description" content="用內容與活動帶流量、用 AI 工具省人力、用數據證明成效。10 年編輯與行銷實戰經歷。" />
+  <meta property="og:image" content="https://yu-resume.netlify.app/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236B7C45%22/><text x=%2250%25%22 y=%2250%25%22 font-family=%22serif%22 font-size=%2265%22 font-style=%22italic%22 font-weight=%22bold%22 fill=%22%23C8A96E%22 dy=%22.35em%22 text-anchor=%22middle%22>H</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,9 +39,9 @@
       --olive-text: #5A6B36;
       --accent: #C8A96E;
       --accent-text: #8A6A2A;
-      --ink: #0f172a;
-      --muted: #475569;
-      --bg: #f8fafc;
+      --ink: #1f2318;
+      --muted: #57594f;
+      --bg: #f9f8f4;
       --font-serif: 'Playfair Display', 'Noto Serif TC', serif;
       --font-sans: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
       --section-space: clamp(5rem, 9vw, 8rem);
@@ -88,7 +98,7 @@
       position: fixed; top: 0; left: 0; right: 0;
       z-index: 1000;
       padding: 1rem 3rem;
-      background: rgba(248, 250, 252, 0.7);
+      background: rgba(249, 248, 244, 0.7);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid transparent;
@@ -96,9 +106,9 @@
     }
     .nav.is-scrolled {
       padding-block: 0.6rem;
-      background: rgba(248, 250, 252, 0.88);
+      background: rgba(249, 248, 244, 0.88);
       border-bottom-color: rgba(0, 0, 0, 0.06);
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 24px rgba(31, 35, 24, 0.05);
     }
     .nav-logo {
       font-family: var(--font-serif);
@@ -135,7 +145,7 @@
       display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
       align-items: center; gap: clamp(2rem, 6vw, 6rem);
       width: min(calc(100% - 4rem), 1136px); margin-inline: auto;
-      padding-block: clamp(2.5rem, 5vw, 4.75rem);
+      padding-block: clamp(1.5rem, 3vw, 3rem);
     }
     .hero-left {
       display: flex; flex-direction: column;
@@ -146,17 +156,18 @@
       padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem; width: fit-content;
     }
     .hero-name {
-      font-family: var(--font-serif); font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.15; margin-bottom: 1.2rem;
+      font-family: var(--font-serif); font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.15; margin-bottom: 1rem;
     }
     .hero-name em { color: var(--accent); font-style: normal; font-weight: 600; }
     .hero-subtitle {
-      font-size: 1.05rem; color: var(--muted); font-weight: 400; margin-bottom: 2rem; line-height: 1.6; max-width: 90%;
+      font-size: 1.05rem; color: var(--muted); font-weight: 400; margin-bottom: 1.5rem; line-height: 1.6; max-width: 90%;
     }
     .hero-quote {
-      font-family: var(--font-serif); font-weight: 400; font-size: 1.25rem;
-      color: var(--olive-dark); border-left: 2px solid var(--accent);
-      padding-left: 1.5rem; line-height: 1.6; margin-bottom: 3rem;
+      font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.3rem, 1.9vw, 1.55rem);
+      position: relative; color: var(--ink);
+      padding-left: 1.5rem; line-height: 1.55; margin-bottom: 2.25rem;
       white-space: pre-line; text-wrap: pretty;
+      word-break: keep-all; overflow-wrap: anywhere;
     }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
     .hero-btns a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
@@ -175,7 +186,7 @@
       --portrait-radius: 1.5rem 1.5rem clamp(3.25rem, 7vw, 6rem) 1.5rem;
       --portrait-offset: 0.875rem;
       position: relative; justify-self: end;
-      width: min(100%, clamp(20rem, 32vw, 26rem)); aspect-ratio: 4 / 5;
+      width: min(100%, clamp(16rem, 32vw, 26rem), calc((100svh - 20rem) * 0.8)); aspect-ratio: 4 / 5;
     }
     .hero-portrait::before {
       content: ''; position: absolute; inset: 0;
@@ -192,7 +203,7 @@
     }
     /* Hero stats */
     .hero-stats {
-      --stat-rule: rgba(15, 23, 42, 0.12);
+      --stat-rule: rgba(31, 35, 24, 0.12);
       width: calc(100% - 4rem); max-width: 1136px; margin-inline: auto;
       padding-block: clamp(1.5rem, 3vw, 2.25rem);
       display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
@@ -221,9 +232,6 @@
     /* Sections */
     .section, .contact-section { padding-block: var(--section-space); scroll-margin-block-start: 4rem; }
     .section-header { text-align: center; margin-bottom: var(--heading-gap); }
-    .section-label {
-      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em; color: var(--accent-text); margin-bottom: 0.75rem;
-    }
     .section-title { font-family: var(--font-serif); font-size: 2.5rem; color: var(--ink); margin-bottom: 1rem; }
     .section-sub { font-size: 1.05rem; color: var(--muted); font-weight: 400; max-width: 600px; margin: 0 auto; line-height: 1.6; }
 
@@ -265,7 +273,7 @@
     }
     .skill-select[aria-expanded="true"] .skill-icon {
       background: var(--skill-icon-solid); color: #fff;
-      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.13);
+      box-shadow: 0 2px 4px rgba(31, 35, 24, 0.13);
     }
     .skill-name { overflow-wrap: anywhere; }
     .skill-marker {
@@ -349,7 +357,7 @@
     }
     .timeline-item:hover .timeline-dot { background: var(--olive); }
     .timeline-period {
-      font-size: 0.875rem; color: var(--accent-text); font-weight: 600; margin-bottom: 0.5rem;
+      font-size: 0.875rem; color: var(--olive-text); font-weight: 600; margin-bottom: 0.5rem;
       font-variant-numeric: lining-nums tabular-nums;
     }
     .timeline-role { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.25rem; color: var(--ink); }
@@ -359,8 +367,9 @@
       font-size: 1rem; color: var(--muted); line-height: 1.8; position: relative; padding-left: 1.5rem;
       max-width: 36em;
     }
+    .timeline-highlights strong { color: var(--ink); font-weight: 600; }
     .timeline-highlights li::before {
-      content: '✦'; position: absolute; left: 0; top: 0.1em; font-size: 0.8rem; color: var(--accent);
+      content: '✦'; position: absolute; left: 0; top: 0.1em; font-size: 0.8rem; color: var(--olive);
     }
     .timeline-more[open] { display: flex; flex-direction: column-reverse; }
     .timeline-more > .timeline-highlights { margin-block-start: 0.5rem; }
@@ -392,7 +401,7 @@
       display: flex; flex-wrap: nowrap; gap: 2px;
       width: fit-content; max-width: 100%;
       padding: 4px; margin-bottom: 2rem;
-      border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 1.75rem;
+      border: 1px solid rgba(31, 35, 24, 0.08); border-radius: 1.75rem;
       background: #fff; box-shadow: var(--shadow-rest);
       /* 放不下時改為單行左右滑動，兩側漸隱提示還有更多 */
       overflow-x: auto; overscroll-behavior-x: contain;
@@ -409,7 +418,7 @@
       width: var(--ind-w, 0); height: var(--ind-h, 0);
       transform: translate(var(--ind-x, 0), var(--ind-y, 0));
       border-radius: 2rem; background: var(--ink);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 6px 16px rgba(31, 35, 24, 0.18);
       pointer-events: none;
     }
     .project-tabs:not(.has-indicator) .project-tab-indicator { display: none; }
@@ -473,7 +482,7 @@
     .project-more[hidden] { display: none; }
     .project-more button {
       appearance: none; min-height: 44px; padding: 0.8rem 1.75rem; border-radius: 2rem;
-      border: 1px solid rgba(15,23,42,0.15); background: #fff; color: var(--ink);
+      border: 1px solid rgba(31,35,24,0.15); background: #fff; color: var(--ink);
       font: 500 0.9rem var(--font-sans); cursor: pointer;
     }
     .project-more button:hover { border-color: var(--olive); color: var(--olive-dark); }
@@ -484,16 +493,17 @@
       background: rgba(107,124,69,0.1); padding: 0.25rem 0.65rem; border-radius: 2rem;
       font-size: 0.8rem; font-weight: 600; color: var(--olive-dark);
     }
-    .project-company { background: rgba(15,23,42,0.06); color: var(--ink); }
+    .project-company { background: rgba(31,35,24,0.06); color: var(--ink); }
+    .project-proof {
+      margin-inline-start: auto; padding: 0.2rem 0.6rem; border-radius: 2rem;
+      border: 1px solid rgba(90,107,54,0.45); font-size: 0.75rem; font-weight: 600; color: var(--olive-text);
+    }
+    .project-proof::before { content: '●'; margin-inline-end: 0.35em; font-size: 0.6em; vertical-align: 0.15em; color: var(--olive); }
 
     .project-body { padding: var(--card-inset); display: flex; flex-direction: column; flex: 1; }
     .project-title { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 0.75rem; color: var(--ink); }
-    .project-desc {
-      font-size: 1rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
     /* 成果摘要：一句話＋螢光筆劃過關鍵片語（result_emphasis 或第一個數字） */
-    .project-result { padding-top: 1rem; border-top: 1px solid rgba(15,23,42,0.08); }
+    .project-result { padding-top: 0.25rem; }
     .project-result-text {
       font-family: var(--font-serif); font-size: 1.0625rem; font-weight: 600; line-height: 1.65; color: var(--ink);
       font-variant-numeric: lining-nums tabular-nums;
@@ -507,8 +517,7 @@
     .motion-ok .project-result:not(.is-lit) strong { background-size: 0% 42%; }
     .project-card-cta {
       margin-top: auto; padding-top: 1.25rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      color: var(--olive-dark); font-size: 0.875rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: flex-end;
     }
     /* 圓形箭頭：手機沒有 hover，靠它提示整張卡可以點開 */
     .project-card-arrow {
@@ -533,7 +542,7 @@
       border-radius: 24px;
       box-shadow: 0 28px 80px rgba(0,0,0,0.25);
     }
-    .project-dialog::backdrop { background: rgba(15,23,42,0.58); backdrop-filter: blur(3px); }
+    .project-dialog::backdrop { background: rgba(31,35,24,0.58); backdrop-filter: blur(3px); }
     /* Carousel */
     .project-dialog-visual {
       position: relative;
@@ -611,7 +620,7 @@
       width: 44px;
       height: 44px;
       margin: 0;
-      border: 1px solid rgba(15,23,42,0.1);
+      border: 1px solid rgba(31,35,24,0.1);
       border-radius: 50%;
       background: rgba(255,255,255,0.95);
       color: var(--ink);
@@ -623,14 +632,14 @@
     .project-dialog-label { font-size: 0.8rem; font-weight: 600; color: var(--olive-text); margin-bottom: 0.5rem; }
     .project-dialog-title { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; margin-bottom: 0.8rem; color: var(--ink); }
     .project-dialog-desc { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 1.25rem; }
-    .project-detail-section { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(15,23,42,0.09); }
+    .project-detail-section { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(31,35,24,0.09); }
     .project-detail-section h3 { font-family: var(--font-sans); font-size: 0.9rem; color: var(--olive-dark); font-weight: 600; }
     .project-detail-section p,
     .project-detail-section li { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
     .project-detail-section p { white-space: pre-line; }
     .project-detail-section ul { margin: 0; padding-left: 1.25rem; }
     .project-detail-section li + li { margin-top: 0.5rem; }
-    .project-dialog-result { padding: 1rem 1.25rem; margin-top: 0.5rem; border-left: 3px solid var(--olive); border-radius: 0 14px 14px 0; background: rgba(107,124,69,0.08); }
+    .project-dialog-result { padding: 1rem 1.25rem; margin-top: 0.5rem; border-left: 3px solid var(--olive); border-radius: 0 14px 14px 0; background: rgba(107,124,69,0.08); margin-bottom: 1.25rem; }
     .project-dialog-result h3 { font-size: 0.9rem; color: var(--olive-dark); margin-bottom: 0.35rem; }
     .project-dialog-result p { color: var(--ink); font-size: 0.95rem; line-height: 1.65; }
     .project-dialog-outcomes { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
@@ -647,37 +656,45 @@
       .project-dialog-close { top: 0.65rem; right: 0.65rem; }
     }
     /* Contact */
-    .contact-section { background: var(--ink); color: #fff; }
+    .contact-section { background: var(--olive-dark); color: #fff; }
     .contact-section .section-title { color: #fff; }
-    .contact-section .section-label { color: var(--accent); }
     .contact-grid { display: flex; justify-content: center; gap: var(--content-gap); flex-wrap: wrap; }
     .contact-item { padding: 0.5rem var(--card-inset); text-align: center; overflow-wrap: anywhere; }
-    .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 0.6rem; }
+    .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 0.6rem; }
     .contact-item-value { font-size: 1.15rem; font-weight: 500; font-family: var(--font-serif); color: #fff;}
+    a.contact-item-value {
+      display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 0.3em;
+    }
+    a.contact-item-value:hover { text-decoration-color: var(--accent); }
 
     /* Footer */
     .footer {
-      background: var(--ink); border-top: 1px solid rgba(255,255,255,0.1);
+      background: var(--olive-dark); border-top: 1px solid rgba(255,255,255,0.12);
       padding-block: var(--content-gap);
     }
     .footer-inner {
       display: flex; justify-content: space-between; align-items: center;
     }
-    .footer-copy { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+    .footer-copy { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
     .footer-logo { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: #fff; }
     .footer-logo span { color: var(--accent); font-style: italic; }
 
     /* Skeleton：內容載入前先顯示版面，避免整頁空白 */
     .hero-tag:empty, .hero-name:empty, .hero-subtitle:empty, .section-sub:empty {
       display: block; border-radius: 0.5rem;
-      background: linear-gradient(90deg, #eceff1 0%, #f6f7f8 50%, #eceff1 100%) 0 0 / 200% 100%;
+      background: linear-gradient(90deg, #ecebe4 0%, #f5f4ef 50%, #ecebe4 100%) 0 0 / 200% 100%;
     }
     .hero-tag:empty { width: 13rem; height: 1.9rem; border-radius: 2rem; }
-    .hero-name:empty { width: min(22rem, 100%); height: 9rem; }
+    .hero-name:empty { width: min(22rem, 100%); height: 5.25rem; }
     .hero-subtitle:empty { width: min(20rem, 90%); height: 1.5rem; }
     .section-sub:empty { width: min(24rem, 80%); height: 1.4rem; }
     .contact-section .section-sub:empty { background: rgba(255,255,255,0.08); }
     .hero-quote:empty { visibility: hidden; }
+    .hero-quote::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: var(--accent); transform-origin: top;
+    }
 
     /* Scroll reveal：只有 JS 與動效皆可用時才隱藏，避免內容消失 */
     .motion-ok [data-reveal] {
@@ -713,7 +730,15 @@
       .hero-left > :nth-child(3) { animation-delay: 120ms; }
       .hero-left > :nth-child(4) { animation-delay: 180ms; }
       .hero-left > :nth-child(5) { animation-delay: 240ms; }
-      .hero-portrait:not([hidden]) { animation: fade-in 900ms var(--motion-ease) 150ms both; }
+      /* 首屏開場：照片由下往上揭幕，定位句左側金線由上往下畫出 */
+      .hero-portrait:not([hidden])::before { animation: fade-in 700ms var(--motion-ease) 500ms both; }
+      .hero-photo-frame img { animation: unveil 1000ms var(--motion-ease) 100ms both; }
+      @keyframes unveil {
+        from { clip-path: inset(100% 0 0 0); transform: scale(1.08); }
+        to { clip-path: inset(0); transform: none; }
+      }
+      .hero-quote::before { animation: draw-down 700ms var(--motion-ease) 260ms both; }
+      @keyframes draw-down { from { transform: scaleY(0); } }
       @keyframes dialog-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
       .timeline-dot, .project-demo-link, .project-dialog-close, .carousel-btn {
         transition: background-color var(--motion-duration) var(--motion-ease);
@@ -735,6 +760,35 @@
       }
       @keyframes fade-in { from { opacity: 0; } }
       @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
+
+      /* 工作經歷：時間軸隨捲動畫出，圓點到了就填滿（不支援的瀏覽器維持完整的線） */
+      @supports (animation-timeline: view()) {
+        .timeline::before {
+          transform-origin: top; animation: draw-down linear both;
+          animation-timeline: view(); animation-range: cover 10% cover 70%;
+        }
+        .timeline-dot {
+          animation: dot-fill linear both;
+          animation-timeline: view(); animation-range: cover 36% cover 46%;
+        }
+        @keyframes dot-fill { to { background: var(--olive); box-shadow: 0 0 0 6px rgba(107,124,69,0.16); } }
+      }
+
+      /* 專案卡片封面放大成彈窗圖片（View Transitions；不支援時維持原本淡入） */
+      /* 卡片展開成彈窗：外框、封面、標題、標籤各自變形 */
+      ::view-transition-group(pj-card), ::view-transition-group(project-cover),
+      ::view-transition-group(pj-title), ::view-transition-group(pj-meta) { animation-duration: 520ms; animation-timing-function: var(--motion-ease); }
+      ::view-transition-group(pj-card) { border-radius: 24px; overflow: clip; }
+      ::view-transition-old(pj-card), ::view-transition-new(pj-card) { width: 100%; height: 100%; object-fit: none; object-position: top left; overflow: clip; }
+      ::view-transition-old(pj-card) { animation: vt-out 200ms ease both; }
+      ::view-transition-new(pj-card) { animation: vt-in 300ms ease 160ms both; }
+      ::view-transition-old(project-cover), ::view-transition-new(project-cover) { height: 100%; object-fit: cover; overflow: clip; }
+      ::view-transition-old(pj-title), ::view-transition-old(pj-meta) { animation: vt-out 160ms ease both; }
+      ::view-transition-new(pj-title), ::view-transition-new(pj-meta) { animation: vt-in 260ms ease 120ms both; }
+      @keyframes vt-out { to { opacity: 0; } }
+      @keyframes vt-in { from { opacity: 0; } }
+      ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; }
+      .vt-open .project-dialog[open] { animation: none; }
     }
 
     @media (max-width: 900px) {
@@ -744,15 +798,21 @@
       }
       .hero-left { align-items: center; text-align: center; }
       .hero-btns { justify-content: center; }
-      .hero-quote { border-left: none; padding-left: 0; font-size: 1.1rem; margin-bottom: 2rem; }
+      .hero-quote { padding-left: 0; font-size: 1.1rem; margin-bottom: 2rem; }
+      .hero-quote::before { display: none; }
       .hero-portrait { justify-self: center; width: min(78%, 20rem); }
       .hero-stats { width: calc(100% - 3rem); }
-      .nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
+      .nav { padding: 0.5rem 1rem 0.5rem 1.5rem; }
+      /* 手機保留導覽：縮成兩字短標，點擊區至少 44px */
+      .nav-links { gap: 0.25rem; }
+      .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.5rem; }
+      .nav-links a::after { left: 0.5rem; right: 0.5rem; bottom: 6px; }
+      .nav-long { display: none; }
       .container { padding: 0 1.5rem; }
       .project-panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 640px) {
+      .footer-inner { flex-direction: column-reverse; gap: 0.5rem; text-align: center; }
       .hero-content { gap: 1.75rem; padding-block: 1.25rem 2.5rem; }
       .hero-tag { margin-bottom: 0.9rem; }
       .hero-name { font-size: clamp(2.45rem, 10vw, 3rem); margin-bottom: 0.75rem; }
@@ -760,10 +820,12 @@
       .hero-quote { margin-bottom: 1.25rem; font-size: 1.05rem; }
       .hero-btns a { padding-inline: 1.3rem; }
       .hero-portrait {
-        --portrait-radius: 1.125rem 1.125rem 3.5rem 1.125rem;
-        --portrait-offset: 0.625rem;
-        width: min(75%, 16.25rem); aspect-ratio: 5 / 6;
+        --portrait-radius: 50%;
+        order: -1; width: 7.5rem; aspect-ratio: 1;
+        margin-block-end: -0.75rem;
       }
+      .hero-portrait::before { transform: translate(-0.375rem, 0.375rem); }
+      .hero-photo-frame img { object-position: center 18%; }
       .hero-stats {
         grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr));
         padding-block: 0;
@@ -780,10 +842,10 @@
 <nav class="nav">
   <div class="nav-logo">Debby<span> Huang</span></div>
   <div class="nav-links">
-    <a href="#skills">核心能力</a>
-    <a href="#experience">工作經歷</a>
-    <a href="#projects">代表專案</a>
-    <a href="#contact">聯絡我</a>
+    <a href="#skills"><span class="nav-long">核心</span>能力</a>
+    <a href="#experience"><span class="nav-long">工作</span>經歷</a>
+    <a href="#projects"><span class="nav-long">代表</span>專案</a>
+    <a href="#contact">聯絡<span class="nav-long">我</span></a>
   </div>
   <a id="nav-resume" href="#" class="nav-cta" style="display:none;">下載履歷</a>
 </nav>
@@ -814,7 +876,6 @@
 <section class="section skills-section" id="skills">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Core skills</p>
       <h2 class="section-title">核心能力</h2>
       <p class="section-sub" id="skills-sub"></p>
     </div>
@@ -826,7 +887,6 @@
 <section class="section" id="experience">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Experience &amp; timeline</p>
       <h2 class="section-title">工作經歷</h2>
       <p class="section-sub" id="exp-sub"></p>
     </div>
@@ -837,10 +897,9 @@
 </section>
 
 <!-- PROJECTS -->
-<section class="section" id="projects" style="background: rgba(0,0,0,0.02)">
+<section class="section" id="projects" style="background: #eef2e6">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Project showcase</p>
       <h2 class="section-title">代表專案</h2>
       <p class="section-sub" id="projects-sub"></p>
     </div>
@@ -866,13 +925,13 @@
       <div class="project-dialog-body">
         <p class="project-dialog-label" id="project-dialog-label"></p>
         <h2 class="project-dialog-title" id="project-dialog-title"></h2>
-        <p class="project-dialog-desc" id="project-dialog-desc"></p>
-        <div id="project-dialog-details"></div>
         <div class="project-dialog-result" id="project-dialog-result">
           <h3>成果摘要</h3>
           <p id="project-dialog-result-text"></p>
           <ul class="project-dialog-outcomes" id="project-dialog-outcomes" hidden></ul>
         </div>
+        <p class="project-dialog-desc" id="project-dialog-desc"></p>
+        <div id="project-dialog-details"></div>
         <div class="project-dialog-actions" id="project-dialog-actions"></div>
       </div>
     </dialog>
@@ -883,7 +942,6 @@
 <section class="contact-section" id="contact">
   <div class="container">
     <div class="section-header" data-reveal>
-      <p class="section-label">Get in touch</p>
       <h2 class="section-title" id="contact-title"></h2>
       <p class="section-sub" id="contact-sub" style="color: rgba(255,255,255,0.7)"></p>
     </div>
@@ -1001,9 +1059,13 @@ async function init() {
     // HERO
     document.getElementById('hero-tag').textContent = hero.tag;
     document.getElementById('hero-name').innerHTML =
-      `<em>${esc(hero.name_zh)}</em><br>${esc(hero.name_en)}`;
-    document.getElementById('hero-subtitle').textContent = hero.subtitle;
-    document.getElementById('hero-quote').textContent = hero.quote;
+      `<em>${esc(hero.name_zh)}</em> ${esc(hero.name_en)}`;
+    const heroSubtitle = document.getElementById('hero-subtitle');
+    if (hero.subtitle?.trim()) heroSubtitle.textContent = hero.subtitle;
+    else heroSubtitle.remove();  // 留空就移除，避免殘留載入骨架
+    // 中英之間的空格改為不斷行空格，讓定位句只在標點處換行（避免「用 AI／工具」被拆開）
+    document.getElementById('hero-quote').textContent =
+      hero.quote.replace(/(?<=[\u3400-\u9fff]) (?=[A-Za-z0-9])|(?<=[A-Za-z0-9]) (?=[\u3400-\u9fff])/g, '\u00a0');
     if (hero.photo) {
       const photo = document.getElementById('hero-photo');
       const portrait = photo.closest('.hero-portrait');
@@ -1102,7 +1164,11 @@ async function init() {
     document.getElementById('exp-sub').textContent = exp.sub;
     const timeline = document.getElementById('timeline');
     timeline.innerHTML = exp.items.map((e, index) => {
-      const highlights = e.highlights.map(h => `<li>${esc(h)}</li>`);
+      // 「分類：內容」的分類加粗成一條可掃讀的直欄
+      const highlights = e.highlights.map(h => {
+        const m = /^([^：:]{2,10})[：:](.+)$/s.exec(h);
+        return m ? `<li><strong>${esc(m[1])}</strong>：${esc(m[2])}</li>` : `<li>${esc(h)}</li>`;
+      });
       const visibleCount = index < 2 ? 3 : highlights.length;
       const remaining = highlights.slice(visibleCount);
       return `
@@ -1139,7 +1205,7 @@ async function init() {
     const skillTabs = projects.tabs.map(({ key, label, items }) => ({
       key,
       label,
-      entries: items.map(project => ({ project, category: label })),
+      entries: items.map(project => ({ project, category: label, tabKey: key })),
     }));
     const allEntries = skillTabs.flatMap(tab => tab.entries);
     const featuredEntries = allEntries
@@ -1182,18 +1248,22 @@ async function init() {
       panel.className = 'project-panel';
       panel.hidden = i !== 0;
 
-      panel.innerHTML = tab.entries.map(({ project: p }, projectIndex) => `
+      // 有外部連結或報告的專案加上「可試用／看實際成果」，讓面試官知道點進去有東西可看
+      const proofLabel = (p, key) =>
+        safeProjectLink(p.demo_url) ? (key === 'ai' ? '可試用' : '看實際成果')
+        : safeProjectLink(p.report_pdf) ? '看實際成果' : '';
+      panel.innerHTML = tab.entries.map(({ project: p, tabKey }, projectIndex) => `
         <a href="#projects" class="project-card" style="--i:${Math.min(projectIndex, 8)}" aria-haspopup="dialog" aria-label="查看 ${esc(p.title)} 的專案詳情" data-tab-key="${esc(tab.key)}" data-project-index="${projectIndex}">
           ${p.image ? `<div class="project-card-img"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>` : ''}
           <div class="project-body">
             <div class="project-meta">
               ${p.company ? `<span class="project-badge project-company">${esc(p.company)}</span>` : ''}
               ${p.badge ? `<span class="project-badge">${esc(p.badge)}</span>` : ''}
+              ${proofLabel(p, tabKey) ? `<span class="project-proof">${proofLabel(p, tabKey)}</span>` : ''}
             </div>
             <h3 class="project-title">${esc(p.title)}</h3>
-            <p class="project-desc">${esc(p.desc)}</p>
             ${p.result ? `<div class="project-result"><p class="project-result-text">${renderResult(p.result, p.result_emphasis)}</p></div>` : ''}
-            <span class="project-card-cta"><span>查看案例詳情</span><span class="project-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
+            <span class="project-card-cta"><span class="project-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
           </div>
         </a>`).join('');
 
@@ -1383,8 +1453,10 @@ async function init() {
     });
 
     function showProjectDialog(project, category) {
-      const labels = new Set([project.company, category, project.badge].filter(Boolean));
-      document.getElementById('project-dialog-label').textContent = [...labels].join(' · ');
+      // 去掉被其他標籤包含的重複字，例如「數位行銷・SEO」已含「數位行銷」
+      const labels = [...new Set([project.company, category, project.badge].filter(Boolean))];
+      document.getElementById('project-dialog-label').textContent =
+        labels.filter(l => !labels.some(o => o !== l && o.includes(l))).join(' · ');
       document.getElementById('project-dialog-title').textContent = project.title || '';
       document.getElementById('project-dialog-desc').textContent = project.desc || '';
 
@@ -1447,19 +1519,69 @@ async function init() {
       projectDialog.showModal();
     }
 
+    // 卡片展開成彈窗（View Transitions）：卡片外框、封面、標題、標籤各自變形到彈窗對應位置，關閉時沿原路縮回
+    const root = document.documentElement;
+    let lastCard = null;
+    const dialogCover = () => document.querySelector('#project-dialog-visual:not([hidden]) .carousel-slide img');
+    const cardParts = card => [
+      [card, 'pj-card'], [card.querySelector('.project-card-img img'), 'project-cover'],
+      [card.querySelector('.project-title'), 'pj-title'], [card.querySelector('.project-meta'), 'pj-meta']];
+    const dialogParts = () => [
+      [projectDialog, 'pj-card'], [dialogCover(), 'project-cover'],
+      [document.getElementById('project-dialog-title'), 'pj-title'], [document.getElementById('project-dialog-label'), 'pj-meta']];
+    const setNames = parts => parts.forEach(([el, name]) => { if (el) el.style.viewTransitionName = name; });
+    const clearNames = () => document.querySelectorAll('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; });
+    const canMorph = () => Boolean(document.startViewTransition) && root.classList.contains('motion-ok');
+    const cardOnScreen = card => {
+      if (!card || !card.isConnected || card.closest('[hidden]')) return false;
+      const r = card.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight;
+    };
+
     panelsEl.addEventListener('click', e => {
       const trigger = e.target.closest('.project-card');
       if (!trigger) return;
       e.preventDefault();
       const tab = projectTabs.find(item => item.key === trigger.dataset.tabKey);
       const entry = tab?.entries[Number(trigger.dataset.projectIndex)];
-      if (entry) showProjectDialog(entry.project, entry.category);
+      if (!entry) return;
+      lastCard = trigger;
+      const open = () => { showProjectDialog(entry.project, entry.category); projectDialog.scrollTop = 0; };
+      if (!canMorph()) { open(); return; }
+      setNames(cardParts(trigger));
+      root.classList.add('vt-open');
+      const vt = document.startViewTransition(async () => {
+        clearNames();
+        open();
+        const first = dialogCover();
+        if (first) first.loading = 'eager';
+        setNames(dialogParts());
+        // 等圖片解碼好再擷取新畫面，最多等 300ms
+        if (first) await Promise.race([first.decode().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
+      });
+      vt.finished.finally(clearNames);
     });
 
-    projectDialogClose.addEventListener('click', () => projectDialog.close());
+    function closeProjectDialog() {
+      if (!projectDialog.open) return;
+      if (!canMorph() || !cardOnScreen(lastCard)) { projectDialog.close(); return; }
+      setNames(dialogParts());
+      root.classList.add('vt-open');
+      const vt = document.startViewTransition(() => {
+        clearNames();
+        projectDialog.close();
+        setNames(cardParts(lastCard));
+      });
+      vt.finished.finally(clearNames);
+    }
+
+    // vt-open 要留到彈窗關閉才移除，否則 dialog-in 動畫會重播一次造成閃爍
+    projectDialog.addEventListener('close', () => root.classList.remove('vt-open'));
+    projectDialogClose.addEventListener('click', closeProjectDialog);
     projectDialog.addEventListener('click', e => {
-      if (e.target === projectDialog) projectDialog.close();
+      if (e.target === projectDialog) closeProjectDialog();
     });
+    projectDialog.addEventListener('cancel', e => { e.preventDefault(); closeProjectDialog(); });
 
     // Tab switching logic
     tabsEl.addEventListener('click', e => {
@@ -1504,8 +1626,8 @@ async function init() {
     document.getElementById('contact-title').textContent = contact.title;
     document.getElementById('contact-sub').textContent = contact.sub;
     document.getElementById('contact-grid').innerHTML = `
-      <div class="contact-item"><div class="contact-item-label">手機</div><div class="contact-item-value">${esc(contact.phone)}</div></div>
-      <div class="contact-item"><div class="contact-item-label">Email</div><div class="contact-item-value">${esc(contact.email)}</div></div>
+      <div class="contact-item"><div class="contact-item-label">手機</div><a class="contact-item-value" href="tel:${esc(String(contact.phone || '').replace(/[^\d+]/g, ''))}">${esc(contact.phone)}</a></div>
+      <div class="contact-item"><div class="contact-item-label">Email</div><a class="contact-item-value" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></div>
       <div class="contact-item"><div class="contact-item-label">地點</div><div class="contact-item-value">${esc(contact.location)}</div></div>
       <div class="contact-item"><div class="contact-item-label">可上班日</div><div class="contact-item-value">${esc(contact.available)}</div></div>`;
 

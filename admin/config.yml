@@ -18,12 +18,12 @@ collections:
         label: "首頁主視覺"
         file: "content/hero.json"
         fields:
-          - { label: "標籤文字", name: "tag", widget: "string", hint: "例：行銷企劃 · Marketing Specialist" }
+          - { label: "標籤文字", name: "tag", widget: "string", hint: "填應徵的職稱，例：行銷企劃" }
           - { label: "姓名（中文）", name: "name_zh", widget: "string" }
           - { label: "姓名（英文）", name: "name_en", widget: "string" }
           - { label: "個人照片", name: "photo", widget: "image", required: false }
-          - { label: "副標題", name: "subtitle", widget: "string" }
-          - { label: "引言", name: "quote", widget: "text" }
+          - { label: "副標題", name: "subtitle", widget: "string", required: false, hint: "留空則不顯示" }
+          - { label: "定位句", name: "quote", widget: "text", hint: "首屏主訊息，一句話說明你能為公司做什麼" }
           - label: "成就數字"
             name: "stats"
             widget: "list"

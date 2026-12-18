@@ -1,5 +1,5 @@
 {
-  "sub": "讓內容帶來流量，用 AI 與數據驗證每一分成效",
+  "sub": "從企劃到成效，每個環節都到位",
   "items": [
     {
       "name": "社群經營 × 品牌公關",
@@ -57,9 +57,9 @@
     {
       "name": "廣告投放 × SEO",
       "icon": "growth",
-      "result": "Google 關鍵字廣告 ROAS 200%+",
-      "result_emphasis": "200%+",
-      "desc": "Google 關鍵字廣告做到 ROAS 200%+，「TRX 單槓」關鍵字搜尋排名至第一位 ；與 SEO 顧問合作，品牌 12 個關鍵字進入 Google 第 1 頁，提升官網流量。",
+      "result": "Google 關鍵字廣告 ROAS 200+",
+      "result_emphasis": "200+",
+      "desc": "Google 關鍵字廣告做到 ROAS 200+，「TRX 單槓」關鍵字搜尋排名至第一位 ；與 SEO 顧問合作，品牌 12 個關鍵字進入 Google 第 1 頁，提升官網流量。",
       "tags": "Google Ads,GA4,GSC,Wordpress",
       "featured": false
     },

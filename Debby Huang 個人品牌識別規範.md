@@ -16,7 +16,7 @@ Debby *Huang*
 
 字型 Playfair Display 700，姓氏改為 600 斜體。\
 最小尺寸：螢幕高度 20px、列印 8mm。\
-淺底用 `#0f172a` 搭 `#C8A96E`；深底用白搭 `#C8A96E`。
+淺底用 `#1f2318` 搭 `#C8A96E`；深底用白搭 `#C8A96E`。
 
 ### 安全間距
 
@@ -39,7 +39,7 @@ Wordmark 是大字，金色對比度只需 3:1。在深底上為 8.0:1，在淺�
 橄欖綠的小字版本
 
 **Olive dark**`#3a4724`\
-引言、公司名、標籤文字
+公司名、標籤文字、聯絡區與頁尾底色
 
 **Olive light**`#8A9E5A`\
 漸層起點、深底上的綠
@@ -50,14 +50,14 @@ Wordmark 是大字，金色對比度只需 3:1。在深底上為 8.0:1，在淺�
 **Gold text 新增**`#8A6A2A`\
 淺底上的金色小字
 
-**Ink**`#0f172a`\
-標題、主按鈕、深色區塊
+**Ink**`#1f2318`\
+標題、主按鈕。帶橄欖調的黑，與橄欖、金同屬暖色
 
-**Muted**`#475569`\
+**Muted**`#57594f`\
 內文、副標
 
-**Paper**`#f8fafc`\
-頁面底色
+**Paper**`#f9f8f4`\
+頁面底色。暖白，不用冷藍灰
 
 ### 使用比例
 
@@ -71,14 +71,14 @@ Paper 60 Ink 28 9
 
 | 前景 / 背景 | 樣本 | 比值 | 判定 |
 | --- | --- | --- | --- |
-| Ink on Paper | 標題 Aa | 17.1 | 通過 |
-| Muted on Paper | 內文 Aa | 7.3 | 通過 |
-| Olive on Paper | 小字 Aa | 4.4 | 小字差一點 |
-| **Olive text on Paper** | 小字 Aa | 5.6 | 修正後通過 |
-| Olive dark on Paper | 標籤 Aa | 9.5 | 通過 |
+| Ink on Paper | 標題 Aa | 15.1 | 通過 |
+| Muted on Paper | 內文 Aa | 6.7 | 通過 |
+| Olive on Paper | 小字 Aa | 4.3 | 小字差一點 |
+| **Olive text on Paper** | 小字 Aa | 5.5 | 修正後通過 |
+| Olive dark on Paper | 標籤 Aa | 9.4 | 通過 |
 | Gold on Paper | 小字 Aa | 2.1 | 不通過 |
-| **Gold text on Paper** | 小字 Aa | 4.8 | 修正後通過 |
-| Gold on Ink | 深底 Aa | 8.0 | 通過 |
+| **Gold text on Paper** | 小字 Aa | 4.7 | 修正後通過 |
+| Gold on Ink | 深底 Aa | 7.1 | 通過 |
 | White on Olive（按鈕） | 按鈕 Aa | 4.6 | 勉強通過 |
 
 ### 修正規則
@@ -212,9 +212,9 @@ Project showcase
   --olive-text: #5A6B36;   /* 小字用 */
   --accent: #C8A96E;       /* 大字、線條、深底 */
   --accent-text: #8A6A2A;  /* 淺底小字用 */
-  --ink: #0f172a;
-  --muted: #475569;
-  --bg: #f8fafc;
+  --ink: #1f2318;
+  --muted: #57594f;
+  --bg: #f9f8f4;
   /* type */
   --font-serif: 'Playfair Display', 'Noto Serif TC', serif;
   --font-sans: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
