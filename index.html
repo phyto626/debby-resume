@@ -775,8 +775,18 @@
       }
 
       /* 專案卡片封面放大成彈窗圖片（View Transitions；不支援時維持原本淡入） */
-      ::view-transition-group(project-cover) { animation-duration: 460ms; animation-timing-function: var(--motion-ease); }
+      /* 卡片展開成彈窗：外框、封面、標題、標籤各自變形 */
+      ::view-transition-group(pj-card), ::view-transition-group(project-cover),
+      ::view-transition-group(pj-title), ::view-transition-group(pj-meta) { animation-duration: 520ms; animation-timing-function: var(--motion-ease); }
+      ::view-transition-group(pj-card) { border-radius: 24px; overflow: clip; }
+      ::view-transition-old(pj-card), ::view-transition-new(pj-card) { width: 100%; height: 100%; object-fit: none; object-position: top left; overflow: clip; }
+      ::view-transition-old(pj-card) { animation: vt-out 200ms ease both; }
+      ::view-transition-new(pj-card) { animation: vt-in 300ms ease 160ms both; }
       ::view-transition-old(project-cover), ::view-transition-new(project-cover) { height: 100%; object-fit: cover; overflow: clip; }
+      ::view-transition-old(pj-title), ::view-transition-old(pj-meta) { animation: vt-out 160ms ease both; }
+      ::view-transition-new(pj-title), ::view-transition-new(pj-meta) { animation: vt-in 260ms ease 120ms both; }
+      @keyframes vt-out { to { opacity: 0; } }
+      @keyframes vt-in { from { opacity: 0; } }
       ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; }
       .vt-open .project-dialog[open] { animation: none; }
     }
@@ -1509,6 +1519,25 @@ async function init() {
       projectDialog.showModal();
     }
 
+    // 卡片展開成彈窗（View Transitions）：卡片外框、封面、標題、標籤各自變形到彈窗對應位置，關閉時沿原路縮回
+    const root = document.documentElement;
+    let lastCard = null;
+    const dialogCover = () => document.querySelector('#project-dialog-visual:not([hidden]) .carousel-slide img');
+    const cardParts = card => [
+      [card, 'pj-card'], [card.querySelector('.project-card-img img'), 'project-cover'],
+      [card.querySelector('.project-title'), 'pj-title'], [card.querySelector('.project-meta'), 'pj-meta']];
+    const dialogParts = () => [
+      [projectDialog, 'pj-card'], [dialogCover(), 'project-cover'],
+      [document.getElementById('project-dialog-title'), 'pj-title'], [document.getElementById('project-dialog-label'), 'pj-meta']];
+    const setNames = parts => parts.forEach(([el, name]) => { if (el) el.style.viewTransitionName = name; });
+    const clearNames = () => document.querySelectorAll('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; });
+    const canMorph = () => Boolean(document.startViewTransition) && root.classList.contains('motion-ok');
+    const cardOnScreen = card => {
+      if (!card || !card.isConnected || card.closest('[hidden]')) return false;
+      const r = card.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight;
+    };
+
     panelsEl.addEventListener('click', e => {
       const trigger = e.target.closest('.project-card');
       if (!trigger) return;
@@ -1516,34 +1545,43 @@ async function init() {
       const tab = projectTabs.find(item => item.key === trigger.dataset.tabKey);
       const entry = tab?.entries[Number(trigger.dataset.projectIndex)];
       if (!entry) return;
-      const open = () => showProjectDialog(entry.project, entry.category);
-      const cover = trigger.querySelector('.project-card-img img');
-      const root = document.documentElement;
-      if (!document.startViewTransition || !root.classList.contains('motion-ok') || !cover) { open(); return; }
-      cover.style.viewTransitionName = 'project-cover';
+      lastCard = trigger;
+      const open = () => { showProjectDialog(entry.project, entry.category); projectDialog.scrollTop = 0; };
+      if (!canMorph()) { open(); return; }
+      setNames(cardParts(trigger));
       root.classList.add('vt-open');
       const vt = document.startViewTransition(async () => {
-        cover.style.viewTransitionName = '';
+        clearNames();
         open();
-        const first = document.querySelector('#project-dialog-visual:not([hidden]) .carousel-slide img');
-        if (!first) return;
-        first.loading = 'eager';
-        first.style.viewTransitionName = 'project-cover';
+        const first = dialogCover();
+        if (first) first.loading = 'eager';
+        setNames(dialogParts());
         // 等圖片解碼好再擷取新畫面，最多等 300ms
-        await Promise.race([first.decode().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
+        if (first) await Promise.race([first.decode().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
       });
-      vt.finished.finally(() => {
-        const first = document.querySelector('#project-dialog-visual:not([hidden]) .carousel-slide img');
-        if (first) first.style.viewTransitionName = '';
-      });
+      vt.finished.finally(clearNames);
     });
 
+    function closeProjectDialog() {
+      if (!projectDialog.open) return;
+      if (!canMorph() || !cardOnScreen(lastCard)) { projectDialog.close(); return; }
+      setNames(dialogParts());
+      root.classList.add('vt-open');
+      const vt = document.startViewTransition(() => {
+        clearNames();
+        projectDialog.close();
+        setNames(cardParts(lastCard));
+      });
+      vt.finished.finally(clearNames);
+    }
+
     // vt-open 要留到彈窗關閉才移除，否則 dialog-in 動畫會重播一次造成閃爍
-    projectDialog.addEventListener('close', () => document.documentElement.classList.remove('vt-open'));
-    projectDialogClose.addEventListener('click', () => projectDialog.close());
+    projectDialog.addEventListener('close', () => root.classList.remove('vt-open'));
+    projectDialogClose.addEventListener('click', closeProjectDialog);
     projectDialog.addEventListener('click', e => {
-      if (e.target === projectDialog) projectDialog.close();
+      if (e.target === projectDialog) closeProjectDialog();
     });
+    projectDialog.addEventListener('cancel', e => { e.preventDefault(); closeProjectDialog(); });
 
     // Tab switching logic
     tabsEl.addEventListener('click', e => {
