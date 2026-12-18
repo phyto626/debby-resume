@@ -674,7 +674,7 @@
       background: linear-gradient(90deg, #eceff1 0%, #f6f7f8 50%, #eceff1 100%) 0 0 / 200% 100%;
     }
     .hero-tag:empty { width: 13rem; height: 1.9rem; border-radius: 2rem; }
-    .hero-name:empty { width: min(22rem, 100%); height: 9rem; }
+    .hero-name:empty { width: min(22rem, 100%); height: 5.25rem; }
     .hero-subtitle:empty { width: min(20rem, 90%); height: 1.5rem; }
     .section-sub:empty { width: min(24rem, 80%); height: 1.4rem; }
     .contact-section .section-sub:empty { background: rgba(255,255,255,0.08); }
@@ -1005,8 +1005,12 @@ async function init() {
     document.getElementById('hero-tag').textContent = hero.tag;
     document.getElementById('hero-name').innerHTML =
       `<em>${esc(hero.name_zh)}</em> ${esc(hero.name_en)}`;
-    document.getElementById('hero-subtitle').textContent = hero.subtitle;
-    document.getElementById('hero-quote').textContent = hero.quote;
+    const heroSubtitle = document.getElementById('hero-subtitle');
+    if (hero.subtitle?.trim()) heroSubtitle.textContent = hero.subtitle;
+    else heroSubtitle.remove();  // 留空就移除，避免殘留載入骨架
+    // 中英之間的空格改為不斷行空格，讓定位句只在標點處換行（避免「用 AI／工具」被拆開）
+    document.getElementById('hero-quote').textContent =
+      hero.quote.replace(/(?<=[\u3400-\u9fff]) (?=[A-Za-z0-9])|(?<=[A-Za-z0-9]) (?=[\u3400-\u9fff])/g, '\u00a0');
     if (hero.photo) {
       const photo = document.getElementById('hero-photo');
       const portrait = photo.closest('.hero-portrait');
