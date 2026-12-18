@@ -1533,12 +1533,13 @@ async function init() {
         await Promise.race([first.decode().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
       });
       vt.finished.finally(() => {
-        root.classList.remove('vt-open');
         const first = document.querySelector('#project-dialog-visual:not([hidden]) .carousel-slide img');
         if (first) first.style.viewTransitionName = '';
       });
     });
 
+    // vt-open 要留到彈窗關閉才移除，否則 dialog-in 動畫會重播一次造成閃爍
+    projectDialog.addEventListener('close', () => document.documentElement.classList.remove('vt-open'));
     projectDialogClose.addEventListener('click', () => projectDialog.close());
     projectDialog.addEventListener('click', e => {
       if (e.target === projectDialog) projectDialog.close();
