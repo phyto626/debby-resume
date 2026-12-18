@@ -4,7 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Debby Huang｜行銷企劃</title>
-  <meta name="description" content="黃鈺雯 Debby｜文案力・品牌活動・AI 應用・數位行銷，10 年編輯與行銷實戰經歷。" />
+  <meta name="description" content="黃鈺雯 Debby｜行銷企劃。用內容與活動帶流量、用 AI 工具省人力、用數據證明成效，10 年編輯與行銷實戰經歷。" />
+  <!-- 分享到 LINE、Email、LinkedIn 時的預覽卡（網址需為完整網址） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yu-resume.netlify.app/" />
+  <meta property="og:title" content="黃鈺雯 Debby｜行銷企劃" />
+  <meta property="og:description" content="用內容與活動帶流量、用 AI 工具省人力、用數據證明成效。10 年編輯與行銷實戰經歷。" />
+  <meta property="og:image" content="https://yu-resume.netlify.app/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236B7C45%22/><text x=%2250%25%22 y=%2250%25%22 font-family=%22serif%22 font-size=%2265%22 font-style=%22italic%22 font-weight=%22bold%22 fill=%22%23C8A96E%22 dy=%22.35em%22 text-anchor=%22middle%22>H</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -486,6 +496,11 @@
       font-size: 0.8rem; font-weight: 600; color: var(--olive-dark);
     }
     .project-company { background: rgba(15,23,42,0.06); color: var(--ink); }
+    .project-proof {
+      margin-inline-start: auto; padding: 0.2rem 0.6rem; border-radius: 2rem;
+      border: 1px solid rgba(90,107,54,0.45); font-size: 0.75rem; font-weight: 600; color: var(--olive-text);
+    }
+    .project-proof::before { content: '●'; margin-inline-end: 0.35em; font-size: 0.6em; vertical-align: 0.15em; color: var(--olive); }
 
     .project-body { padding: var(--card-inset); display: flex; flex-direction: column; flex: 1; }
     .project-title { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 0.75rem; color: var(--ink); }
@@ -655,6 +670,11 @@
     .contact-item { padding: 0.5rem var(--card-inset); text-align: center; overflow-wrap: anywhere; }
     .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 0.6rem; }
     .contact-item-value { font-size: 1.15rem; font-weight: 500; font-family: var(--font-serif); color: #fff;}
+    a.contact-item-value {
+      display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 0.3em;
+    }
+    a.contact-item-value:hover { text-decoration-color: var(--accent); }
 
     /* Footer */
     .footer {
@@ -1151,7 +1171,7 @@ async function init() {
     const skillTabs = projects.tabs.map(({ key, label, items }) => ({
       key,
       label,
-      entries: items.map(project => ({ project, category: label })),
+      entries: items.map(project => ({ project, category: label, tabKey: key })),
     }));
     const allEntries = skillTabs.flatMap(tab => tab.entries);
     const featuredEntries = allEntries
@@ -1194,13 +1214,18 @@ async function init() {
       panel.className = 'project-panel';
       panel.hidden = i !== 0;
 
-      panel.innerHTML = tab.entries.map(({ project: p }, projectIndex) => `
+      // 有外部連結或報告的專案加上「可試用／看實際成果」，讓面試官知道點進去有東西可看
+      const proofLabel = (p, key) =>
+        safeProjectLink(p.demo_url) ? (key === 'ai' ? '可試用' : '看實際成果')
+        : safeProjectLink(p.report_pdf) ? '看實際成果' : '';
+      panel.innerHTML = tab.entries.map(({ project: p, tabKey }, projectIndex) => `
         <a href="#projects" class="project-card" style="--i:${Math.min(projectIndex, 8)}" aria-haspopup="dialog" aria-label="查看 ${esc(p.title)} 的專案詳情" data-tab-key="${esc(tab.key)}" data-project-index="${projectIndex}">
           ${p.image ? `<div class="project-card-img"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>` : ''}
           <div class="project-body">
             <div class="project-meta">
               ${p.company ? `<span class="project-badge project-company">${esc(p.company)}</span>` : ''}
               ${p.badge ? `<span class="project-badge">${esc(p.badge)}</span>` : ''}
+              ${proofLabel(p, tabKey) ? `<span class="project-proof">${proofLabel(p, tabKey)}</span>` : ''}
             </div>
             <h3 class="project-title">${esc(p.title)}</h3>
             <p class="project-desc">${esc(p.desc)}</p>
@@ -1518,8 +1543,8 @@ async function init() {
     document.getElementById('contact-title').textContent = contact.title;
     document.getElementById('contact-sub').textContent = contact.sub;
     document.getElementById('contact-grid').innerHTML = `
-      <div class="contact-item"><div class="contact-item-label">手機</div><div class="contact-item-value">${esc(contact.phone)}</div></div>
-      <div class="contact-item"><div class="contact-item-label">Email</div><div class="contact-item-value">${esc(contact.email)}</div></div>
+      <div class="contact-item"><div class="contact-item-label">手機</div><a class="contact-item-value" href="tel:${esc(String(contact.phone || '').replace(/[^\d+]/g, ''))}">${esc(contact.phone)}</a></div>
+      <div class="contact-item"><div class="contact-item-label">Email</div><a class="contact-item-value" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></div>
       <div class="contact-item"><div class="contact-item-label">地點</div><div class="contact-item-value">${esc(contact.location)}</div></div>
       <div class="contact-item"><div class="contact-item-label">可上班日</div><div class="contact-item-value">${esc(contact.available)}</div></div>`;
 
