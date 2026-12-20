@@ -21,7 +21,8 @@ collections:
           - { label: "標籤文字", name: "tag", widget: "string", hint: "填應徵的職稱，例：行銷企劃" }
           - { label: "姓名（中文）", name: "name_zh", widget: "string" }
           - { label: "姓名（英文）", name: "name_en", widget: "string" }
-          - { label: "個人照片", name: "photo", widget: "image", required: false }
+          - { label: "個人照片", name: "photo", widget: "image", required: false, hint: "請上傳「去背」的 WebP/PNG（透明背景、4:5、800×1000），頭頂留約 4% 空白；未去背的照片會整張蓋住拱形" }
+          - { label: "照片小卡", name: "photo_note", widget: "string", required: false, hint: "照片左下角的一句小卡，例如「嗨，我是 Debby」；留空則不顯示，手機版不顯示" }
           - { label: "副標題", name: "subtitle", widget: "string", required: false, hint: "留空則不顯示" }
           - { label: "定位句", name: "quote", widget: "text", hint: "首屏主訊息，一句話說明你能為公司做什麼" }
           - label: "成就數字"
