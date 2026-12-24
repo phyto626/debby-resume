@@ -115,7 +115,7 @@ collections:
                     name: "video"
                     widget: "file"
                     required: false
-                    hint: "會放在輪播第一張，以輪播的第一張圖當封面，按了才播放。請用 MP4（H.264）、16:10、60 秒內、8MB 以下；只上傳定稿，並確認畫面沒有內部資料。必須同時有專案圖片才會顯示"
+                    hint: "會放在輪播第一張，以輪播的第一張圖當封面，按了才播放。請用 MP4（H.264）、16:9 或 16:10、60 秒內、8MB 以下；只上傳定稿，並確認畫面沒有內部資料。必須同時有專案圖片才會顯示"
                     media_library: { config: { max_file_size: 10000000 } }
                   - { label: "Demo 連結", name: "demo_url", widget: "string", required: false }
                   - { label: "成效報告 PDF", name: "report_pdf", widget: "file", required: false, hint: "上傳後會在案例詳情出現「查看成效報告（PDF）」按鈕，以新分頁開啟" }

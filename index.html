@@ -688,6 +688,8 @@
       .project-dialog-visual { min-height: 125px; max-height: 220px; }
       .carousel-track { height: 220px; }
       .carousel-slide img { max-height: 220px; }
+      /* 手機影片滿版，播放時收起箭頭以免蓋住內容；暫停或播完再出現 */
+      .project-dialog-visual:has(.carousel-slide.is-active.is-running) .carousel-btn { visibility: hidden; }
       .project-detail-section { grid-template-columns: 1fr; gap: 0.35rem; padding: 0.85rem 0; }
       .project-dialog-close { top: 0.65rem; right: 0.65rem; }
     }
@@ -1462,6 +1464,8 @@ async function init() {
           play.disabled = true;
           play.querySelector('span').textContent = '影片暫時無法播放';
         });
+        video.addEventListener('play', () => slide.classList.add('is-running'));
+        video.addEventListener('pause', () => slide.classList.remove('is-running')); // 播完也會觸發 pause
         slide.appendChild(video);
         slide.classList.add('is-playing');
         video.focus();
@@ -1475,7 +1479,7 @@ async function init() {
       const video = document.querySelector('#carousel-track video');
       if (!video) return;
       video.pause();
-      video.closest('.carousel-slide').classList.remove('is-playing');
+      video.closest('.carousel-slide').classList.remove('is-playing', 'is-running');
       video.remove();
     }
 
