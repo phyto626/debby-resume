@@ -108,6 +108,7 @@
             "images/04-notification-queue.webp",
             "images/05-template-library.webp"
           ],
+          "video": "images/pushcraft-demo.mp4",
           "demo_url": "https://push-notification-preview.vercel.app/",
           "details": {
             "background": "撰寫推播文案時，無法看到呈現在手機畫面的效果，有時要推播的內容相似會重複撰寫。",

@@ -30,6 +30,7 @@ python3 -m http.server 8000
 - **技能 icon**：`skills.json` 的 `icon` 欄位（如 `chat`、`workflow`）對應 `index.html` 的 `skillIcons` Map。新增圖示要同時改 Map 與 `admin/config.yml` 的 select 選項。
 - **`skills.items[].result_emphasis`** 必須是 `result` 內的子字串才會被放大顯示。
 - **專案卡片→彈窗轉場**（View Transitions）：JS 依 class 抓 `.project-card`、`.project-card-img img`、`.project-title`、`.project-meta`，對應彈窗的 `#project-dialog`、第一張輪播圖、`#project-dialog-title`、`#project-dialog-label`。改這些 class／id 要同步改 `cardParts`／`dialogParts`。關閉一律走 `closeProjectDialog()`，不要直接呼叫 `projectDialog.close()`，否則不會縮回卡片。
+- **專案影片 `video`**（選填，MP4 路徑）：一定排在輪播第一張，並以第一張圖當封面（封面 `<img>` 同時是卡片轉場的目標，不可拿掉），所以專案沒有圖片時影片不會顯示。按播放才建立 `<video>`，不要改成預先載入或自動播放；關閉彈窗前由 `stopCarouselVideo()` 還原成封面。規格見 `圖片尺寸規範指南.md` 2.4。
 - 首頁照片在 `<head>` 有 `preload`（`images/hero-portrait.webp`），更換照片檔名時要一起改。照片必須是**去背**的 4:5 WebP（透明背景、頭頂留約 4%）：版面是橄欖綠拱形墊底、頭部超出拱頂，未去背的照片會整張蓋住拱形。拱頂高度是 `.hero-portrait` 的 `--arch-top`，手機圓形頭像的裁切寫死在 640px 斷點的 rem 數值裡。
 - Netlify Identity widget 只在 URL hash 帶 token 時才動態載入（`<head>` 內 script），不要改成全站載入，這是為了首屏效能。
 

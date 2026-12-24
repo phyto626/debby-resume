@@ -583,6 +583,27 @@
     }
     .carousel-slide.is-active { opacity: 1; pointer-events: auto; }
     .carousel-slide img { display: block; width: 100%; max-height: 320px; object-fit: contain; }
+    /* 影片：先顯示封面與播放鈕，按下才載入影片 */
+    .carousel-slide video { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .carousel-slide:not(.is-active) :is(video, .carousel-play) { visibility: hidden; }
+    .carousel-slide.is-playing :is(img, .carousel-play) { display: none; }
+    .carousel-play {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.7rem 1.4rem;
+      border: 0;
+      border-radius: 2rem;
+      background: var(--ink);
+      color: #fff;
+      font: 500 0.95rem var(--font-sans);
+      cursor: pointer;
+    }
+    .carousel-play:hover { background: var(--olive-dark); }
+    .carousel-play:disabled { background: var(--muted); cursor: default; }
+    .project-dialog-visual:has(.carousel-slide.is-active.is-playing) .carousel-dots { display: none; }
     /* Arrow buttons */
     .carousel-btn {
       position: absolute;
@@ -667,6 +688,8 @@
       .project-dialog-visual { min-height: 125px; max-height: 220px; }
       .carousel-track { height: 220px; }
       .carousel-slide img { max-height: 220px; }
+      /* 手機影片滿版，播放時收起箭頭以免蓋住內容；暫停或播完再出現 */
+      .project-dialog-visual:has(.carousel-slide.is-active.is-running) .carousel-btn { visibility: hidden; }
       .project-detail-section { grid-template-columns: 1fr; gap: 0.35rem; padding: 0.85rem 0; }
       .project-dialog-close { top: 0.65rem; right: 0.65rem; }
     }
@@ -756,7 +779,7 @@
       .hero-quote::before { animation: draw-down 700ms var(--motion-ease) 260ms both; }
       @keyframes draw-down { from { transform: scaleY(0); } }
       @keyframes dialog-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
-      .timeline-dot, .project-demo-link, .project-dialog-close, .carousel-btn {
+      .timeline-dot, .project-demo-link, .project-dialog-close, .carousel-btn, .carousel-play {
         transition: background-color var(--motion-duration) var(--motion-ease);
       }
       .project-card {
@@ -1421,9 +1444,46 @@ async function init() {
       carouselIndex = (idx + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle('is-active', i === carouselIndex));
       dotBtns.forEach((d, i) => d.classList.toggle('is-active', i === carouselIndex));
+      track.querySelector('.carousel-slide:not(.is-active) video')?.pause();
     }
 
-    function buildCarousel(imgs, title) {
+    // 影片投影片：封面圖沿用專案圖片（卡片轉場也靠這張圖），按播放才建立 <video>，不預先下載
+    function addVideoSlide(slide, src, title) {
+      const play = document.createElement('button');
+      play.type = 'button';
+      play.className = 'carousel-play';
+      play.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1.2v11.6L12.5 7z"/></svg><span>播放示範影片</span>';
+      play.addEventListener('click', () => {
+        const video = document.createElement('video');
+        video.controls = true;
+        video.playsInline = true;
+        video.src = src;
+        video.setAttribute('aria-label', `${title || '專案'}示範影片`);
+        video.addEventListener('error', () => {
+          stopCarouselVideo();
+          play.disabled = true;
+          play.querySelector('span').textContent = '影片暫時無法播放';
+        });
+        video.addEventListener('play', () => slide.classList.add('is-running'));
+        video.addEventListener('pause', () => slide.classList.remove('is-running')); // 播完也會觸發 pause
+        slide.appendChild(video);
+        slide.classList.add('is-playing');
+        video.focus();
+        video.play().catch(() => {});
+      });
+      slide.appendChild(play);
+    }
+
+    // 停止播放並還原成封面圖
+    function stopCarouselVideo() {
+      const video = document.querySelector('#carousel-track video');
+      if (!video) return;
+      video.pause();
+      video.closest('.carousel-slide').classList.remove('is-playing', 'is-running');
+      video.remove();
+    }
+
+    function buildCarousel(imgs, title, videoSrc) {
       const track = document.getElementById('carousel-track');
       const dots = document.getElementById('carousel-dots');
       const prevBtn = document.getElementById('carousel-prev');
@@ -1436,12 +1496,14 @@ async function init() {
         const slide = document.createElement('div');
         slide.className = 'carousel-slide' + (i === 0 ? ' is-active' : '');
         slide.setAttribute('role', 'group');
-        slide.setAttribute('aria-label', `圖片 ${i + 1} / ${imgs.length}`);
+        const isVideo = Boolean(videoSrc) && i === 0;
+        slide.setAttribute('aria-label', `${isVideo ? '影片' : '圖片'} ${i + 1} / ${imgs.length}`);
         const img = document.createElement('img');
         img.src = src;
         img.alt = `${title || '專案'}示意畫面 ${i + 1}`;
         img.loading = 'lazy';
         slide.appendChild(img);
+        if (isVideo) addVideoSlide(slide, videoSrc, title);
         track.appendChild(slide);
       });
 
@@ -1471,7 +1533,7 @@ async function init() {
 
     // Keyboard navigation inside dialog
     projectDialog.addEventListener('keydown', e => {
-      if (projectDialogVisual.hidden) return;
+      if (projectDialogVisual.hidden || e.target.closest('video')) return; // 影片內的方向鍵留給快轉
       if (e.key === 'ArrowLeft') carouselGoTo(carouselIndex - 1);
       else if (e.key === 'ArrowRight') carouselGoTo(carouselIndex + 1);
     });
@@ -1491,7 +1553,8 @@ async function init() {
       const imgList = rawImgs.map(item => (typeof item === 'string' ? item : (item.src || ''))).filter(Boolean);
 
       if (imgList.length) {
-        buildCarousel(imgList, project.title);
+        // 有影片時放在第一張，以第一張圖當封面
+        buildCarousel(imgList, project.title, safeProjectLink(project.video));
         projectDialogVisual.hidden = false;
       } else {
         projectDialogVisual.hidden = true;
@@ -1588,6 +1651,7 @@ async function init() {
 
     function closeProjectDialog() {
       if (!projectDialog.open) return;
+      stopCarouselVideo();
       if (!canMorph() || !cardOnScreen(lastCard)) { projectDialog.close(); return; }
       setNames(dialogParts());
       root.classList.add('vt-open');
