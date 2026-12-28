@@ -130,6 +130,23 @@
             "images/ecoco-dashboard-04-push-timing.webp",
             "images/ecoco-dashboard-05-station-weekly.webp"
           ]
+        },
+        {
+          "badge": "AI 應用",
+          "company": "ECOCO",
+          "title": "自建AI工具｜新站宣傳工作台",
+          "desc": "用 Codex 自建的新站宣傳工具，每週兩次檢查新站資訊，由 AI 生成 LINE 圖卡，並備好 App 推播文案。站名、地址修改一次，所有圖卡同步更新，審核後即可匯出。",
+          "result": "不必另外轉交設計排版，一次備好 4 款 LINE 圖卡與 2 組 App 推播文案",
+          "result_emphasis": "4 款 LINE 圖卡與 2 組 App 推播文案",
+          "image": "images/new-station-01-cover.webp",
+          "images": [
+            "images/new-station-01-cover.webp"
+          ],
+          "video": "images/new-station-demo.mp4",
+          "details": {
+            "background": "每次有新站上線，都要核對站點資訊、撰寫推播，再轉交設計排版圖卡，光是排版就可能要 1 小時。",
+            "strategy": "我負責整套工具的規劃與製作：先用排程檢查找出可以宣傳的新站，再用 Codex 生成圖卡視覺，把站點資訊帶入品牌版型，同步產出圖卡與推播文案；同縣市的新站可合併成一則公告。發布前保留人工審核，發布後分別登記 LINE 和 App 的進度。"
+          }
         }
       ]
     },
