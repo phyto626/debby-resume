@@ -119,6 +119,38 @@ collections:
                     media_library: { config: { max_file_size: 10000000 } }
                   - { label: "Demo 連結", name: "demo_url", widget: "string", required: false }
                   - { label: "成效報告 PDF", name: "report_pdf", widget: "file", required: false, hint: "上傳後會在案例詳情出現「查看成效報告（PDF）」按鈕，以新分頁開啟" }
+                  - label: "精選貼文／短影音"
+                    name: "posts"
+                    widget: "list"
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.date}}｜{{fields.brand}}｜{{fields.platform}}"
+                    hint: "顯示在專案彈窗，第一則會預設展開，拖曳可調整順序。請放 3 則以上；只放 1 則時會直接展開、不顯示卡片牆。只放已公開的內容，圖片請遮住用戶姓名、臉與對話"
+                    fields:
+                      - { label: "品牌", name: "brand", widget: "string", hint: "例如 ECOCO、台塑便利家、川鋼" }
+                      - { label: "平台", name: "platform", widget: "select", options: ["Facebook", "Instagram", "Threads", "LINE"] }
+                      - { label: "發布日期", name: "date", widget: "string", required: false, hint: "格式 2026/08/04" }
+                      - { label: "貼文圖片／短影音封面", name: "image", widget: "image", required: false, hint: "4:5（800×1000）的 WebP；短影音封面用 9:16（1080×1920）" }
+                      - label: "短影音（MP4）"
+                        name: "video"
+                        widget: "file"
+                        required: false
+                        hint: "按了才播放。請用 MP4（H.264）、9:16、60 秒內、8MB 以下；必須同時有封面才會顯示"
+                        media_library: { config: { max_file_size: 10000000 } }
+                      - { label: "貼文全文", name: "copy", widget: "text", required: false, hint: "保留原本的換行。第一段的前三行會顯示在卡片上" }
+                      - label: "成效數據"
+                        name: "metrics"
+                        widget: "list"
+                        max: 4
+                        required: false
+                        summary: "{{fields.label}} {{fields.value}}"
+                        hint: "最多 4 項，第一項會放大顯示在卡片上。瀏覽人數和觀看次數是不同數據，請照後台的名稱選"
+                        fields:
+                          - { label: "名稱", name: "label", widget: "select", options: ["瀏覽人數", "觀看次數", "心情", "讚", "留言", "分享"] }
+                          - { label: "數字", name: "value", widget: "string", hint: "例如 16,920" }
+                      - { label: "數據截至", name: "metrics_date", widget: "string", required: false, hint: "格式 2026/11/04" }
+                      - { label: "寫法說明", name: "note", widget: "text", required: false, hint: "一句話說明為什麼這樣寫；短影音則寫你的分工與做法" }
+                      - { label: "原貼文連結", name: "url", widget: "string", required: false }
                   - label: "案例詳情"
                     name: "details"
                     widget: "object"
