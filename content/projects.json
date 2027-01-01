@@ -106,6 +106,34 @@
             },
             {
               "brand": "ECOCO",
+              "platform": "Facebook Reels",
+              "date": "2026/12/30",
+              "image": "images/ecoco-reel-1230.webp",
+              "copy": "謝謝他的付出，也謝謝你的加入！",
+              "metrics": [
+                {
+                  "label": "觀看次數",
+                  "value": "6,708"
+                },
+                {
+                  "label": "心情",
+                  "value": "236"
+                },
+                {
+                  "label": "留言",
+                  "value": "29"
+                },
+                {
+                  "label": "分享",
+                  "value": "2"
+                }
+              ],
+              "metrics_date": "2027/01/01",
+              "note": "鉤子：封面寫「你下班了，他才剛上班」，用觀眾自己的作息對比清運大哥的夜班，讓人想知道他在忙什麼。\n分工：我負責企劃腳本、拍攝、剪輯上字、文案與發布。",
+              "url": "https://www.facebook.com/reel/4514906382060332"
+            },
+            {
+              "brand": "ECOCO",
               "platform": "Facebook",
               "date": "2026/10/15",
               "image": "images/ecoco-post-1015.webp",

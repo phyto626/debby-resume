@@ -128,7 +128,7 @@ collections:
                     hint: "顯示在專案彈窗，第一則會預設展開，拖曳可調整順序。請放 3 則以上；只放 1 則時會直接展開、不顯示卡片牆。只放已公開的內容，圖片請遮住用戶姓名、臉與對話"
                     fields:
                       - { label: "品牌", name: "brand", widget: "string", hint: "例如 ECOCO、台塑便利家、川鋼" }
-                      - { label: "平台", name: "platform", widget: "select", options: ["Facebook", "Instagram", "Instagram Reels", "Threads", "LINE"], hint: "IG 短影音請選 Instagram Reels：沒有影片檔也會算短影音，連結會寫「到 Instagram 看影片」" }
+                      - { label: "平台", name: "platform", widget: "select", options: ["Facebook", "Facebook Reels", "Instagram", "Instagram Reels", "Threads", "LINE"], hint: "短影音請選 Facebook Reels 或 Instagram Reels：沒有影片檔也會算短影音，連結會寫「到 Facebook（Instagram）看影片」" }
                       - { label: "發布日期", name: "date", widget: "string", required: false, hint: "格式 2026/08/04" }
                       - { label: "貼文圖片／短影音封面", name: "image", widget: "image", required: false, hint: "4:5（800×1000）的 WebP；短影音封面用 9:16（1080×1920）" }
                       - label: "短影音（MP4）"

@@ -1640,9 +1640,9 @@ async function init() {
     function postVideo(post) {
       return post.image ? safeProjectLink(post.video) : '';
     }
-    // 短影音：有影片檔，或平台是 Instagram Reels（沒有影片檔時改放連結，到 Instagram 看）
+    // 短影音：有影片檔，或平台是 Instagram Reels／Facebook Reels（沒有影片檔時改放連結，到原平台看）
     function isReel(post) {
-      return Boolean(postVideo(post)) || post.platform === 'Instagram Reels';
+      return Boolean(postVideo(post)) || / Reels$/.test(post.platform || '');
     }
 
     // 精選貼文：上方卡片牆、下方展開區。只有一則時不顯示卡片牆，直接展開
@@ -1764,7 +1764,7 @@ async function init() {
       }
       const url = safeProjectLink(post.url);
       if (url) {
-        const link = makeEl('a', 'post-link', isReel(post) && !videoSrc ? '到 Instagram 看影片 ↗' : '查看原貼文 ↗');
+        const link = makeEl('a', 'post-link', isReel(post) && !videoSrc ? `到 ${post.platform.replace(' Reels', '')} 看影片 ↗` : '查看原貼文 ↗');
         link.href = url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
