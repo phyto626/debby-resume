@@ -149,7 +149,7 @@ collections:
                           - { label: "名稱", name: "label", widget: "select", options: ["瀏覽人數", "觀看次數", "心情", "讚", "留言", "分享"] }
                           - { label: "數字", name: "value", widget: "string", hint: "例如 16,920" }
                       - { label: "數據截至", name: "metrics_date", widget: "string", required: false, hint: "格式 2026/11/04" }
-                      - { label: "寫法說明", name: "note", widget: "text", required: false, hint: "一句話說明為什麼這樣寫；短影音則寫你的分工與做法" }
+                      - { label: "寫法說明", name: "note", widget: "text", required: false, hint: "分兩行寫。鉤子：開頭用什麼吸引人；圖片：用什麼素材、有什麼作用。短影音則寫你的分工與做法" }
                       - { label: "原貼文連結", name: "url", widget: "string", required: false }
                   - label: "案例詳情"
                     name: "details"

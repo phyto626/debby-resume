@@ -34,6 +34,7 @@ python3 -m http.server 8000
 - **精選貼文 `posts[]`**（選填，任何專案都能加）：由 `renderPosts()` 顯示在彈窗描述下方，第一則預設展開。設計給 3 則以上；只有 1 則時不顯示卡片牆、直接展開。欄位為 `brand`、`platform`、`date`、`image`、`video`、`copy`、`metrics[{label,value}]`、`metrics_date`、`note`、`url`，空的就不顯示。
   - `metrics` 第一項放大顯示在卡片上，其餘在展開區。「瀏覽人數」與「觀看次數」是不同口徑，不可混用。
   - `copy` 第一段的前三行會自動當成卡片標題，不需要另外填。
+  - `note` 分兩行寫「鉤子：」與「圖片：」，說明用什麼開頭和素材吸引人（保留換行）；影片則寫分工與做法。
   - `video` 必須有 `image` 當封面才會顯示，播放與停止共用 `addVideoPlayer()`／`stopDialogVideos()`。
   - 左右鍵在 `.post-wall` 內是切換卡片，不可觸發輪播換圖。
 - 首頁照片在 `<head>` 有 `preload`（`images/hero-portrait.webp`），更換照片檔名時要一起改。照片必須是**去背**的 4:5 WebP（透明背景、頭頂留約 4%）：版面是橄欖綠拱形墊底、頭部超出拱頂，未去背的照片會整張蓋住拱形。拱頂高度是 `.hero-portrait` 的 `--arch-top`，手機圓形頭像的裁切寫死在 640px 斷點的 rem 數值裡。
