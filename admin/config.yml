@@ -144,12 +144,12 @@ collections:
                         max: 4
                         required: false
                         summary: "{{fields.label}} {{fields.value}}"
-                        hint: "最多 4 項，第一項會放大顯示在卡片上。瀏覽人數和觀看次數是不同數據，請照後台的名稱選"
+                        hint: "最多 4 項，第一項會放大顯示在卡片上。瀏覽人數和觀看次數是不同數據：後台的「瀏覽者」填瀏覽人數，「瀏覽次數」填觀看次數"
                         fields:
                           - { label: "名稱", name: "label", widget: "select", options: ["瀏覽人數", "觀看次數", "心情", "讚", "留言", "分享"] }
                           - { label: "數字", name: "value", widget: "string", hint: "例如 16,920" }
                       - { label: "數據截至", name: "metrics_date", widget: "string", required: false, hint: "格式 2026/11/04" }
-                      - { label: "寫法說明", name: "note", widget: "text", required: false, hint: "分兩行寫。鉤子：開頭用什麼吸引人；圖片：用什麼素材、有什麼作用。短影音則寫你的分工與做法" }
+                      - { label: "寫法說明", name: "note", widget: "text", required: false, hint: "分兩行寫。鉤子：開頭用什麼吸引人；圖片：用什麼素材、有什麼作用。招募或導購文可加一行「導流：」，整體成效要註明非單篇。短影音則寫你的分工與做法" }
                       - { label: "原貼文連結", name: "url", widget: "string", required: false }
                   - label: "案例詳情"
                     name: "details"
