@@ -776,10 +776,14 @@
     .contact-section .section-title { color: #fff; }
     .contact-grid { display: flex; justify-content: center; gap: var(--content-gap); flex-wrap: wrap; }
     .contact-item { padding: 0.5rem var(--card-inset); text-align: center; overflow-wrap: anywhere; }
-    .contact-item-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 0.6rem; }
-    .contact-item-value { font-size: 1.15rem; font-weight: 500; font-family: var(--font-serif); color: #fff;}
+    .contact-item-label { font-size: 0.85rem; line-height: 1.5; color: rgba(255,255,255,0.7); }
+    /* 四欄同高：連結需要 44px 點擊範圍，純文字也用同樣高度；固定行高避免中英文字型撐出不同高度 */
+    .contact-item-value {
+      display: flex; align-items: center; justify-content: center; width: fit-content; min-height: 44px; margin-inline: auto;
+      font-size: 1.15rem; font-weight: 500; line-height: 1.5; font-family: var(--font-serif); color: #fff;
+    }
     a.contact-item-value {
-      display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline;
+      text-decoration: underline;
       text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 0.3em;
     }
     a.contact-item-value:hover { text-decoration-color: var(--accent); }
