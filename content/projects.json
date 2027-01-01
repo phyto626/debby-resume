@@ -245,7 +245,7 @@
           "title": "自建AI工具｜社群報告儀表板",
           "featured": 2,
           "desc": "串接 Meta Graph API，自動整理社群數據並產出成效報告。",
-          "result": "每次報告省下約 1 小時，一鍵產出 HTML、Excel、PPTX 三種格式",
+          "result": "每次報告省下約 1 小時，可輸出 HTML、Excel、PPTX 三種格式",
           "result_emphasis": "省下約 1 小時",
           "image": "images/social-report-01-cover.webp",
           "images": [
