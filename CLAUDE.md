@@ -26,11 +26,18 @@ python3 -m http.server 8000
 ### 容易踩到的耦合
 
 - **代表專案分頁**：`projects.json` 的 `tabs[]` 是技能分類；JS 會自動在前面加「精選」分頁（收集 `featured` 為 1–6 的專案，依數字排序），在最後加「全部」分頁。`featured` 與 `all` 是保留的 tab key，不可用在 `tabs[].key`。
-- **專案 `company`** 在 CMS 是 select（目前只有 `ECOCO`、`川鋼`），新增公司要同步改 `admin/config.yml`。
+- **專案 `company`** 在 CMS 是 select（目前有 `ECOCO`、`川鋼`，以及跨兩家公司的 `ECOCO／川鋼`；`desc` 選填，留空就不顯示），新增公司要同步改 `admin/config.yml`。
 - **技能 icon**：`skills.json` 的 `icon` 欄位（如 `chat`、`workflow`）對應 `index.html` 的 `skillIcons` Map。新增圖示要同時改 Map 與 `admin/config.yml` 的 select 選項。
 - **`skills.items[].result_emphasis`** 必須是 `result` 內的子字串才會被放大顯示。
 - **專案卡片→彈窗轉場**（View Transitions）：JS 依 class 抓 `.project-card`、`.project-card-img img`、`.project-title`、`.project-meta`，對應彈窗的 `#project-dialog`、第一張輪播圖、`#project-dialog-title`、`#project-dialog-label`。改這些 class／id 要同步改 `cardParts`／`dialogParts`。關閉一律走 `closeProjectDialog()`，不要直接呼叫 `projectDialog.close()`，否則不會縮回卡片。
-- **專案影片 `video`**（選填，MP4 路徑）：一定排在輪播第一張，並以第一張圖當封面（封面 `<img>` 同時是卡片轉場的目標，不可拿掉），所以專案沒有圖片時影片不會顯示。按播放才建立 `<video>`，不要改成預先載入或自動播放；關閉彈窗前由 `stopCarouselVideo()` 還原成封面。規格見 `圖片尺寸規範指南.md` 2.4。
+- **專案影片 `video`**（選填，MP4 路徑）：一定排在輪播第一張，並以第一張圖當封面（封面 `<img>` 同時是卡片轉場的目標，不可拿掉），所以專案沒有圖片時影片不會顯示。按播放才建立 `<video>`，不要改成預先載入或自動播放；關閉彈窗前由 `stopDialogVideos()` 還原成封面（彈窗內同時只播一支）。規格見 `圖片尺寸規範指南.md` 2.4。
+- **精選貼文 `posts[]`**（選填，任何專案都能加）：由 `renderPosts()` 顯示在彈窗描述下方，第一則預設展開。設計給 3 則以上；只有 1 則時不顯示卡片牆、直接展開。欄位為 `brand`、`platform`、`date`、`image`、`video`、`copy`、`metrics[{label,value}]`、`metrics_date`、`note`、`url`，空的就不顯示。
+  - `metrics` 第一項放大顯示在卡片上，其餘在展開區。「瀏覽人數」（Meta 後台「瀏覽者」）與「觀看次數」（後台「瀏覽次數」）是不同口徑，不可混用。
+  - `copy` 第一段的前三行會自動當成卡片標題，不需要另外填。
+  - `note` 分兩行寫「鉤子：」與「圖片：」，說明用什麼開頭和素材吸引人（保留換行）；招募或導購文可加第三行「導流：」，引用整體成效時要註明非單篇；影片則寫分工與做法。
+  - `video` 必須有 `image` 當封面才會顯示，播放與停止共用 `addVideoPlayer()`／`stopDialogVideos()`。
+  - 短影音由 `isReel()` 判斷：有 `video`，或 `platform` 以「 Reels」結尾（`Facebook Reels`、`Instagram Reels`）。沒有影片檔時只放封面，連結改寫「到 Facebook／Instagram 看影片」；圖文與短影音混放時，區塊標題與卡片標籤會自動改字。平台名稱要與 `admin/config.yml` 的選項一致。
+  - 左右鍵在 `.post-wall` 內是切換卡片，不可觸發輪播換圖。
 - 首頁照片在 `<head>` 有 `preload`（`images/hero-portrait.webp`），更換照片檔名時要一起改。照片必須是**去背**的 4:5 WebP（透明背景、頭頂留約 4%）：版面是橄欖綠拱形墊底、頭部超出拱頂，未去背的照片會整張蓋住拱形。拱頂高度是 `.hero-portrait` 的 `--arch-top`，手機圓形頭像的裁切寫死在 640px 斷點的 rem 數值裡。
 - Netlify Identity widget 只在 URL hash 帶 token 時才動態載入（`<head>` 內 script），不要改成全站載入，這是為了首屏效能。
 
@@ -45,4 +52,5 @@ python3 -m http.server 8000
 ## 內容撰寫慣例
 
 - 這是求職履歷，所有成效數字必須來自使用者提供的資料，不可自行編造或「美化」。
+- repo 是公開的：精選貼文只放已公開的內容，圖片要遮住用戶姓名、可辨識的臉與對話截圖（本人已同意的例外：ECOCO 2026/12/30 短影音的清運大哥）；文案不可放被截斷的版本。
 - 專案 `details.strategy` 第一句以「我負責…」開頭（見 `admin/config.yml` 的 hint）。

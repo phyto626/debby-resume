@@ -586,7 +586,7 @@
     /* 影片：先顯示封面與播放鈕，按下才載入影片 */
     .carousel-slide video { display: block; width: 100%; height: 100%; object-fit: contain; }
     .carousel-slide:not(.is-active) :is(video, .carousel-play) { visibility: hidden; }
-    .carousel-slide.is-playing :is(img, .carousel-play) { display: none; }
+    :is(.carousel-slide, .post-video).is-playing :is(img, .carousel-play) { display: none; }
     .carousel-play {
       position: absolute;
       display: inline-flex;
@@ -668,6 +668,7 @@
     .project-dialog-label { font-size: 0.8rem; font-weight: 600; color: var(--olive-text); margin-bottom: 0.5rem; }
     .project-dialog-title { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; margin-bottom: 0.8rem; color: var(--ink); }
     .project-dialog-desc { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    .project-dialog-desc:empty { display: none; }
     .project-detail-section { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(31,35,24,0.09); }
     .project-detail-section h3 { font-family: var(--font-sans); font-size: 0.9rem; color: var(--olive-dark); font-weight: 600; }
     .project-detail-section p,
@@ -680,6 +681,77 @@
     .project-dialog-result p { color: var(--ink); font-size: 0.95rem; line-height: 1.65; }
     .project-dialog-outcomes { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
     .project-dialog-outcomes[hidden] { display: none; }
+    /* 精選貼文：上方卡片牆、下方展開全文與成效 */
+    .project-posts { padding: 1.25rem 0; border-top: 1px solid rgba(31,35,24,0.09); }
+    .project-posts-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; margin-bottom: 0.75rem; }
+    .project-posts-head h3 { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.3; }
+    .post-nav { display: flex; gap: 0.5rem; }
+    .post-nav[hidden] { display: none; }
+    .post-nav button {
+      display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(31,35,24,0.18);
+      border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer;
+    }
+    .post-nav button:hover:not(:disabled) { background: rgba(107,124,69,0.1); }
+    .post-nav button:disabled { opacity: 0.35; cursor: default; }
+    .post-wall {
+      display: flex; gap: 1rem; margin: -4px; padding: 4px; /* 留 4px 給焦點框，避免被捲動區裁掉 */
+      overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 4px; scrollbar-width: none;
+    }
+    .post-wall::-webkit-scrollbar { display: none; }
+    .post-wall[hidden] { display: none; }
+    .post-card {
+      flex: 0 0 calc((100% - 2rem) / 3); min-width: 0; display: flex; flex-direction: column; padding: 0; overflow: hidden;
+      scroll-snap-align: start; border: 1px solid rgba(31,35,24,0.12); border-radius: 18px;
+      background: #fff; color: var(--ink); font-family: var(--font-sans); text-align: left; cursor: pointer;
+    }
+    .post-card:hover { border-color: var(--olive); }
+    .post-card[aria-expanded="true"] { border-color: var(--olive-dark); box-shadow: 0 0 0 1px var(--olive-dark); }
+    .post-card-img { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; background: #eef0eb; }
+    .post-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* 脫離排版，9:16 的短影音封面才不會把卡片撐高 */
+    .post-card-play {
+      position: absolute; right: 0.75rem; bottom: 0.75rem; display: grid; place-items: center;
+      width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff;
+    }
+    .post-card-body { display: flex; flex: 1; flex-direction: column; width: 100%; padding: 0.85rem 1rem 1rem; }
+    .post-meta { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+    .post-card-hook {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+      margin: 0.3rem 0 0.75rem; font-size: 0.95rem; font-weight: 600; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere;
+    }
+    .post-metric-main { margin-top: auto; color: var(--muted); font-size: 0.85rem; line-height: 1.3; }
+    .post-metric-main b { margin-inline-end: 0.3em; color: var(--ink); font: 700 1.35rem/1.2 var(--font-serif); font-variant-numeric: lining-nums; }
+    .post-panel {
+      display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 1rem 1.5rem; align-items: start;
+      margin-top: 1rem; padding: 1.25rem; border-radius: 18px; background: var(--bg);
+    }
+    .post-panel[hidden] { display: none; }
+    .post-aside .post-metric-main { margin: 0 0 0.6rem; }
+    .post-aside .post-metric-main b { font-size: 2rem; }
+    .post-panel:not(:has(.post-aside)) { grid-template-columns: minmax(0, 1fr); }
+    .post-panel.has-media { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .post-media { grid-row: 1 / span 2; overflow: hidden; border-radius: 14px; background: #eef0eb; }
+    .post-media img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .post-video { position: relative; display: grid; place-items: center; aspect-ratio: 9 / 16; }
+    .post-video.is-playing { background: var(--ink); }
+    .post-video img, .post-video video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+    .post-video video { object-fit: contain; }
+    .post-copy { margin-top: 0.35rem; color: var(--muted); font-size: 0.95rem; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+    .post-copy strong { color: var(--ink); font-weight: 600; }
+    .post-copy.is-clamped {
+      max-height: 16rem; overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+    }
+    .post-more, .post-link {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+      color: var(--olive-text); font: 600 0.9rem var(--font-sans); text-decoration: underline; text-underline-offset: 4px;
+    }
+    .post-more[hidden] { display: none; }
+    .post-more:hover, .post-link:hover { color: var(--olive-dark); }
+    .post-metrics { display: grid; gap: 0.4rem; list-style: none; margin: 0 0 0.75rem; padding: 0; color: var(--muted); font-size: 0.875rem; }
+    .post-metrics b { margin-inline-end: 0.25em; color: var(--ink); font-size: 1.1rem; font-weight: 600; }
+    .post-date, .post-note { color: var(--muted); font-size: 0.8125rem; line-height: 1.6; }
+    .post-note { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(31,35,24,0.09); font-size: 0.875rem; white-space: pre-line; }
+    .post-note b { display: block; color: var(--olive-dark); font-weight: 600; }
     .project-dialog-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .project-demo-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.7rem 1.25rem; border-radius: 2rem; background: var(--ink); color: #fff; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease; }
     .project-demo-link:hover { transform: translateY(-1px); background: var(--olive-dark); }
@@ -691,6 +763,11 @@
       /* 手機影片滿版，播放時收起箭頭以免蓋住內容；暫停或播完再出現 */
       .project-dialog-visual:has(.carousel-slide.is-active.is-running) .carousel-btn { visibility: hidden; }
       .project-detail-section { grid-template-columns: 1fr; gap: 0.35rem; padding: 0.85rem 0; }
+      .post-card { flex-basis: 74%; }
+      .post-panel, .post-panel.has-media { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 1.1rem; }
+      .post-media { grid-row: auto; }
+      .post-video { width: min(68%, 260px); justify-self: center; }
+      .post-metrics { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
       .project-dialog-close { top: 0.65rem; right: 0.65rem; }
     }
     /* Contact */
@@ -779,7 +856,7 @@
       .hero-quote::before { animation: draw-down 700ms var(--motion-ease) 260ms both; }
       @keyframes draw-down { from { transform: scaleY(0); } }
       @keyframes dialog-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
-      .timeline-dot, .project-demo-link, .project-dialog-close, .carousel-btn, .carousel-play {
+      .timeline-dot, .project-demo-link, .project-dialog-close, .carousel-btn, .carousel-play, .post-nav button, .post-card {
         transition: background-color var(--motion-duration) var(--motion-ease);
       }
       .project-card {
@@ -876,6 +953,7 @@
         padding-block: 0;
       }
       .stat-cell { padding-block: 1.125rem; }
+      .stat-label { white-space: pre-line; } /* 手機欄位窄，依內容裡的換行斷句，避免最後一個字落單 */
       .stat-cell:only-child { grid-column: 1 / -1; }
       .stat-cell:nth-child(odd) { border-inline-start: 0; }
       .stat-cell:nth-child(n+3) { border-top: 1px solid var(--stat-rule); }
@@ -976,6 +1054,17 @@
           <ul class="project-dialog-outcomes" id="project-dialog-outcomes" hidden></ul>
         </div>
         <p class="project-dialog-desc" id="project-dialog-desc"></p>
+        <section class="project-posts" id="project-dialog-posts" aria-labelledby="project-posts-title" hidden>
+          <div class="project-posts-head">
+            <h3 id="project-posts-title"></h3>
+            <div class="post-nav" id="post-nav" hidden>
+              <button type="button" id="post-prev" aria-label="上一則"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <button type="button" id="post-next" aria-label="下一則"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+          </div>
+          <div class="post-wall" id="post-wall"></div>
+          <div class="post-panel" id="post-panel"></div>
+        </section>
         <div id="project-dialog-details"></div>
         <div class="project-dialog-actions" id="project-dialog-actions"></div>
       </div>
@@ -1295,10 +1384,13 @@ async function init() {
       panel.className = 'project-panel';
       panel.hidden = i !== 0;
 
-      // 有外部連結或報告的專案加上「可試用／看實際成果」，讓面試官知道點進去有東西可看
-      const proofLabel = (p, key) =>
-        safeProjectLink(p.demo_url) ? (key === 'ai' ? '可試用' : '看實際成果')
-        : safeProjectLink(p.report_pdf) ? '看實際成果' : '';
+      // 有外部連結、精選貼文或報告的專案加上標籤，讓面試官知道點進去有東西可看
+      const proofLabel = (p, key) => {
+        if (safeProjectLink(p.demo_url)) return key === 'ai' ? '可試用' : '看實際成果';
+        const posts = visiblePosts(p.posts);
+        if (posts.length) return posts.every(isReel) ? '可看短影音' : posts.some(isReel) ? '可看作品' : '可讀貼文';
+        return safeProjectLink(p.report_pdf) ? '看實際成果' : '';
+      };
       panel.innerHTML = tab.entries.map(({ project: p, tabKey }, projectIndex) => `
         <a href="#projects" class="project-card" style="--i:${Math.min(projectIndex, 8)}" aria-haspopup="dialog" aria-label="查看 ${esc(p.title)} 的專案詳情" data-tab-key="${esc(tab.key)}" data-project-index="${projectIndex}">
           ${p.image ? `<div class="project-card-img"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>` : ''}
@@ -1447,40 +1539,44 @@ async function init() {
       track.querySelector('.carousel-slide:not(.is-active) video')?.pause();
     }
 
-    // 影片投影片：封面圖沿用專案圖片（卡片轉場也靠這張圖），按播放才建立 <video>，不預先下載
-    function addVideoSlide(slide, src, title) {
+    const playIcon = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1.2v11.6L12.5 7z"/></svg>';
+
+    // 影片：先顯示封面圖與播放鈕，按播放才建立 <video>，不預先下載。box 是封面圖的容器（輪播投影片或貼文短影音）
+    function addVideoPlayer(box, src, { playText, label }) {
       const play = document.createElement('button');
       play.type = 'button';
       play.className = 'carousel-play';
-      play.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1.2v11.6L12.5 7z"/></svg><span>播放示範影片</span>';
+      play.innerHTML = `${playIcon}<span></span>`;
+      play.querySelector('span').textContent = playText;
       play.addEventListener('click', () => {
+        stopDialogVideos(); // 彈窗內同時只播一支
         const video = document.createElement('video');
         video.controls = true;
         video.playsInline = true;
         video.src = src;
-        video.setAttribute('aria-label', `${title || '專案'}示範影片`);
+        video.setAttribute('aria-label', label);
         video.addEventListener('error', () => {
-          stopCarouselVideo();
+          stopDialogVideos();
           play.disabled = true;
           play.querySelector('span').textContent = '影片暫時無法播放';
         });
-        video.addEventListener('play', () => slide.classList.add('is-running'));
-        video.addEventListener('pause', () => slide.classList.remove('is-running')); // 播完也會觸發 pause
-        slide.appendChild(video);
-        slide.classList.add('is-playing');
+        video.addEventListener('play', () => box.classList.add('is-running'));
+        video.addEventListener('pause', () => box.classList.remove('is-running')); // 播完也會觸發 pause
+        box.appendChild(video);
+        box.classList.add('is-playing');
         video.focus();
         video.play().catch(() => {});
       });
-      slide.appendChild(play);
+      box.appendChild(play);
     }
 
-    // 停止播放並還原成封面圖
-    function stopCarouselVideo() {
-      const video = document.querySelector('#carousel-track video');
-      if (!video) return;
-      video.pause();
-      video.closest('.carousel-slide').classList.remove('is-playing', 'is-running');
-      video.remove();
+    // 停止彈窗內的影片並還原成封面圖
+    function stopDialogVideos() {
+      projectDialog.querySelectorAll('video').forEach(video => {
+        video.pause();
+        video.parentElement.classList.remove('is-playing', 'is-running');
+        video.remove();
+      });
     }
 
     function buildCarousel(imgs, title, videoSrc) {
@@ -1503,7 +1599,7 @@ async function init() {
         img.alt = `${title || '專案'}示意畫面 ${i + 1}`;
         img.loading = 'lazy';
         slide.appendChild(img);
-        if (isVideo) addVideoSlide(slide, videoSrc, title);
+        if (isVideo) addVideoPlayer(slide, videoSrc, { playText: '播放示範影片', label: `${title || '專案'}示範影片` });
         track.appendChild(slide);
       });
 
@@ -1533,9 +1629,210 @@ async function init() {
 
     // Keyboard navigation inside dialog
     projectDialog.addEventListener('keydown', e => {
-      if (projectDialogVisual.hidden || e.target.closest('video')) return; // 影片內的方向鍵留給快轉
+      if (projectDialogVisual.hidden || e.target.closest('video, .post-wall')) return; // 影片內留給快轉，貼文牆留給切換卡片
       if (e.key === 'ArrowLeft') carouselGoTo(carouselIndex - 1);
       else if (e.key === 'ArrowRight') carouselGoTo(carouselIndex + 1);
+    });
+
+    // 沒有文案也沒有圖片的貼文不顯示；影片需要封面圖，缺圖就當一般貼文
+    function visiblePosts(value) {
+      return (Array.isArray(value) ? value : []).filter(post => post && (post.image || String(post.copy || '').trim()));
+    }
+    function postVideo(post) {
+      return post.image ? safeProjectLink(post.video) : '';
+    }
+    // 短影音：有影片檔，或平台是 Instagram Reels／Facebook Reels（沒有影片檔時改放連結，到原平台看）
+    function isReel(post) {
+      return Boolean(postVideo(post)) || / Reels$/.test(post.platform || '');
+    }
+
+    // 精選貼文：上方卡片牆、下方展開區。只有一則時不顯示卡片牆，直接展開
+    const postsSection = document.getElementById('project-dialog-posts');
+    const postWall = document.getElementById('post-wall');
+    const postPanel = document.getElementById('post-panel');
+    const postNav = document.getElementById('post-nav');
+    const postPrev = document.getElementById('post-prev');
+    const postNext = document.getElementById('post-next');
+
+    function makeEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    const postCopy = post => String(post.copy || '').replace(/\r\n?/g, '\n').trim();
+    // 開頭：第一段的前三行，卡片與展開區都用它當重點
+    const postLead = post => postCopy(post).split(/\n\s*\n/)[0].split('\n').slice(0, 3).join('\n');
+    const postMetrics = post => (Array.isArray(post.metrics) ? post.metrics : [])
+      .filter(m => m && String(m.label ?? '').trim() && String(m.value ?? '').trim()).slice(0, 4);
+    const postMeta = (...parts) => parts.filter(Boolean).join(' · ');
+
+    function metricEl(tag, className, { label, value }) {
+      const el = makeEl(tag, className);
+      el.append(makeEl('b', '', String(value)), ` ${label}`);
+      return el;
+    }
+
+    function postImage(post, alt = '') {
+      const img = makeEl('img');
+      img.src = post.image;
+      img.alt = alt;
+      img.loading = 'lazy';
+      return img;
+    }
+
+    function buildPostCard(post) {
+      const card = makeEl('button', 'post-card');
+      card.type = 'button';
+      card.setAttribute('aria-expanded', 'false');
+      card.setAttribute('aria-controls', 'post-panel');
+      if (post.image) {
+        const cover = makeEl('span', 'post-card-img');
+        cover.appendChild(postImage(post));
+        if (postVideo(post)) {
+          const badge = makeEl('span', 'post-card-play');
+          badge.innerHTML = playIcon;
+          cover.appendChild(badge);
+        }
+        card.appendChild(cover);
+      }
+      const body = makeEl('span', 'post-card-body');
+      body.appendChild(makeEl('span', 'post-meta', postMeta(post.brand, post.platform)));
+      if (postLead(post)) body.appendChild(makeEl('span', 'post-card-hook', postLead(post)));
+      const [main] = postMetrics(post);
+      if (main) body.appendChild(metricEl('span', 'post-metric-main', main));
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderPostPanel(post, single) {
+      stopDialogVideos();
+      postPanel.replaceChildren();
+      postPanel.hidden = !post;
+      if (!post) return;
+
+      // 短影音一定要在展開區播放；圖片只有在沒有卡片牆時才放，避免重複
+      const videoSrc = postVideo(post);
+      const showMedia = Boolean(videoSrc || (single && post.image));
+      postPanel.classList.toggle('has-media', showMedia);
+      if (showMedia) {
+        const media = makeEl('div', `post-media${videoSrc ? ' post-video' : ''}`);
+        media.appendChild(postImage(post, `${post.brand || ''}${videoSrc ? '短影音封面' : '貼文圖片'}`));
+        if (videoSrc) addVideoPlayer(media, videoSrc, { playText: '播放短影音', label: `${post.brand || ''}短影音` });
+        postPanel.appendChild(media);
+      }
+
+      const main = makeEl('div', 'post-main');
+      main.appendChild(makeEl('p', 'post-meta', postMeta(post.brand, post.platform, post.date)));
+      const text = postCopy(post);
+      if (text) {
+        const copy = makeEl('p', 'post-copy is-clamped');
+        copy.id = 'post-copy';
+        const lead = postLead(post);
+        copy.append(makeEl('strong', '', lead), text.slice(lead.length));
+        const more = makeEl('button', 'post-more', '展開全文');
+        more.type = 'button';
+        more.setAttribute('aria-controls', 'post-copy');
+        more.setAttribute('aria-expanded', 'false');
+        more.addEventListener('click', () => {
+          const expanded = !copy.classList.toggle('is-clamped');
+          more.textContent = expanded ? '收合' : '展開全文';
+          more.setAttribute('aria-expanded', String(expanded));
+          if (!expanded && copy.getBoundingClientRect().top < projectDialog.getBoundingClientRect().top) {
+            copy.scrollIntoView({ block: 'center' }); // 收合後回到文案開頭，不會停在空白處
+          }
+        });
+        main.append(copy, more);
+      }
+      postPanel.appendChild(main);
+
+      // 第一項數據已放大顯示在卡片上，展開區列其餘項目；沒有卡片時第一項改放這裡
+      const aside = makeEl('div', 'post-aside');
+      const metrics = postMetrics(post);
+      if (single && metrics.length) aside.appendChild(metricEl('p', 'post-metric-main', metrics[0]));
+      const listed = metrics.slice(1);
+      if (listed.length) {
+        const list = makeEl('ul', 'post-metrics');
+        list.append(...listed.map(m => metricEl('li', '', m)));
+        aside.appendChild(list);
+      }
+      if (metrics.length && post.metrics_date) aside.appendChild(makeEl('p', 'post-date', `數據截至 ${post.metrics_date}`));
+      if (post.note) {
+        const note = makeEl('p', 'post-note');
+        note.append(makeEl('b', '', isReel(post) ? '做法' : '寫法'), post.note);
+        aside.appendChild(note);
+      }
+      const url = safeProjectLink(post.url);
+      if (url) {
+        const link = makeEl('a', 'post-link', isReel(post) && !videoSrc ? `到 ${post.platform.replace(' Reels', '')} 看影片 ↗` : '查看原貼文 ↗');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        aside.appendChild(link);
+      }
+      if (aside.childNodes.length) postPanel.appendChild(aside);
+      syncPosts();
+    }
+
+    function renderPosts(value) {
+      const posts = visiblePosts(value);
+      const single = posts.length === 1;
+      postsSection.hidden = !posts.length;
+      postWall.hidden = single;
+      postWall.replaceChildren();
+      if (!posts.length) { renderPostPanel(null); return; }
+
+      document.getElementById('project-posts-title').textContent =
+        posts.every(isReel) ? '精選短影音' : posts.some(isReel) ? '精選貼文與短影音' : '精選貼文';
+      if (!single) {
+        const cards = posts.map(buildPostCard);
+        cards.forEach((card, i) => card.addEventListener('click', () => {
+          const open = card.getAttribute('aria-expanded') !== 'true'; // 再點一次同一張就收合
+          cards.forEach(c => c.setAttribute('aria-expanded', String(open && c === card)));
+          renderPostPanel(open ? posts[i] : null);
+          if (!open) return;
+          postWall.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: scrollMode() }); // 手機點到只露出半張的卡片時滑到定位
+          // 展開區落在畫面外時往下捲一點，讓人看得到內容有換
+          const below = postPanel.getBoundingClientRect().top + 180 - projectDialog.getBoundingClientRect().bottom;
+          if (below > 0) projectDialog.scrollBy({ top: below, behavior: scrollMode() });
+        }));
+        postWall.append(...cards);
+        cards[0].setAttribute('aria-expanded', 'true');
+      }
+      renderPostPanel(posts[0], single);
+    }
+
+    const scrollMode = () => (document.documentElement.classList.contains('motion-ok') ? 'smooth' : 'auto');
+
+    // 需要量尺寸，所以在彈窗開啟後與視窗縮放時才執行：文案沒超過高度就不顯示「展開全文」，卡片沒超出就不顯示左右鈕
+    function syncPosts() {
+      if (!projectDialog.open || postsSection.hidden) return;
+      const copy = postPanel.querySelector('.post-copy.is-clamped');
+      if (copy && copy.scrollHeight <= copy.clientHeight + 1) {
+        copy.classList.remove('is-clamped');
+        postPanel.querySelector('.post-more').hidden = true;
+      }
+      const max = postWall.scrollWidth - postWall.clientWidth;
+      postNav.hidden = postWall.hidden || max <= 1;
+      postPrev.disabled = postWall.scrollLeft <= 1;
+      postNext.disabled = postWall.scrollLeft >= max - 1;
+    }
+
+    function scrollPosts(direction) {
+      const [first, second] = postWall.children;
+      postWall.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft), behavior: scrollMode() });
+    }
+    postPrev.addEventListener('click', () => scrollPosts(-1));
+    postNext.addEventListener('click', () => scrollPosts(1));
+    postWall.addEventListener('scroll', syncPosts, { passive: true });
+    window.addEventListener('resize', syncPosts);
+    postWall.addEventListener('keydown', e => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const cards = [...postWall.children];
+      cards[cards.indexOf(document.activeElement) + step]?.focus();
     });
 
     function showProjectDialog(project, category) {
@@ -1559,6 +1856,8 @@ async function init() {
       } else {
         projectDialogVisual.hidden = true;
       }
+
+      renderPosts(project.posts);
 
       projectDialogDetails.replaceChildren();
       const details = project.details || {};
@@ -1600,10 +1899,12 @@ async function init() {
         report.href = reportUrl;
         report.target = '_blank';
         report.rel = 'noopener';
-        report.textContent = '查看成效報告（PDF）↗';
+        report.textContent = '看相關後台數據 ↗';
         projectDialogActions.appendChild(report);
       }
       projectDialog.showModal();
+      postWall.scrollLeft = 0;
+      syncPosts();
     }
 
     // 卡片展開成彈窗（View Transitions）：卡片外框、封面、標題、標籤各自變形到彈窗對應位置，關閉時沿原路縮回
@@ -1651,7 +1952,7 @@ async function init() {
 
     function closeProjectDialog() {
       if (!projectDialog.open) return;
-      stopCarouselVideo();
+      stopDialogVideos();
       if (!canMorph() || !cardOnScreen(lastCard)) { projectDialog.close(); return; }
       setNames(dialogParts());
       root.classList.add('vt-open');
