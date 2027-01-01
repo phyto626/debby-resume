@@ -247,15 +247,16 @@
           "desc": "串接 Meta Graph API，自動整理社群數據並產出成效報告。",
           "result": "每次報告省下約 1 小時，一鍵產出 HTML、Excel、PPTX 三種格式",
           "result_emphasis": "省下約 1 小時",
-          "image": "images/01-FB.webp",
+          "image": "images/social-report-01-cover.webp",
           "images": [
-            "images/01-FB.webp",
-            "images/02-brand-and-date.webp",
-            "images/03-generate-report.webp",
-            "images/04-trend-overview.webp",
-            "images/05-output-formats.webp",
-            "images/06-html-report-example.webp"
+            "images/social-report-01-cover.webp",
+            "images/social-report-02-period-sections.webp",
+            "images/social-report-03-progress.webp",
+            "images/social-report-04-html-report.webp",
+            "images/social-report-05-trends.webp",
+            "images/social-report-06-formats.webp"
           ],
+          "video": "images/social-report-demo.mp4",
           "demo_url": "https://social-report-fpg.vercel.app/",
           "details": {
             "background": "每月手動匯出整理與排版社群報告，很花時間且無實質反饋。",
