@@ -706,7 +706,7 @@
     .post-card:hover { border-color: var(--olive); }
     .post-card[aria-expanded="true"] { border-color: var(--olive-dark); box-shadow: 0 0 0 1px var(--olive-dark); }
     .post-card-img { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; background: #eef0eb; }
-    .post-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .post-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* 脫離排版，9:16 的短影音封面才不會把卡片撐高 */
     .post-card-play {
       position: absolute; right: 0.75rem; bottom: 0.75rem; display: grid; place-items: center;
       width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff;

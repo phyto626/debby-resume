@@ -135,7 +135,7 @@ collections:
                         name: "video"
                         widget: "file"
                         required: false
-                        hint: "按了才播放。請用 MP4（H.264）、9:16、60 秒內、8MB 以下；必須同時有封面才會顯示"
+                        hint: "按了才播放。請用 MP4（H.264）、9:16、建議 60 秒內（最長 75 秒）、8MB 以下；必須同時有封面才會顯示"
                         media_library: { config: { max_file_size: 10000000 } }
                       - { label: "貼文全文", name: "copy", widget: "text", required: false, hint: "保留原本的換行。第一段的前三行會顯示在卡片上" }
                       - label: "成效數據"
