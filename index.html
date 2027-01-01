@@ -1387,7 +1387,7 @@ async function init() {
       const proofLabel = (p, key) => {
         if (safeProjectLink(p.demo_url)) return key === 'ai' ? '可試用' : '看實際成果';
         const posts = visiblePosts(p.posts);
-        if (posts.length) return posts.every(postVideo) ? '可看短影音' : '可讀貼文';
+        if (posts.length) return posts.every(isReel) ? '可看短影音' : posts.some(isReel) ? '可看作品' : '可讀貼文';
         return safeProjectLink(p.report_pdf) ? '看實際成果' : '';
       };
       panel.innerHTML = tab.entries.map(({ project: p, tabKey }, projectIndex) => `
@@ -1640,6 +1640,10 @@ async function init() {
     function postVideo(post) {
       return post.image ? safeProjectLink(post.video) : '';
     }
+    // 短影音：有影片檔，或平台是 Instagram Reels（沒有影片檔時改放連結，到 Instagram 看）
+    function isReel(post) {
+      return Boolean(postVideo(post)) || post.platform === 'Instagram Reels';
+    }
 
     // 精選貼文：上方卡片牆、下方展開區。只有一則時不顯示卡片牆，直接展開
     const postsSection = document.getElementById('project-dialog-posts');
@@ -1755,12 +1759,12 @@ async function init() {
       if (metrics.length && post.metrics_date) aside.appendChild(makeEl('p', 'post-date', `數據截至 ${post.metrics_date}`));
       if (post.note) {
         const note = makeEl('p', 'post-note');
-        note.append(makeEl('b', '', videoSrc ? '做法' : '寫法'), post.note);
+        note.append(makeEl('b', '', isReel(post) ? '做法' : '寫法'), post.note);
         aside.appendChild(note);
       }
       const url = safeProjectLink(post.url);
       if (url) {
-        const link = makeEl('a', 'post-link', '查看原貼文 ↗');
+        const link = makeEl('a', 'post-link', isReel(post) && !videoSrc ? '到 Instagram 看影片 ↗' : '查看原貼文 ↗');
         link.href = url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -1778,7 +1782,8 @@ async function init() {
       postWall.replaceChildren();
       if (!posts.length) { renderPostPanel(null); return; }
 
-      document.getElementById('project-posts-title').textContent = posts.every(postVideo) ? '精選短影音' : '精選貼文';
+      document.getElementById('project-posts-title').textContent =
+        posts.every(isReel) ? '精選短影音' : posts.some(isReel) ? '精選貼文與短影音' : '精選貼文';
       if (!single) {
         const cards = posts.map(buildPostCard);
         cards.forEach((card, i) => card.addEventListener('click', () => {

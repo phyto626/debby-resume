@@ -36,6 +36,7 @@ python3 -m http.server 8000
   - `copy` 第一段的前三行會自動當成卡片標題，不需要另外填。
   - `note` 分兩行寫「鉤子：」與「圖片：」，說明用什麼開頭和素材吸引人（保留換行）；招募或導購文可加第三行「導流：」，引用整體成效時要註明非單篇；影片則寫分工與做法。
   - `video` 必須有 `image` 當封面才會顯示，播放與停止共用 `addVideoPlayer()`／`stopDialogVideos()`。
+  - 短影音由 `isReel()` 判斷：有 `video`，或 `platform` 是 `Instagram Reels`。沒有影片檔時只放封面，連結改寫「到 Instagram 看影片」；圖文與短影音混放時，區塊標題與卡片標籤會自動改字。平台名稱要與 `admin/config.yml` 的選項一致。
   - 左右鍵在 `.post-wall` 內是切換卡片，不可觸發輪播換圖。
 - 首頁照片在 `<head>` 有 `preload`（`images/hero-portrait.webp`），更換照片檔名時要一起改。照片必須是**去背**的 4:5 WebP（透明背景、頭頂留約 4%）：版面是橄欖綠拱形墊底、頭部超出拱頂，未去背的照片會整張蓋住拱形。拱頂高度是 `.hero-portrait` 的 `--arch-top`，手機圓形頭像的裁切寫死在 640px 斷點的 rem 數值裡。
 - Netlify Identity widget 只在 URL hash 帶 token 時才動態載入（`<head>` 內 script），不要改成全站載入，這是為了首屏效能。

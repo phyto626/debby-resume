@@ -10,8 +10,8 @@
           "company": "ECOCO／川鋼",
           "title": "社群經營導流",
           "featured": 1,
-          "desc": "目前經營 ECOCO（追蹤數 3.3 萬）與台塑便利家（追蹤數 1.6 萬）的 FB 粉專，發布內容主要圍繞會員使用故事與機台操作宣導，讓粉絲多留言互動。2021–2025 任職川鋼時，經營 FB、IG 與 YouTube，分享商品資訊與品牌活動。",
-          "result": "ECOCO 單篇粉專貼文近 16 萬人瀏覽（自然流量），台塑便利家獲取機台加盟名單 300 多位，5 成以上來自貼文導流",
+          "desc": "目前經營 ECOCO（追蹤數 3.3 萬）與台塑便利家（追蹤數 1.6 萬）的 FB 粉專，發布內容主要圍繞會員使用故事與機台操作宣導，讓粉絲多留言互動。2021–2025 任職川鋼時，經營 FB、IG 與 YouTube，分享商品資訊與品牌活動，並負責短影音的拍攝、剪輯與文案。",
+          "result": "ECOCO 單篇貼文近 16 萬人瀏覽（自然流量），川鋼單支短影音觀看數逾 96 萬，台塑便利家加盟名單 300 多位，5 成以上來自貼文導流",
           "result_emphasis": "近 16 萬人瀏覽",
           "image": "images/ecoco_social.webp",
           "images": [
@@ -79,6 +79,30 @@
               "metrics_date": "2027/01/01",
               "note": "鉤子：直接引用用戶的話「不在意申請費用，主要自己覺得環保不錯想推廣！」，讓人好奇對方申請了什麼。\n圖片：機台在新站點擺好的實拍，讓人看到一小塊空間就放得下。\n導流：文末列出一坪、能遮雨、有電源三個條件，看完就知道自己能不能申請。加盟名單累計 300 多位，5 成以上來自貼文導流（整體數字，非單篇）。",
               "url": "https://www.facebook.com/100076237958471/posts/1026916443192945"
+            },
+            {
+              "brand": "川鋼",
+              "platform": "Instagram Reels",
+              "date": "2023/07/12",
+              "image": "images/kawa-reel-1000kg.webp",
+              "copy": "1000KG ?!\n小精靈 trx扣\n\n#川鋼鐵件事務所 #台灣製造\n#深蹲 #重訓 #健身 #健力\n#pullups #trxworkout\n#gymtime #benchpress\n#freeweight #powerlifting\n#backworkouts #dumbellpress\n#homegym #homegymsetup\n#ホームジム #スクワット\n#筋トレ",
+              "metrics": [
+                {
+                  "label": "觀看次數",
+                  "value": "96.2 萬"
+                },
+                {
+                  "label": "讚",
+                  "value": "1,263"
+                },
+                {
+                  "label": "留言",
+                  "value": "3"
+                }
+              ],
+              "metrics_date": "2027/01/01",
+              "note": "鉤子：字卡直接寫「1000KG 拉力挑戰」，先丟一個誇張的數字，讓人想看撐不撐得住。\n畫面：鏡頭對著地上的扣環，看拉力帶一路繃緊，不用解說就懂產品有多牢。\n分工：我負責拍攝、剪輯上字、文案與發布。",
+              "url": "https://www.instagram.com/reel/CumP7QMNbJR/"
             },
             {
               "brand": "ECOCO",
