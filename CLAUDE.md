@@ -26,7 +26,7 @@ python3 -m http.server 8000
 ### 容易踩到的耦合
 
 - **代表專案分頁**：`projects.json` 的 `tabs[]` 是技能分類；JS 會自動在前面加「精選」分頁（收集 `featured` 為 1–6 的專案，依數字排序），在最後加「全部」分頁。`featured` 與 `all` 是保留的 tab key，不可用在 `tabs[].key`。
-- **專案 `company`** 在 CMS 是 select（目前只有 `ECOCO`、`川鋼`），新增公司要同步改 `admin/config.yml`。
+- **專案 `company`** 在 CMS 是 select（目前有 `ECOCO`、`川鋼`，以及跨兩家公司的 `ECOCO／川鋼`；跨公司的專案要在 `desc` 寫明各自的時期），新增公司要同步改 `admin/config.yml`。
 - **技能 icon**：`skills.json` 的 `icon` 欄位（如 `chat`、`workflow`）對應 `index.html` 的 `skillIcons` Map。新增圖示要同時改 Map 與 `admin/config.yml` 的 select 選項。
 - **`skills.items[].result_emphasis`** 必須是 `result` 內的子字串才會被放大顯示。
 - **專案卡片→彈窗轉場**（View Transitions）：JS 依 class 抓 `.project-card`、`.project-card-img img`、`.project-title`、`.project-meta`，對應彈窗的 `#project-dialog`、第一張輪播圖、`#project-dialog-title`、`#project-dialog-label`。改這些 class／id 要同步改 `cardParts`／`dialogParts`。關閉一律走 `closeProjectDialog()`，不要直接呼叫 `projectDialog.close()`，否則不會縮回卡片。
